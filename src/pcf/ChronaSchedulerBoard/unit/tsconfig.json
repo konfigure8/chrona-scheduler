@@ -1,0 +1,49 @@
+{
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "lib": [
+      "ES2020",
+      "DOM"
+    ],
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": false,
+    "noUncheckedIndexedAccess": true,
+    "outDir": "../out-unit",
+    "rootDir": "../..",
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2019",
+    "types": [
+      "node",
+      "powerapps-component-framework"
+    ]
+  },
+  "include": [
+    "../SchedulerBoard/boardRead.ts",
+    "../SchedulerBoard/boardCard.ts",
+    "../SchedulerBoard/boardDetails.ts",
+    "../SchedulerBoard/boardMap.ts",
+    "../SchedulerBoard/boardCauses.ts",
+    "../SchedulerBoard/boardCauseWords.ts",
+    "../SchedulerBoard/boardStates.ts",
+    "../SchedulerBoard/boardSize.ts",
+    "../SchedulerBoard/boardStrings.ts",
+    "../SchedulerBoard/boardLayout.ts",
+    "../SchedulerBoard/boardDates.ts",
+    "../SchedulerBoard/boardRun.ts",
+    "../SchedulerBoard/boardRunState.ts",
+    "../SchedulerBoard/boardProposal.ts",
+    "../SchedulerBoard/boardSaveState.ts",
+    "../SchedulerBoard/boardPlacement.ts",
+    "../SchedulerBoard/boardManual.ts",
+    "../SchedulerBoard/boardFloat.ts",
+    "../SchedulerBoard/boardTravel.ts",
+    "../SchedulerBoard/boardTravelKey.ts",
+    "../SchedulerBoard/boardMapPanel.ts",
+    "../SchedulerBoard/boardMapReview.ts",
+    "../SchedulerBoard/boardRoadLines.ts",
+    "../SchedulerBoard/mapFile.ts",
+    "./*.spec.ts"
+  ]
+}

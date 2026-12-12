@@ -1,7 +1,6 @@
 import type { WorkingWindow } from "./decorations";
 import { englishDateNames, formatDayLabel, monthLong, type DateNames } from "./dateNames";
 import { readableTextOn } from "./theme";
-import type { HourFormat } from "./timeAxis";
 import type { SchedulerUiEvent, TimeWindow } from "./types";
 
 export type { HourFormat } from "./timeAxis";
@@ -36,7 +35,6 @@ export interface SchedulerViewConfig {
   /** Maker lock: false hides the user-facing time-scale menu. */
   readonly allowUserTimeScale?: boolean;
   readonly daySpanDays?: number;
-  readonly hourFormat?: HourFormat;
   /** Finest slot granularity the maker permits (e.g. 15 forbids 5/6/10). */
   readonly minSlotMinutes?: number;
   readonly representation: SchedulerRepresentation;
@@ -55,7 +53,6 @@ export interface SchedulerViewConfig {
 }
 
 export const defaultViewConfig: SchedulerViewConfig = {
-  hourFormat: "24",
   representation: "timeline",
   showWeekends: true,
   slotMinutes: 30,
@@ -364,13 +361,46 @@ export function resolveInitialScrollHour(
  * An event card's fill: its display colour and text that reads on it in
  * any theme. A ghost keeps the stylesheet's.
  */
-export function eventFill(
-  event: SchedulerUiEvent,
-  rules: readonly StatusColorRule[] | undefined,
-): { readonly background?: string; readonly color?: string } {
+export function eventFill(event: SchedulerUiEvent, rules: readonly StatusColorRule[] | undefined): EventFill {
   const background = event.review === "ghost" ? undefined : resolveEventColor(event, rules);
-  const color = readableTextOn(background);
+  if (background !== undefined && event.colorStyle === "tint") {
+    return tintFill(background);
+  }
+  const color = textOnEventColor(event, background);
   return { ...(background !== undefined ? { background } : {}), ...(color !== undefined ? { color } : {}) };
+}
+
+/** An item's inline style for its colour: the fill and the text on it, or a tint's fill, edge and stripe (tintFill). */
+export interface EventFill {
+  readonly background?: string;
+  readonly color?: string;
+  readonly borderColor?: string;
+  readonly borderLeftColor?: string;
+  readonly borderLeftStyle?: "solid";
+  readonly borderLeftWidth?: number;
+}
+
+/** How much of the colour a tint's fill and its edge hold, in percent; the rest is the board's surface, in any theme. */
+export const TINT_FILL_PERCENT = 18;
+export const TINT_EDGE_PERCENT = 45;
+
+/**
+ * A colour as a tint (SchedulerUiEvent.colorStyle): a soft fill, a edge a little stronger, and a stripe of the full
+ * colour on the leading edge. No text colour: the item keeps the board's own text, which reads on any tint.
+ */
+export function tintFill(color: string): EventFill {
+  return {
+    background: `color-mix(in srgb, ${color} ${TINT_FILL_PERCENT}%, var(--csui-bg))`,
+    borderColor: `color-mix(in srgb, ${color} ${TINT_EDGE_PERCENT}%, var(--csui-bg))`,
+    borderLeftColor: color,
+    borderLeftStyle: "solid",
+    borderLeftWidth: 3,
+  };
+}
+
+/** The text on an event's colour: the theme's static text; none on a tint, which keeps the board's own text. */
+export function textOnEventColor(event: SchedulerUiEvent, color: string | undefined): string | undefined {
+  return event.colorStyle === "tint" ? undefined : readableTextOn(color);
 }
 
 /** Resolves an event's display color: explicit color, then first matching rule. */

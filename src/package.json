@@ -1,13 +1,13 @@
 {
   "name": "chrona-scheduler-source",
   "private": true,
-  "description": "Source of the Chrona Scheduler control for Power Apps",
+  "description": "Source of the Chrona Scheduler controls for Power Apps",
   "license": "PolyForm-Shield-1.0.0",
   "packageManager": "pnpm@10.6.3",
   "scripts": {
-    "build": "pnpm --filter @chrona/scheduler-ui run build && pnpm --filter @chrona/scheduler-control-pcf run build",
-    "build:production": "pnpm --filter @chrona/scheduler-ui run build && pnpm --filter @chrona/scheduler-control-pcf exec pcf-scripts build --buildMode production",
-    "test": "pnpm --filter @chrona/scheduler-ui run test && pnpm --filter @chrona/scheduler-control-pcf run test:unit"
+    "build": "pnpm --filter @chrona/scheduler-ui run build && pnpm --filter @chrona/scheduler-control-pcf run build && pnpm --filter @chrona/data-wrangler run build && pnpm --filter @chrona/scheduler-settings run build && pnpm --filter @chrona/scheduler-settings-pcf run build && pnpm --filter @chrona/scheduler-board-pcf run build",
+    "build:production": "pnpm --filter @chrona/scheduler-ui run build && pnpm --filter @chrona/scheduler-control-pcf run build:production && pnpm --filter @chrona/data-wrangler run build && pnpm --filter @chrona/scheduler-settings run build && pnpm --filter @chrona/scheduler-settings-pcf run build:production && pnpm --filter @chrona/scheduler-board-pcf run build:production",
+    "test": "pnpm --filter @chrona/scheduler-ui run test && pnpm --filter @chrona/scheduler-control-pcf run test:unit && pnpm --filter @chrona/data-wrangler exec node --test tests/fluent-imports.test.mjs && pnpm --filter @chrona/scheduler-settings run test && pnpm --filter @chrona/scheduler-settings-pcf run test:unit && pnpm --filter @chrona/scheduler-board-pcf run test:unit:source"
   },
   "devDependencies": {
     "@types/node": "^22.13.4",

@@ -30,7 +30,39 @@ function partsFormatter(timeZoneId: string): Intl.DateTimeFormat {
   return formatter;
 }
 
+/**
+ * The most instants whose wall clock is kept, over every zone: a board of a few thousand shifts asks for each start
+ * and end several times a render, and a planner paging through months asks for new ones, so the oldest go first.
+ */
+export const WALL_CLOCK_MEMO_LIMIT = 8192;
+
+/**
+ * Each instant's wall clock, keyed by the zone and the exact instant together: the same two always give the same
+ * number (Intl's answer for that zone at that millisecond), so a zone change or a daylight saving edge reads its own
+ * entry. Numbers only, never formatted text. In insertion order, so the oldest entry is the first.
+ */
+const wallClockMemo = new Map<string, number>();
+
+/** How many wall clocks are kept (tests). */
+export function wallClockMemoSize(): number {
+  return wallClockMemo.size;
+}
+
 function wallClockAsUtcMs(instant: Date, timeZoneId: string): number {
+  const key = `${timeZoneId}\u0000${instant.getTime()}`;
+  const known = wallClockMemo.get(key);
+  if (known !== undefined) {
+    return known;
+  }
+  const wall = readWallClockAsUtcMs(instant, timeZoneId);
+  if (wallClockMemo.size >= WALL_CLOCK_MEMO_LIMIT) {
+    wallClockMemo.delete(wallClockMemo.keys().next().value as string);
+  }
+  wallClockMemo.set(key, wall);
+  return wall;
+}
+
+function readWallClockAsUtcMs(instant: Date, timeZoneId: string): number {
   const parts = partsFormatter(timeZoneId).formatToParts(instant);
   const read = (type: string): number =>
     Number(parts.find((part) => part.type === type)?.value ?? 0);

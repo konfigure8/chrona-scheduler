@@ -139,6 +139,65 @@ export function layoutRoster(
 }
 
 /** A Roster day cell a new item can be made in: a worker's day, or a day on an open row. */
+/** What the Roster grid lays out: its days, the shifts it shows, its people's rows and the open row. */
+export interface RosterLayout {
+  readonly days: readonly RosterDay[];
+  /** The shifts the grid shows: every one but a review's ghost (Hold to compare shows where it was). */
+  readonly shownEvents: readonly SchedulerUiEvent[];
+  readonly rows: readonly RosterRowLayout[];
+  readonly openCells: readonly (readonly SchedulerUiEvent[])[] | undefined;
+}
+
+/** What a Roster layout is made from. */
+export interface RosterLayoutInput {
+  readonly events: readonly SchedulerUiEvent[];
+  readonly names: DateNames;
+  readonly openEvents: readonly SchedulerUiEvent[] | undefined;
+  readonly resources: readonly SchedulerResource[];
+  readonly showWeekends: boolean;
+  readonly window: TimeWindow;
+}
+
+/** The Roster grid's layout (buildRosterDays, layoutRoster, layoutOpenRow), made from its input. */
+export function rosterLayout(input: RosterLayoutInput): RosterLayout {
+  const days = buildRosterDays(input.window, input.showWeekends, input.names);
+  const shownEvents = input.events.filter((event) => event.review !== "ghost");
+  return {
+    days,
+    openCells: input.openEvents ? layoutOpenRow(input.openEvents, days) : undefined,
+    rows: layoutRoster(input.resources, shownEvents, days),
+    shownEvents,
+  };
+}
+
+/**
+ * One grid's layout over its renders: made again only when the shifts, the open shifts, the people or the day names
+ * are other ones, the window starts or ends at another instant, or weekends show or hide; else the one made before.
+ */
+export class RosterLayoutMemo {
+  private made: { readonly input: RosterLayoutInput; readonly layout: RosterLayout } | undefined;
+
+  of(input: RosterLayoutInput): RosterLayout {
+    const before = this.made?.input;
+    if (
+      this.made &&
+      before &&
+      before.events === input.events &&
+      before.openEvents === input.openEvents &&
+      before.resources === input.resources &&
+      before.names === input.names &&
+      before.showWeekends === input.showWeekends &&
+      before.window.start.getTime() === input.window.start.getTime() &&
+      before.window.end.getTime() === input.window.end.getTime()
+    ) {
+      return this.made.layout;
+    }
+    const layout = rosterLayout(input);
+    this.made = { input, layout };
+    return layout;
+  }
+}
+
 export interface RosterCell {
   readonly day: RosterDay;
   /** The row's person; absent on an open row (nobody). */
@@ -230,4 +289,68 @@ export function moveRosterFocus(
     default:
       return undefined;
   }
+}
+
+/** Whole days from one date's day to another's, by the calendar (a daylight saving change is still one day). */
+export function calendarDaysBetween(from: Date, to: Date): number {
+  const start = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  const end = new Date(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((end.getTime() - start.getTime()) / 86_400_000);
+}
+
+/** One axis of a scroller and a span in it, in its content's pixels (RosterReveal). */
+export interface RosterRevealAxis {
+  /** The scroller's offset on this axis. */
+  readonly scroll: number;
+  /** The scroller's visible length (clientWidth or clientHeight). */
+  readonly size: number;
+  /** The most it scrolls (scrollWidth - clientWidth). */
+  readonly max: number;
+  /** What sticks over each edge: the names and headers at the start, the stats and the totals at the end. */
+  readonly padStart: number;
+  readonly padEnd: number;
+  /** The span to show, from the content's start. */
+  readonly start: number;
+  readonly end: number;
+  /**
+   * Room kept beside the span when it has to move (ui-gate round 5, finding 5: one day column in Month, as the list
+   * click's lead-in), never past either end. Absent = none: the span meets the edge.
+   */
+  readonly lead?: number;
+}
+
+/**
+ * The offset that brings a span into the part of the scroller nothing sticks over, with the least move (ui-gate round 5,
+ * finding 6: a work-list drag's day and the saved chip in Month). A span already in it keeps the offset; one wider than
+ * the room shows its start. The offset stays within 0 and the scroller's most.
+ */
+export function revealScroll(axis: RosterRevealAxis): number {
+  const roomStart = axis.scroll + axis.padStart;
+  const roomEnd = axis.scroll + axis.size - axis.padEnd;
+  let next = axis.scroll;
+  if (axis.end - axis.start > roomEnd - roomStart || axis.start < roomStart) {
+    next = axis.start - axis.padStart - (axis.lead ?? 0);
+  } else if (axis.end > roomEnd) {
+    next = axis.end - axis.size + axis.padEnd + (axis.lead ?? 0);
+  }
+  return Math.min(Math.max(0, next), Math.max(0, axis.max));
+}
+
+/**
+ * Whether a drop's cell is near the foot of what shows: the grid's own foot, or the foot of the band that shows it (the
+ * window, inside the form's scrolling area) where the grid runs past it (a board that grows with its rows, the page
+ * scrolling it). The label then goes above the cell, where it can be seen.
+ */
+export function rosterNearFoot(cellBottom: number, viewBottom: number, shownBottom: number): boolean {
+  return cellBottom + 32 > Math.min(viewBottom, shownBottom);
+}
+
+/**
+ * Whether a Roster drop's reason label goes over its cell rather than under it (ChronaRosterProps.takesWorkListDrops;
+ * ui-gate round 5, finding 4): over it near the bottom of what is in view, as before; and, for a host that asks
+ * (`covers`), over it where the label under the cell would cover work (a chip or a mark of the row below) and over it
+ * would not. With work both under and over, under, as before.
+ */
+export function rosterLabelAbove(nearBottom: boolean, covers?: { readonly above: boolean; readonly below: boolean }): boolean {
+  return nearBottom || (covers !== undefined && covers.below && !covers.above);
 }

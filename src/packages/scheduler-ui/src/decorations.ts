@@ -1,10 +1,29 @@
 import type { TimeWindow } from "./types";
 
 export type RowDecorationKind =
+  /**
+   * A row a dragged item breaks a rule on that the planner can take anyway (a host whose blocked changes it takes,
+   * ChangeVerdict.anyway): the "unavailable" hatch in the warning tone, as the drop's target shows it (a host draws
+   * it and says it in its own legend: not in legendOrder).
+   */
+  | "againstRules"
+  /** A resource's break, at its time (an extension draws it and says it in its own legend: not in legendOrder). */
+  | "break"
+  /** A break's time when the day's work leaves it no room (as "break"). */
+  | "breakNoRoom"
+  /** A fixed break skipped because work that had already happened ran into it (as "break"). */
+  | "breakSkipped"
+  /** A flexible break's window: from when to when it can move (as "break"). */
+  | "breakWindow"
   | "busyElsewhere"
   | "custom"
   | "holiday"
   | "nonWorking"
+  /**
+   * A resource's own time it is not available (leave, training), drawn at rest: neutral, apart from the non-working
+   * hatch and from "unavailable" (a host draws it and says it in its own legend: not in legendOrder).
+   */
+  | "notAvailable"
   | "preferred"
   | "unavailable"
   | "unpreferred";
@@ -113,10 +132,16 @@ export interface LegendEntry {
 }
 
 const legendLabels: Record<RowDecorationKind, string> = {
+  againstRules: "Against your rules",
+  break: "Break",
+  breakNoRoom: "No room for a break",
+  breakSkipped: "Break skipped",
+  breakWindow: "Break window",
   busyElsewhere: "Busy elsewhere",
   custom: "Highlighted",
   holiday: "Holiday",
   nonWorking: "Non-working time",
+  notAvailable: "Unavailable",
   preferred: "Preferred hours",
   unavailable: "Unavailable",
   unpreferred: "Unpreferred hours",

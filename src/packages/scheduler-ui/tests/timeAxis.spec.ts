@@ -84,7 +84,7 @@ function usesTheTighterVerticalLimits(): void {
 }
 
 function buildsLabelTicksAtTheChosenStep(): void {
-  const ticks = buildTimeTicksEvery(window, 10, 360);
+  const ticks = buildTimeTicksEvery(window, 10, 360, "24");
   assertEqual(ticks.length, 4);
   assertEqual(ticks[1]?.date.getHours(), 6);
   assertEqual(ticks[1]?.left, 60);
@@ -112,7 +112,7 @@ function fitsTheDayLabelToItsCell(): void {
 }
 
 function buildsHourlyTicksWithDayBoundaries(): void {
-  const ticks = buildTimeTicks(window, 60);
+  const ticks = buildTimeTicks(window, 60, 1, "24");
   assertEqual(ticks.length, 24);
   const first = ticks[0];
   if (!first) {

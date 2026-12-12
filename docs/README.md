@@ -1,17 +1,20 @@
 # Chrona Scheduler documentation
 
-Install the scheduler on a Dataverse view, then use these guides to set up the board for your table. Start with the [install guide](install.md), or [install with an agent](https://chrona365.com/install-with-an-agent).
+Install the solution, add the Chrona Scheduler table to your app, then set each scheduler up on your own tables in Scheduler settings. Start with the [install guide](install.md), or [install with an agent](https://chrona365.com/install-with-an-agent).
 
 ## Choose a guide
 
 | Page | What it answers |
 | --- | --- |
-| [Overview](../README.md) | What it is, features, views, Auto Schedule, performance, basic setup. |
-| [Install guide](install.md) | Import, roles, the table and its columns, the scheduler on a view, the app, the first sample run; the platform's own wording at every step. |
-| [Bindings](bindings.md) | Every binding in the property pane, the three that matter, what the rest are for. |
-| [Layouts](layouts.md) | The four layouts with a picture of each, when each fits, and how the view row sets one. |
-| [Where things are set up](configure.md) | The property pane, the calendar and view configuration rows with every setting, the toolbar's per-person choices, the Workforce tables, sites, agreements and the roster import from Excel. |
-| [Questions](faq.md) | What the platform shows along the way, removing the solution, languages, what Auto Schedule sends, the free allowance. |
+| [Overview](../README.md) | What it is, features, Auto Schedule, trust, getting started. |
+| [Install guide](install.md) | Import, roles, the table in your app, a scheduler and its setup in Chrona Data Wrangler, connecting for Auto Schedule; the platform's own wording at every step. |
+| [Set up on your own tables](https://chrona365.com/docs/scheduler/data-wrangler) | Chrona Data Wrangler: Connect, Resources, Work, Review and Activate, the fields, modifiers and planning modes. |
+| [The board](https://chrona365.com/docs/scheduler/board) | The layouts, planning by hand, the rules on a drop and the marks. |
+| [Scheduler settings](https://chrona365.com/docs/scheduler/settings) | Every setting of a scheduler, and the Auto Schedule plan. |
+| [Auto Schedule](https://chrona365.com/docs/scheduler/auto-schedule) and [Travel times](https://chrona365.com/docs/scheduler/travel-times) | A run, its review and Apply; road travel times, included. |
+| [The map](https://chrona365.com/docs/scheduler/map) | Each resource's route for a day on the roads, beside the board, and the routes before and after a run. |
+| [Where things are set up](configure.md) | The scheduler row with its columns, and the Chrona Workforce Scheduler tables, sites, agreements and the roster import from Excel. |
+| [Questions](faq.md) | What the platform shows along the way, removing the solution, languages, what Auto Schedule sends, the five free resources a month. |
 
 ## Chrona Workforce Mobile
 

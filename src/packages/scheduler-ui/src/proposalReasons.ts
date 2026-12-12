@@ -39,8 +39,8 @@ export interface ReasonContext {
   readonly toInstant?: (display: Date) => Date;
   /** The user's number locale for the hours of a rest gap; absent = the browser's. */
   readonly locale?: string;
-  /** The user's hour format for the times a line names; absent = 24-hour. */
-  readonly hourFormat?: HourFormat;
+  /** The board's hour format for the times a line names. */
+  readonly hourFormat: HourFormat;
 }
 
 /** The minutes between a short rest's two shifts; undefined when a shift is not on the board. */

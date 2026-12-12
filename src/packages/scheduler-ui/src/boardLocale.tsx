@@ -25,17 +25,18 @@ export function localeForLanguage(languageId: number | undefined): string | unde
 }
 
 const BoardLocaleContext = React.createContext<string | undefined>(undefined);
-const BoardHourFormatContext = React.createContext<HourFormat>("24");
+// No default: a time written outside the provider would be a format nobody picked (AGENTS.md 0.1).
+const BoardHourFormatContext = React.createContext<HourFormat | undefined>(undefined);
 
 export function BoardLocaleProvider(props: {
   readonly children?: React.ReactNode;
-  /** The user's hour format, as the host reads it; absent = 24-hour. */
-  readonly hourFormat?: HourFormat;
+  /** The board's hour format, as the host resolves it (resolveHourFormat): the scheduler's Time format setting. */
+  readonly hourFormat: HourFormat;
   readonly locale?: string;
 }): JSX.Element {
   return (
     <BoardLocaleContext.Provider value={props.locale}>
-      <BoardHourFormatContext.Provider value={props.hourFormat ?? "24"}>
+      <BoardHourFormatContext.Provider value={props.hourFormat}>
         {props.children}
       </BoardHourFormatContext.Provider>
     </BoardLocaleContext.Provider>
@@ -47,7 +48,14 @@ export function useBoardLocale(): string | undefined {
   return React.useContext(BoardLocaleContext);
 }
 
-/** The board's hour format for every time it writes: 24-hour, or 12-hour for the user who reads it so. */
+/**
+ * The board's hour format for every time it writes. A component that writes a time outside BoardLocaleProvider is a
+ * defect: it throws, never a borrowed format.
+ */
 export function useBoardHourFormat(): HourFormat {
-  return React.useContext(BoardHourFormatContext);
+  const format = React.useContext(BoardHourFormatContext);
+  if (format === undefined) {
+    throw new Error("useBoardHourFormat needs BoardLocaleProvider above it");
+  }
+  return format;
 }

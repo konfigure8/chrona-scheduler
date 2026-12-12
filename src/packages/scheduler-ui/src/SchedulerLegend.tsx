@@ -1,5 +1,6 @@
 import { buildLegendEntries, type RowDecoration } from "./decorations";
 import { NightGlyph } from "./NightGlyph";
+import { useBoardExtension } from "./extension";
 import { ShiftMarkGlyph, useOpenShiftKind, useShiftMarkLegend } from "./ShiftMark";
 import { isOpenOnCall, isOpenRequired, openKindOf } from "./solve";
 import { useSchedulerStrings } from "./strings";
@@ -45,8 +46,13 @@ export function SchedulerLegend(props: SchedulerLegendProps): JSX.Element | null
     ).values(),
   ];
   // An extension's marks on the shifts in view (BoardExtension.shiftMark), such as clock marks.
-  const marks = useShiftMarkLegend(props.events);
-  if (entries.length === 0 && !nights && !onCall && kinds.length === 0 && marks.length === 0) {
+  const gathered = useShiftMarkLegend(props.events);
+  // An extension that says its marks' legend entries itself (BoardExtension.legendMarks): those, in place of the gathered ones.
+  const extension = useBoardExtension();
+  const marks = extension?.legendMarks ?? gathered;
+  // An extension's notice at the legend's end (BoardExtension.legendNote), such as a provider's attribution.
+  const note = extension?.legendNote;
+  if (entries.length === 0 && !nights && !onCall && kinds.length === 0 && marks.length === 0 && note === undefined) {
     return null;
   }
 
@@ -89,6 +95,11 @@ export function SchedulerLegend(props: SchedulerLegendProps): JSX.Element | null
           {mark.label}
         </span>
       ))}
+      {note === undefined ? null : (
+        <span className="chrona-sched__legend-note" data-testid="legend-note">
+          {note}
+        </span>
+      )}
     </div>
   );
 }

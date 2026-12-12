@@ -1,4 +1,4 @@
-import { isPinned } from "./locks";
+import { isPinned, isResizeLocked, isTimeLocked, keepsTime } from "./locks";
 import { clampResizeEnd, clampResizeStart } from "./spans";
 import { offsetToDate, snapDate } from "./timeAxis";
 import type { SchedulerResource, SchedulerUiEvent, TimeWindow } from "./types";
@@ -72,6 +72,51 @@ export interface ChangeVerdict {
   readonly kind: ChangeVerdictKind;
   readonly reason?: string;
   /**
+   * The reasons of `reason` one by one, in its order, where the host joins several into the one line: a layout that
+   * checks many targets at once (a day's start times, gridTime.ts fitsOfDay) tells the reasons they share. Absent =
+   * `reason` is one reason.
+   */
+  readonly reasons?: readonly string[];
+  /**
+   * With `block`, for a layout that tells one reason of many targets (a day's start times, gridTime.ts fitsOfDay;
+   * agent design, not ruled): the proposed time is itself outside when the item may be done there, whatever else is
+   * on the row (outside the resource's working hours, outside the item's time window). Such a time is further from
+   * fitting than one refused for what is on the row.
+   */
+  readonly outsideTime?: true;
+  /**
+   * For the same layout (agent design, not ruled): a reason of `reasons` that names one thing of several alike (the
+   * work it overlaps), by the same reason without the name ("Overlaps other work"). Several reasons with one such
+   * general reason are told as it, once. A reason not listed has no other wording.
+   */
+  readonly reasonsInGeneral?: Readonly<Record<string, string>>;
+  /**
+   * With `block`: the host can't check the target yet (what the check reads is still being read). The drop is not
+   * taken, and the layout draws the target as one that is not checked: the neutral outline, no mark, no reason. The
+   * host gives a new `validateChange` once it can check, and the target aimed at is checked again (RestingCheck.again).
+   */
+  readonly pending?: true;
+  /**
+   * With `block`: the check could not be made, because something it reads failed or can't be read. `reason` says
+   * what. It refuses the drop and says nothing of the place or the time aimed at: a layout that checks many times
+   * (the Roster grid's day, gridTime.ts) never counts it as a time that does not fit.
+   */
+  readonly unchecked?: true;
+  /**
+   * With `block`, on a host that takes blocked changes (BoardExtension.takesBlockedChanges): this one the host does
+   * not take, so the board refuses it as it does for a host without the switch (agent design, not ruled). A host
+   * sets it for what its planner can't override, such as work that is pinned. Absent = the host takes the change.
+   */
+  readonly refused?: true;
+  /**
+   * With `block`, on a host that takes blocked changes: the host's planner can take this change anyway (the host asks
+   * first), so the board draws the place it is aimed at as a warning, not as a refusal (shownKind; agent design, not
+   * ruled). Absent = a block is drawn as a refusal, also where the host takes it and decides.
+   */
+  readonly anyway?: true;
+  /** With `unchecked`: reads again what the check failed to read. The surface that says the failure offers it as Try again. */
+  readonly retry?: () => void;
+  /**
    * Every failed rule, worst first, when the host evaluates all rules
    * instead of stopping at the first failure. `kind`/`reason` stay
    * the aggregate headline so single-reason consumers keep working.
@@ -82,12 +127,240 @@ export interface ChangeVerdict {
 export const allowVerdict: ChangeVerdict = { kind: "allow" };
 
 /**
+ * How long the pointer rests on one drop target before a drag checks it, in milliseconds (Matt 2026-11-26: "don't
+ * evalate every cell dragged across, use a debounce timeout so only eval rules after that debounce timeout meaning
+ * hte user has to stop dragging over a cell long enough and of course the eval on drop"). One value for every layout.
+ */
+export const DRAG_CHECK_REST_MS = 150;
+
+/** A drop target as a drag aims at it: the same resource and the same time are the same target. */
+export function dragTargetKey(result: DragResult, more = ""): string {
+  return `${result.resourceId}|${result.start.getTime()}|${result.end.getTime()}|${more}`;
+}
+
+/** The target a drag is aimed at, told to the host as the target changes and before any check of it (onDragAim). */
+export interface DragAim {
+  /** The work dragged; absent while a new one is drawn. */
+  readonly event?: SchedulerUiEvent;
+  readonly result: DragResult;
+  /**
+   * The layout's own verdict of the target, where the target is a day and no one time (the Roster grid's cell for work
+   * with no time: gridTime.ts, fitsOfDay): told once the day is checked, after the checks of its times, so the host's
+   * line says the day's verdict and not that of the last time checked.
+   */
+  readonly verdict?: ChangeVerdict;
+}
+
+/**
+ * A host that follows a drag itself (a line of its own that names the row) hears every change of the target here: the
+ * target at once, with no verdict, and undefined when the drag leaves every target or ends. The verdict comes
+ * through validateChange once the pointer has rested (RestingCheck) and at the drop. Absent = the host is not told.
+ */
+export type OnDragAim = (aim: DragAim | undefined) => void;
+
+/**
+ * The check of the target a drag rests on. `aim` is called for the target under the pointer on every move: it answers
+ * that target's verdict once the pointer has rested on it for the rest time, and undefined until then. A target that
+ * is not checked yet has no verdict: the layout draws its neutral outline with no mark and no reason, never another
+ * target's verdict and never "allowed". Aiming at another target cancels the check that waits. The drop does not ask
+ * here: it checks its own target then, as it always did.
+ */
+export interface RestingCheck {
+  /**
+   * @param key the target (dragTargetKey)
+   * @param check the rules' check of that target, run once when the pointer has rested
+   * @param show called with the verdict when the check has run, while the same target is still aimed at
+   * @param fresh called at once when the target is another than the one aimed at before (the host's onDragAim)
+   */
+  aim(key: string, check: () => ChangeVerdict, show: (verdict: ChangeVerdict) => void, fresh?: () => void): ChangeVerdict | undefined;
+  /**
+   * The drag ended or left every target: nothing waits and nothing is remembered.
+   * @param left called when a target was aimed at until now (the host's onDragAim with no target)
+   */
+  cancel(left?: () => void): void;
+  /**
+   * What the check reads changed (the host gave another check): the target aimed at, when it is checked already and
+   * `when` holds for its verdict, is checked again now and shown.
+   */
+  again(when: (verdict: ChangeVerdict) => boolean): void;
+}
+
+export interface RestTimers {
+  readonly set: (run: () => void, ms: number) => unknown;
+  readonly clear: (timer: unknown) => void;
+}
+
+/*
+ * The rest counts from the frame after the move, not from the move: drawing a new target takes the board time of its
+ * own (on a large board as long as the rest itself), and that time is the board's, not the planner's pause. Measured at
+ * 200 resources: counted from the move, nearly every row crossed was checked; counted from the frame, none.
+ */
+/** A rest's timer that fires this much late, in milliseconds, ran behind the board's own work. */
+const REST_LATE_MS = 20;
+/** How often a rest starts again because the board was busy: the check then runs whatever the board does. */
+const REST_AGAIN_MOST = 3;
+
+interface HostRest {
+  frame?: number;
+  timer?: ReturnType<typeof setTimeout>;
+}
+
+const hostTimers: RestTimers = {
+  clear: (rest) => {
+    const held = rest as HostRest;
+    if (held.frame !== undefined) {
+      cancelAnimationFrame(held.frame);
+    }
+    if (held.timer !== undefined) {
+      clearTimeout(held.timer);
+    }
+  },
+  set: (run, ms) => {
+    const held: HostRest = {};
+    if (typeof requestAnimationFrame !== "function" || typeof performance === "undefined") {
+      held.timer = setTimeout(run, ms);
+      return held;
+    }
+    let again = REST_AGAIN_MOST;
+    const arm = (): void => {
+      held.frame = undefined;
+      const due = performance.now() + ms;
+      held.timer = setTimeout(() => {
+        held.timer = undefined;
+        // Late: the board was busy for part of the rest, and a move may wait behind that work. The rest starts again,
+        // a bounded number of times, so a busy board delays the check and never drops it.
+        if (performance.now() - due > REST_LATE_MS && again > 0) {
+          again -= 1;
+          held.frame = requestAnimationFrame(arm);
+          return;
+        }
+        run();
+      }, ms);
+    };
+    held.frame = requestAnimationFrame(arm);
+    return held;
+  },
+};
+
+export function createRestingCheck(restMs: number = DRAG_CHECK_REST_MS, timers: RestTimers = hostTimers): RestingCheck {
+  let aimed: { readonly key: string; verdict?: ChangeVerdict; check: () => ChangeVerdict; show: (verdict: ChangeVerdict) => void } | undefined;
+  let timer: unknown;
+  const stop = (): void => {
+    if (timer !== undefined) {
+      timers.clear(timer);
+      timer = undefined;
+    }
+  };
+  return {
+    aim(key, check, show, fresh) {
+      if (aimed?.key === key) {
+        // The same target: the check that waits runs with what the latest move saw of it.
+        aimed.check = check;
+        aimed.show = show;
+        return aimed.verdict;
+      }
+      stop();
+      const target: NonNullable<typeof aimed> = { check, key, show };
+      aimed = target;
+      fresh?.();
+      timer = timers.set(() => {
+        timer = undefined;
+        if (aimed !== target) {
+          return;
+        }
+        target.verdict = target.check();
+        target.show(target.verdict);
+      }, restMs);
+      return undefined;
+    },
+    cancel(left) {
+      stop();
+      const was = aimed;
+      aimed = undefined;
+      if (was) {
+        left?.();
+      }
+    },
+    again(when) {
+      if (aimed?.verdict === undefined || !when(aimed.verdict)) {
+        return;
+      }
+      aimed.verdict = aimed.check();
+      aimed.show(aimed.verdict);
+    },
+  };
+}
+
+/**
+ * Whether dragged work does not fit a resource (an extension's fit rule), worked out once for each resource of one
+ * drag: the answer depends only on the rule, the resource and the work dragged, and a layout asks it for every row on
+ * every render while the drag lasts. Another rule or other work starts again.
+ */
+export function createMisfitMemo<Resource extends object, Work extends object>(): (
+  fit: { readonly missing: (resource: Resource, work: Work) => readonly unknown[] },
+  work: Work,
+  resource: Resource,
+) => boolean {
+  let held: { readonly fit: object; readonly work: Work; readonly answers: WeakMap<Resource, boolean> } | undefined;
+  return (fit, work, resource) => {
+    if (!held || held.fit !== fit || held.work !== work) {
+      held = { answers: new WeakMap(), fit, work };
+    }
+    let answer = held.answers.get(resource);
+    if (answer === undefined) {
+      answer = fit.missing(resource, work).length > 0;
+      held.answers.set(resource, answer);
+    }
+    return answer;
+  };
+}
+
+/**
  * True when a shift's hover card takes the pointer and stays a moment after the pointer leaves the shift: its mark
  * offers an action (BoardExtension.shiftMark's action, such as "See history"). Without one, the card is read-only and
  * closes as the pointer leaves, as it always has.
  */
 export function hoverCardKeeps(mark: { readonly action?: unknown } | undefined): boolean {
   return mark?.action !== undefined;
+}
+
+/**
+ * What a double-click, or Enter, on an item opens. True = the record's own form: the host asked for it
+ * (SchedulerSurfaceProps.openRecordOnDoubleClick) and can open records (onOpenRecord). False = the board's own dialog,
+ * as for every host that does not ask.
+ */
+export function itemOpensRecord(host: { readonly onOpenRecord?: unknown; readonly openRecordOnDoubleClick?: boolean }): boolean {
+  return host.openRecordOnDoubleClick === true && host.onOpenRecord !== undefined;
+}
+
+/**
+ * What a press of the main button on a bar starts. "drag": the board can be edited (its layout then handles a pinned
+ * bar's press as a pick). "pick": a read-only board whose host asks for picks (SchedulerSurfaceProps.pickReadOnly):
+ * the press is noted, so the click that follows selects the bar and reports it, and nothing can be dragged. "none": a
+ * read-only board of a host that does not ask, where a bar takes no click, as before.
+ */
+export function barPress(editable: boolean, pickReadOnly: boolean | undefined): "drag" | "pick" | "none" {
+  if (editable) {
+    return "drag";
+  }
+  return pickReadOnly === true ? "pick" : "none";
+}
+
+/**
+ * True when a resource's name opens the resource's own record on a double-click and on Enter: the host gave a way to
+ * open it (SchedulerSurfaceProps.onOpenResource). False for every host that gives none: a name is no control, takes no
+ * focus and answers no double-click, as before.
+ */
+export function resourceOpens(host: { readonly onOpenResource?: unknown }): boolean {
+  return host.onOpenResource !== undefined;
+}
+
+/**
+ * What a resource's name cell carries when names open records (resourceOpens): it takes focus, so Enter can open it.
+ * Nothing otherwise, so the cell is drawn as it always was.
+ */
+export function resourceNameProps(opens: boolean): { readonly tabIndex?: 0 } {
+  return opens ? { tabIndex: 0 } : {};
 }
 
 /**
@@ -113,13 +386,36 @@ export function boardEditing(input: {
  * True when the board refuses a change itself: its rules block it and
  * the host has not asked for blocked changes (BoardExtension
  * takesBlockedChanges). With the switch on, the change goes to the host
- * with its block verdict and the host decides.
+ * with its block verdict and the host decides. A block the host says
+ * it does not take, one it can't check yet and one whose check failed are
+ * refused on every host (neverTaken).
  */
 export function refusesChange(
   verdict: ChangeVerdict | undefined,
   takesBlockedChanges: boolean | undefined,
 ): boolean {
-  return verdict?.kind === "block" && takesBlockedChanges !== true;
+  return verdict?.kind === "block" && (takesBlockedChanges !== true || neverTaken(verdict));
+}
+
+/**
+ * How the board draws the place a change is aimed at: the verdict's kind, but a block the host's planner can take
+ * anyway (ChangeVerdict.anyway, on a host that takes blocked changes) is drawn as a warning. What the board refuses
+ * itself (refusesChange) stays a block. The verdict the host is handed is unchanged.
+ */
+export function shownKind(
+  verdict: ChangeVerdict,
+  takesBlockedChanges: boolean | undefined,
+): ChangeVerdict["kind"] {
+  return verdict.kind === "block" && verdict.anyway === true && !refusesChange(verdict, takesBlockedChanges) ? "warn" : verdict.kind;
+}
+
+/**
+ * A block no host takes, also one that takes blocked changes (agent design, not ruled): the host says it refuses the
+ * change itself (ChangeVerdict.refused), can't check it yet (pending), or the check failed (unchecked; AGENTS.md 0.1).
+ * In a set of changes such a member vetoes the set, also behind a member the host would take.
+ */
+function neverTaken(verdict: ChangeVerdict): boolean {
+  return verdict.refused === true || verdict.pending === true || verdict.unchecked === true;
 }
 
 /**
@@ -262,8 +558,8 @@ export function computeDragResult(
   }
 
   if (session.kind === "move" || session.kind === "assign") {
-    // Lane drags preserve time by construction.
-    if (session.preserveTime) {
+    // Lane drags preserve time by construction; so does an item whose host says a drag changes its row only.
+    if (session.preserveTime || keepsTime(event)) {
       return {
         end: event.end,
         resourceId,
@@ -280,6 +576,11 @@ export function computeDragResult(
       resourceId,
       start,
     };
+  }
+
+  // An item whose host says what a drag may change keeps its length: an edge drag changes nothing.
+  if (isResizeLocked(event)) {
+    return { end: event.end, resourceId: event.resourceId, start: event.start };
   }
 
   if (session.kind === "resizeStart") {
@@ -321,6 +622,10 @@ export function computeCellDropResult(
   // A pinned shift never changes.
   if (isPinned(event)) {
     return { end: event.end, resourceId: event.resourceId, start: event.start };
+  }
+  // An item whose host says a drag changes its row only keeps its day: the drop changes the resource.
+  if (keepsTime(event)) {
+    return { end: event.end, resourceId: targetResourceId ?? event.resourceId, start: event.start };
   }
   const start = new Date(event.start.getTime());
   start.setDate(start.getDate() + dayDelta);
@@ -397,8 +702,8 @@ export function buildOffsetChanges(
     return next;
   };
   for (const event of events) {
-    // A pinned member stays where it is.
-    if (isPinned(event)) {
+    // A pinned member stays where it is, and so does one that keeps its time.
+    if (isTimeLocked(event)) {
       continue;
     }
     const proposed: DragResult = {
@@ -407,7 +712,7 @@ export function buildOffsetChanges(
       start: shift(event.start),
     };
     const verdict = validateChange?.(event, proposed) ?? allowVerdict;
-    if (verdict.kind === "block" && !blocked) {
+    if (verdict.kind === "block" && (!blocked || (neverTaken(verdict) && !neverTaken(blocked)))) {
       blocked = verdict;
     }
     changes.push({ event, result: proposed, verdict });
@@ -441,7 +746,7 @@ export function buildReassignChanges(
       start: event.start,
     };
     const verdict = validateChange?.(event, proposed) ?? allowVerdict;
-    if (verdict.kind === "block" && !blocked) {
+    if (verdict.kind === "block" && (!blocked || (neverTaken(verdict) && !neverTaken(blocked)))) {
       blocked = verdict;
     }
     changes.push({ event, result: proposed, verdict });
@@ -471,7 +776,7 @@ export function buildGroupChanges(
 
   const push = (event: SchedulerUiEvent, proposed: DragResult): void => {
     const verdict = validateChange?.(event, proposed) ?? allowVerdict;
-    if (verdict.kind === "block" && !blocked) {
+    if (verdict.kind === "block" && (!blocked || (neverTaken(verdict) && !neverTaken(blocked)))) {
       blocked = verdict;
     }
     changes.push({ event, result: proposed, verdict });

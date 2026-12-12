@@ -23,6 +23,8 @@ export {
   type RuleResult,
   type DragResult,
   type DragSession,
+  type OnDragAim,
+  type DragAim,
   type ValidateChange,
 } from "./interactions";
 export {
@@ -71,10 +73,15 @@ export {
   useLiveRedraw,
   usePrefersReducedMotion,
 } from "./liveSolve";
+export { VerticalSplitter, type VerticalSplitterProps } from "./Splitter";
+export { menuSubject, scrollIntoSight } from "./viewActions";
+export { BoardDayPicker } from "./SchedulerToolbar";
 export {
   BoardExtensionProvider,
   useBoardExtension,
+  useBoardViewActions,
   type BoardExtension,
+  type BoardViewActions,
   type ChangeGroups,
   type ChangeGroupsInput,
   type BoardMustCheck,
@@ -82,6 +89,8 @@ export {
   type PreferenceMiss,
   type PreferencesMet,
   type BoardState,
+  type ViewPanel,
+  type ViewPanelDay,
   type SidePanelControls,
   type FitExtension,
   type ResourceFit,
@@ -92,9 +101,13 @@ export {
   type ShiftMarkAction,
   type OpenShiftKind,
   type HoverCardEntry,
+  type HoverCardIcon,
+  type HoverCardLink,
+  type HoverCardPair,
   type HoverCardTag,
   type RosterChipStyle,
   type DecorationContentInput,
+  type RowUnderlayInput,
   type RosterGroup,
   type RosterGroupInput,
   type ReviewExtension,
@@ -131,20 +144,35 @@ export {
 } from "./decorations";
 export { SchedulerLegend, type SchedulerLegendProps } from "./SchedulerLegend";
 export { SchedulerToolbar, type SchedulerToolbarProps } from "./SchedulerToolbar";
-export { ContextMenu, type ContextMenuItem, type ContextMenuProps } from "./ContextMenu";
+export { ContextMenu, type ContextMenuItem, type ContextMenuProps, dressMenuItem, EVENT_MENU_ACTIONS, type EventMenuAction, type EventMenuDress } from "./ContextMenu";
 export {
   EventDialog,
   type DraftEventInput,
   type EventDialogProps,
 } from "./EventDialog";
-export { EventHoverCard, type EventHoverCardProps } from "./EventHoverCard";
-export { STATUS_FIELD_KEY } from "./hoverCard";
+export {
+  EventHoverCard,
+  HoverCardRows,
+  hoverEntriesLink,
+  placeHoverCard,
+  ResourceHoverCard,
+  type EventHoverCardProps,
+  type HoverCardGrows,
+  type HoverCardPlacement,
+  type ResourceCard,
+  type ResourceHoverCardProps,
+} from "./EventHoverCard";
+export { PENCIL_MIN_BAR_PX, pencilLabel, pencilPlace, type PencilPlace, type PencilTarget, type RecordPencil } from "./RecordPencil";
+export { formatHoursMinutes, STATUS_FIELD_KEY } from "./hoverCard";
 export { assignedHours } from "./hours";
 export {
   computeVisibleEntryRange,
+  resourcesInRange,
+  type OnRowsInView,
   type VirtualEntry,
   type VirtualRange,
 } from "./rowVirtualization";
+export { rowsOffset, type RowsFollow, type RowsScroll, scrollDeltaForRows } from "./rowsFollow";
 export {
   colorSchemeOf,
   readableTextOn,
@@ -185,6 +213,19 @@ export {
 } from "./compactChip";
 export { BoardLocaleProvider, localeForLanguage, useBoardHourFormat, useBoardLocale } from "./boardLocale";
 export { formatClock, formatClockRange } from "./clock";
+export {
+  hourFormatOfPattern,
+  hourFormatUnreadText,
+  logHourFormatUnread,
+  resolveHourFormat,
+  shortTimePatternOf,
+  TIME_FORMAT_CHOICE,
+  timeFormatFromChoice,
+  type BoardHourFormat,
+  type HourFormatUnread,
+  type TimeFormatSetting,
+} from "./hourFormat";
+export { BoardFailure } from "./BoardFailure";
 export { labelWidth } from "./labelWidth";
 export {
   boardRules,
@@ -198,6 +239,7 @@ export {
   type ExtensionShouldRules,
 } from "./ruleRegistry";
 export { ShiftMarkNote, useOpenShiftKind, useShiftMarks } from "./ShiftMark";
+export { AttentionGlyph, EditGlyph } from "./AttentionGlyph";
 export {
   buildTimeTicks,
   buildTimeTicksEvery,
@@ -252,7 +294,9 @@ export {
   defaultRulesConfig,
   evaluateScheduleRules,
   findBreakViolation,
+  findOverlap,
   findRestShortfall,
+  OVERLAP_NEVER_ALLOWED,
   restShortfall,
   scheduleRuleOrder,
   shiftsOverlap,
@@ -570,6 +614,6 @@ export {
   type FixtureHostOptions,
   type FixtureHostResult,
 } from "./fixtureHost";
-export { useFullScreen, type FullScreenControl } from "./fullScreen";
+export { FullScreenProvider, useFullScreen, type FullScreenControl } from "./fullScreen";
 export { DialogLayer, keepTabInside, useBoardRoot, type DialogLayerProps } from "./dialogLayer";
 export { mustRowLabel } from "./ProposalScorecard";

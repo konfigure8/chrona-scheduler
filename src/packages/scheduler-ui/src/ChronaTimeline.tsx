@@ -1,10 +1,17 @@
 import * as React from "react";
+import { Location12Filled } from "@fluentui/react-icons";
 
 import { useDragController } from "./dragContext";
 import { groupSetNames, groupValue, UNGROUPED } from "./groupSets";
 import {
   allowVerdict,
+  createMisfitMemo,
+  createRestingCheck,
+  dragTargetKey,
   refusesChange,
+  shownKind,
+  resourceNameProps,
+  barPress,
   beginCreateSession,
   beginLaneAssignSession,
   beginMoveSession,
@@ -16,6 +23,7 @@ import {
   type DragResult,
   type DragSession as DragSessionType,
   type TimelineChange,
+  type OnDragAim,
   type ValidateChange,
 } from "./interactions";
 
@@ -24,7 +32,7 @@ import {
   decorationsForResource,
   type RowDecoration,
 } from "./decorations";
-import type { TimelineExtension } from "./extension";
+import type { RowUnderlayInput, TimelineExtension } from "./extension";
 import { dateNamesFrom, formatDateLabel } from "./dateNames";
 import { labelWidth, overlaps } from "./labelWidth";
 import {
@@ -44,28 +52,37 @@ import {
 } from "./timeAxis";
 import { formatClockRange } from "./clock";
 import { buildResourceGroups, groupCollapseKey, showsGroupHeader } from "./resourceGrouping";
+import { useResourceOpens } from "./resourceOpen";
 import { isOpenOnCall, openKindOf, openShiftClass, openShiftNote } from "./solve";
 import { formatString, useSchedulerStrings } from "./strings";
 import {
   isDeleteLocked,
   isDragLocked,
+  isResizeLocked,
   showsPin,
 } from "./locks";
 import { gapFractions, normalizeGaps } from "./spans";
 import { FlagGlyph } from "./FlagGlyph";
 import { flagReasonText } from "./stringResources";
 import { NightGlyph } from "./NightGlyph";
-import { ShiftMarkGlyph, useOpenShiftKind, useShiftMarks } from "./ShiftMark";
+import { ShiftMarkGlyph, useOpenShiftKind, useOpenWorkMarks, useShiftMarks } from "./ShiftMark";
 import { PinGlyph } from "./PinGlyph";
 import { VerticalSplitter } from "./Splitter";
 import { RolePill } from "./RolePill";
 import { tagPillStyle, type TagColorMap } from "./tagColors";
-import { computeVisibleEntryRange } from "./rowVirtualization";
-import { useBoardExtension } from "./extension";
+import { computeVisibleEntryRange, type OnRowsInView, resourcesInRange } from "./rowVirtualization";
+import { dayPickProps, useBoardExtension, type ViewPanelDay } from "./extension";
 import { assignedHours, capacityForWindow } from "./hours";
 import {
+  barHoldsTimes,
+  daysBeyondEdges,
   eventIntersectsWindow,
   packEventLanes,
+  type PreviewLabelNeighbours,
+  type PreviewLabelSpan,
+  previewLabelSpot,
+  listDragScrollLeft,
+  requestedScrollLeft,
   type TimelineRowLayout,
 } from "./timelineLayout";
 import {
@@ -89,6 +106,10 @@ export interface ChronaTimelineProps {
   /** Temporary create-dialog range rendered as a ghost until confirmed. */
   readonly draftRange?: DragResult;
   readonly editable?: boolean;
+  /** A read-only board takes a click on a bar as a pick (SchedulerSurfaceProps.pickReadOnly). Absent = it takes none, as before. */
+  readonly pickReadOnly?: boolean;
+  /** Why a read-only board takes no drag (SchedulerSurfaceProps.readOnlyNote): each bar's title, with the not-allowed cursor. Absent = no title, as before. */
+  readonly readOnlyNote?: string;
   /** Under the empty board's message: what to do about it (an extension's action). */
   readonly emptyAction?: React.ReactNode;
   readonly events: readonly SchedulerUiEvent[];
@@ -96,7 +117,7 @@ export interface ChronaTimelineProps {
   readonly extension?: TimelineExtension;
   /** A lane group's colour while shifts are coloured by group: its swatch leads the group's name. */
   readonly groupColor?: (group: string) => string | undefined;
-  readonly hourFormat?: HourFormat;
+  readonly hourFormat: HourFormat;
   readonly now?: Date;
   /** Roster-period starts to mark as vertical boundary lines. */
   readonly periodBoundaries?: readonly Date[];
@@ -133,6 +154,29 @@ export interface ChronaTimelineProps {
    * earliest visible event (08:00 when empty).
    */
   readonly initialScrollHour?: number;
+  /**
+   * The moment the timeline opens scrolled to, and scrolls to again on navigation and on a zoom, when it is in the
+   * window: such as the working day's start of today in a week or a month. Absent, or outside the window = the
+   * working-day rule (`initialScrollHour`) on the window's first day, as before.
+   */
+  readonly initialScrollDate?: Date;
+  /**
+   * True = where days lie beyond an edge of the day strip, that edge names the neighbouring day: "‹ Tue 17 Nov" at
+   * the left, "Thu 19 Nov ›" at the right, so a timeline wider than the board says there is more to scroll to. Only
+   * where a day is wide enough to keep its date in view. Absent = the strip names the days in view alone, as before.
+   */
+  readonly edgeDays?: boolean;
+  /**
+   * True = a bar shows its times whole or not at all: a bar too narrow for its title and its times leaves the times
+   * out (the hover card has them). Absent = the times are cut at the bar's edge, as before.
+   */
+  readonly wholeBarTimes?: boolean;
+  /**
+   * True = a drop preview's label sits in free space: beside the preview where no bar of its lane is under it, else
+   * above the preview, inside the view (previewLabelSpot). Absent = the label goes on the side away from the nearer
+   * edge of the view, as before.
+   */
+  readonly previewLabelInFreeSpace?: boolean;
   /** Resource column width in px; user-resizable when the callback is set. */
   readonly labelColumnWidth?: number;
   /** Renders the column splitter; the host owns and persists the width. */
@@ -142,6 +186,16 @@ export interface ChronaTimelineProps {
    * lets repeated requests for the same date re-trigger.
    */
   readonly scrollToRequest?: { readonly date: Date; readonly nonce: number };
+  /**
+   * True = a scroll request leaves one labelled column at the zoom in view before its moment, clamped at the window's
+   * start (requestedScrollLeft). Absent = 48 px, as before.
+   */
+  readonly scrollLeadsIn?: boolean;
+  /**
+   * True = as a dated side-list item's drag starts, its start scrolls into view with the list click's lead-in when it lies
+   * outside what is seen (listDragScrollLeft; ui-gate round 5, finding 3). Absent = the view stays put, as before.
+   */
+  readonly revealsListDrag?: boolean;
   readonly resources: readonly SchedulerResource[];
   readonly selectedEventIds?: readonly string[];
   /** Effective time scale; drives sub-hour tick lines at readable zooms. */
@@ -156,6 +210,12 @@ export interface ChronaTimelineProps {
   readonly unscheduledEvents?: readonly SchedulerUiEvent[];
   /** Deterministic "today" for the column highlight; defaults to the real clock. */
   readonly today?: Date;
+  /** A panel beside the view shows one day: the day strip marks it and each day takes a click (BoardExtension.viewPanel). */
+  readonly panelDay?: ViewPanelDay;
+  /** Told the target a drag is aimed at as it changes, before any check of it (interactions.ts, OnDragAim). */
+  readonly onDragAim?: OnDragAim;
+  /** Told the resources of the rows drawn (in view and around it) whenever they change (rowVirtualization.ts, OnRowsInView). */
+  readonly onRowsInView?: OnRowsInView;
   readonly validateChange?: ValidateChange;
   readonly window: TimeWindow;
 }
@@ -176,6 +236,27 @@ interface DisplayEntry {
 }
 
 const groupHeaderHeight = 28;
+/**
+ * The lanes next to a row's drop preview (previewLabelSpot): the bottom lane of the row drawn just above, and the
+ * row's own second lane or else the top lane of the row drawn just below. Undefined where a group header or the
+ * board's edge lies there.
+ */
+function previewLabelNeighbours(
+  entries: readonly { readonly kind: string; readonly row?: TimelineRowLayout }[],
+  entry: { readonly kind: string; readonly row?: TimelineRowLayout },
+  row: TimelineRowLayout,
+): PreviewLabelNeighbours {
+  const at = entries.indexOf(entry);
+  const lane = (of: TimelineRowLayout, index: number): readonly PreviewLabelSpan[] =>
+    of.events.filter((positioned) => positioned.lane === index).map((positioned) => ({ left: positioned.left, right: positioned.left + positioned.width }));
+  const before = at > 0 ? entries[at - 1] : undefined;
+  const after = at >= 0 ? entries[at + 1] : undefined;
+  return {
+    above: before?.kind === "row" && before.row ? lane(before.row, before.row.laneCount - 1) : undefined,
+    below: row.laneCount > 1 ? lane(row, 1) : after?.kind === "row" && after.row ? lane(after.row, 0) : undefined,
+  };
+}
+
 /** Unscheduled-lane rows are denser than resource rows. */
 const laneRowHeight = 34;
 
@@ -183,7 +264,8 @@ interface DragPreview {
   /** Number of events moving together; badge shown when above one. */
   readonly groupCount: number;
   readonly result: DragResult;
-  readonly verdict: ChangeVerdict;
+  /** Absent until the pointer has rested on the target and the check has run: the neutral outline, no mark, no reason. */
+  readonly verdict?: ChangeVerdict;
 }
 
 const defaultLabelColumnWidth = 168;
@@ -208,16 +290,32 @@ function flattenSelectableEvents(
   return flattened;
 }
 
+/** An extension's row summary in its own hover target (data-hover-own); nothing when it gives none. */
+function rowSummaryOf(rowSummary: ((resource: SchedulerResource) => React.ReactNode) | undefined, resource: SchedulerResource): React.ReactNode {
+  const summary = rowSummary?.(resource);
+  return summary === undefined || summary === null ? null : (
+    <span className="chrona-sched__row-summary" data-hover-own="" style={{ alignSelf: "stretch", display: "block", width: "100%" }}>
+      {summary}
+    </span>
+  );
+}
+
 export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
   const {
     config,
     decorations,
     draftRange,
     editable = true,
+    pickReadOnly,
+    readOnlyNote,
     events,
     groupBy,
-    hourFormat = "24",
+    hourFormat,
     initialScrollHour,
+    initialScrollDate,
+    edgeDays,
+    wholeBarTimes,
+    previewLabelInFreeSpace,
     labelColumnWidth: labelColumnWidthProp,
     now,
     onDeleteEvent,
@@ -232,17 +330,24 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
     onZoomChange,
     resources,
     scrollToRequest,
+    scrollLeadsIn,
+    revealsListDrag,
     selectedEventIds,
     slotMinutes,
     statusColorRules,
     tagColors,
     today,
+    panelDay,
     unscheduledEvents,
+    onDragAim,
+    onRowsInView,
     validateChange,
     window: timeWindow,
   } = props;
 
   const strings = useSchedulerStrings();
+  // A host that opens a resource's record from its name: the name takes focus. Every other host: as before.
+  const nameOpens = useResourceOpens();
   // Every time the timeline writes reads in the user's hour format.
   const formatTimeRange = (start: Date, end: Date): string => formatClockRange(start, end, hourFormat);
   const labelColumnWidth = labelColumnWidthProp ?? defaultLabelColumnWidth;
@@ -260,12 +365,30 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
   // A mark after a person's name, such as a scenario's glyph with its reason.
   const personMark = boardExtension?.personMark;
   const shiftMarkOf = useShiftMarks();
+  // An extension's mark that asks to show on open work (ShiftMark.inOpenWork); none for every other mark.
+  const openMarkOf = useOpenWorkMarks();
   const kindOf = useOpenShiftKind();
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
   const pointerMovedRef = React.useRef(false);
   const pointerDownLeftRef = React.useRef(0);
   const pointerDownTopRef = React.useRef(0);
   const [preview, setPreview] = React.useState<DragPreview | undefined>();
+  const restingCheck = React.useMemo(() => createRestingCheck(), []);
+  const misfitOf = React.useMemo(() => createMisfitMemo<SchedulerResource, SchedulerUiEvent>(), []);
+  // The host's ear for the target aimed at, read when it is told: a new function from the host restarts no drag.
+  const onDragAimRef = React.useRef(onDragAim);
+  onDragAimRef.current = onDragAim;
+  // The check that waits runs the rules as they are when it runs, and outlives a new render of the layout: only the
+  // drag's end, or leaving every target, drops it.
+  const validateChangeRef = React.useRef(validateChange);
+  validateChangeRef.current = validateChange;
+  const dragSession = drag.session;
+  React.useEffect(() => () => restingCheck.cancel(() => onDragAimRef.current?.(undefined)), [dragSession, restingCheck]);
+  // The host can check now what it could not (a verdict it gave as pending): the target the pointer rests on is checked
+  // again, so its outline says the real verdict without the pointer moving.
+  React.useEffect(() => {
+    restingCheck.again((verdict) => verdict.pending === true);
+  }, [restingCheck, validateChange]);
   const seededSessionRef = React.useRef<unknown>(null);
   const longPressTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(
     null,
@@ -316,6 +439,16 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
 
   // Where the canvas is scrolled across: an hour label cut by the viewport's edge hides.
   const [scrollLeft, setScrollLeft] = React.useState(0);
+  // A drop preview's label, measured where it goes in free space (previewLabelInFreeSpace).
+  const previewLabelRef = React.useRef<HTMLSpanElement | null>(null);
+  const [previewLabelWidth, setPreviewLabelWidth] = React.useState(0);
+  React.useLayoutEffect(() => {
+    if (previewLabelInFreeSpace !== true) {
+      return;
+    }
+    const width = previewLabelRef.current?.offsetWidth ?? 0;
+    setPreviewLabelWidth((held) => (held === width ? held : width));
+  });
   const handleScroll = React.useCallback((): void => {
     if (scrollFrameRef.current) {
       return;
@@ -326,6 +459,60 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
       setScrollLeft(scrollRef.current?.scrollLeft ?? 0);
     });
   }, []);
+  /*
+   * The day a panel beside the view shows follows the view: when the planner scrolls to another day, the panel is told
+   * the day now at the view's middle (ViewPanelDay.onInView; the same middle scrollToDay moves from). Only a scroll
+   * the planner makes counts (the wheel, a key, a touch, the scrollbar or a drag while the pointer is down): a scroll
+   * the board makes itself, to a day the panel picked or to where the view opens, tells nothing.
+   */
+  const userScrollAt = React.useRef(0);
+  const pointerHeld = React.useRef(false);
+  const noteUserScroll = React.useCallback((): void => {
+    userScrollAt.current = Date.now();
+  }, []);
+  const notePointerDown = React.useCallback((): void => {
+    // Only while the pointer is down (the scrollbar, a drag that scrolls the view): a click moves nothing itself, and a
+    // scroll the board makes just after one is the board's.
+    pointerHeld.current = true;
+    const view = scrollRef.current?.ownerDocument.defaultView;
+    const release = (): void => {
+      pointerHeld.current = false;
+      view?.removeEventListener("pointerup", release, true);
+      view?.removeEventListener("pointercancel", release, true);
+    };
+    view?.addEventListener("pointerup", release, true);
+    view?.addEventListener("pointercancel", release, true);
+  }, []);
+  // Read when the view has scrolled, never when the marked day itself changes: a day the panel has just picked is not
+  // yet at the view's middle (the board scrolls to it a frame later), and must not be told back as the day before.
+  const dayInView = React.useRef({ marked: panelDay?.marked.getTime(), tell: panelDay?.onInView });
+  dayInView.current = { marked: panelDay?.marked.getTime(), tell: panelDay?.onInView };
+  const scrolledFrom = React.useRef(scrollLeft);
+  React.useEffect(() => {
+    const scroller = scrollRef.current;
+    const { marked: markedDayTime, tell: onDayInView } = dayInView.current;
+    const moved = scrolledFrom.current !== scrollLeft;
+    scrolledFrom.current = scrollLeft;
+    // A scroll the board made to bring a day into sight (scrollToDay marks it) is never the planner's.
+    const byBoard = Date.now() - Number(scroller?.dataset["boardScrolledAt"] ?? 0) < 500;
+    if (!moved || byBoard || !onDayInView || !scroller || (!pointerHeld.current && Date.now() - userScrollAt.current > 1000)) {
+      return;
+    }
+    const middle = scroller.getBoundingClientRect().left + scroller.clientWidth / 2;
+    const days = [...scroller.querySelectorAll<HTMLElement>("[data-day-time]")];
+    const seen = days.find((one) => {
+      const box = one.getBoundingClientRect();
+      return box.left <= middle && middle < box.right;
+    });
+    // Days narrower than half of what is seen are all in view: none is the view's own.
+    if (!seen || seen.offsetWidth <= scroller.clientWidth / 2) {
+      return;
+    }
+    const time = Number(seen.dataset["dayTime"]);
+    if (Number.isFinite(time) && time !== markedDayTime) {
+      onDayInView(new Date(time));
+    }
+  }, [scrollLeft]);
   // The board's font, to measure the axis labels in (they hide rather than clip).
   const [boardFont, setBoardFont] = React.useState("'Segoe UI', sans-serif");
   React.useLayoutEffect(() => {
@@ -344,11 +531,9 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
    */
   const windowDays =
     (timeWindow.end.getTime() - timeWindow.start.getTime()) / 86_400_000;
-  const resolution = React.useMemo(() => {
-    const zoomed = resolveTimeResolution(pxPerHour, slotMinutes ?? 30);
-    // Beyond ~10 days, hourly labels are thousands of cells no one reads: long windows label days.
-    return windowDays > 10 ? { ...zoomed, labelMinutes: 1440 } : zoomed;
-  }, [pxPerHour, slotMinutes, windowDays]);
+  const zoomed = React.useMemo(() => resolveTimeResolution(pxPerHour, slotMinutes ?? 30), [pxPerHour, slotMinutes]);
+  // Beyond ~10 days, hourly labels are thousands of cells no one reads: long windows label days.
+  const resolution = React.useMemo(() => (windowDays > 10 ? { ...zoomed, labelMinutes: 1440 } : zoomed), [windowDays, zoomed]);
   const dailyLabels = resolution.labelMinutes >= 1440;
   const dateNames = React.useMemo(
     () => dateNamesFrom(strings),
@@ -419,9 +604,17 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
     { hour: number; viewportX: number } | undefined
   >(undefined);
   const windowStartMs = timeWindow.start.getTime();
+  const scrollDateRef = React.useRef(initialScrollDate);
+  scrollDateRef.current = initialScrollDate;
   React.useEffect(() => {
     const outer = scrollRef.current;
     if (!outer || zoomAnchorRef.current) {
+      return;
+    }
+    // A host's own moment to open at (initialScrollDate), when the window holds it.
+    const openAt = scrollDateRef.current;
+    if (openAt && openAt.getTime() >= timeWindow.start.getTime() && openAt.getTime() < timeWindow.end.getTime()) {
+      outer.scrollLeft = Math.max(0, dateToOffset(openAt, timeWindow, pxPerHour));
       return;
     }
     // Deps are navigation and zoom only: event edits shift the derived
@@ -455,13 +648,39 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
     ) {
       return;
     }
-    outer.scrollLeft = Math.max(
-      0,
-      dateToOffset(target, timeWindow, pxPerHour) - 48,
+    outer.scrollLeft = requestedScrollLeft(
+      dateToOffset(target, timeWindow, pxPerHour),
+      // The zoom's own labelled column, also in a long window that labels days alone: a day when zoomed out, an hour
+      // when zoomed in.
+      scrollLeadsIn === true ? { labelMinutes: zoomed.labelMinutes, pxPerHour } : undefined,
     );
     // Re-fire on the nonce only; window/zoom changes re-position via
     // their own effects.
   }, [scrollToRequest?.nonce]);
+
+  // A dated side-list item's drag (revealsListDrag): its start scrolls into view as the drag starts, once per drag.
+  const listDragItem = revealsListDrag === true && drag.session?.kind === "assign" ? drag.session.sourceEvent : undefined;
+  React.useLayoutEffect(() => {
+    const outer = scrollRef.current;
+    if (!outer || !listDragItem || listDragItem.undated === true) {
+      return;
+    }
+    const at = listDragItem.start.getTime();
+    if (at < timeWindow.start.getTime() || at >= timeWindow.end.getTime()) {
+      return;
+    }
+    const next = listDragScrollLeft(
+      dateToOffset(listDragItem.start, timeWindow, pxPerHour),
+      outer.scrollLeft,
+      visibleWidth,
+      scrollLeadsIn === true ? { labelMinutes: zoomed.labelMinutes, pxPerHour } : undefined,
+    );
+    if (next !== undefined) {
+      outer.scrollLeft = next;
+    }
+    // Once per drag: the item is what starts it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [listDragItem?.id]);
 
   React.useEffect(() => {
     const outer = scrollRef.current;
@@ -534,6 +753,10 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
   // An extension's strip, in each top-level group header or above ungrouped rows.
   const strip = props.extension?.strip;
   const decorationContent = props.extension?.decorationContent;
+  const rowUnderlay = props.extension?.rowUnderlay;
+  const previewLabelKeepsClear = props.extension?.previewLabelKeepsClear;
+  const rowSummary = props.extension?.rowSummary;
+  const titleEllipsis = props.extension?.titleEllipsis === true;
   const renderStrip = (group: string | undefined): React.ReactNode =>
     strip?.render({
       events,
@@ -893,6 +1116,7 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
       pointerDownTopRef.current = Number.NaN;
     }
 
+    const left = (): void => onDragAimRef.current?.(undefined);
     const handleMove = (moveEvent: PointerEvent): void => {
       if (Number.isNaN(pointerDownLeftRef.current)) {
         pointerDownLeftRef.current = moveEvent.clientX;
@@ -913,32 +1137,47 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
       const pointer = pointerToCanvas(moveEvent.clientX, moveEvent.clientY);
       const result = computeDragResult(session, pointer, geometry);
       if (!result) {
+        restingCheck.cancel(left);
         setPreview(undefined);
         return;
       }
+      // The target is checked once the pointer has rested on it (interactions.ts, RestingCheck): until then its
+      // preview carries no verdict, and the drop checks its own target.
       const partners = groupPartners(session);
-      if (session.sourceEvent && partners.length > 0) {
-        const group = buildGroupChanges(
-          session.sourceEvent,
-          result,
-          partners,
-          validateChange,
-        );
-        const worst =
-          group.blocked ??
-          group.changes.find((change) => change.verdict.kind === "warn")
-            ?.verdict ??
-          allowVerdict;
-        setPreview({
-          groupCount: group.changes.length,
-          result,
-          verdict: worst,
-        });
-        return;
-      }
-      const verdict =
-        validateChange?.(session.sourceEvent, result) ?? allowVerdict;
-      setPreview({ groupCount: 1, result, verdict });
+      const grouped = session.sourceEvent !== undefined && partners.length > 0;
+      const groupCount = grouped ? partners.length + 1 : 1;
+      const key = dragTargetKey(result, String(groupCount));
+      const check = (): ChangeVerdict => {
+        if (session.sourceEvent && grouped) {
+          const group = buildGroupChanges(
+            session.sourceEvent,
+            result,
+            partners,
+            validateChangeRef.current,
+          );
+          return (
+            group.blocked ??
+            group.changes.find((change) => change.verdict.kind === "warn")
+              ?.verdict ??
+            allowVerdict
+          );
+        }
+        return validateChangeRef.current?.(session.sourceEvent, result) ?? allowVerdict;
+      };
+      const verdict = restingCheck.aim(key, check, (checked) =>
+        setPreview((held) =>
+          held && dragTargetKey(held.result, String(held.groupCount)) === key
+            ? { ...held, verdict: checked }
+            : held,
+        ),
+        () => onDragAimRef.current?.({ ...(session.sourceEvent ? { event: session.sourceEvent } : {}), result }),
+      );
+      // A move inside the same target draws nothing again: the outline is where it was and says what it said.
+      setPreview((held) =>
+        held && held.verdict === verdict && dragTargetKey(held.result, String(held.groupCount)) === key
+          ? held
+          : { groupCount, result, ...(verdict ? { verdict } : {}) },
+      );
     };
 
     const handleKey = (keyEvent: KeyboardEvent): void => {
@@ -958,7 +1197,7 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
       document.removeEventListener("pointermove", handleMove);
       document.removeEventListener("keydown", handleKey);
     };
-  }, [drag, geometry, pointerToCanvas, autoScroll, validateChange, groupPartners]);
+  }, [drag, geometry, pointerToCanvas, autoScroll, validateChange, groupPartners, restingCheck]);
 
   const handleBarPointerDown = (
     downEvent: React.PointerEvent<HTMLElement>,
@@ -966,10 +1205,11 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
     barLeft: number,
     barWidth: number,
   ): void => {
-    if (!editable || downEvent.button !== 0) {
+    const press = barPress(editable, pickReadOnly);
+    if (press === "none" || downEvent.button !== 0) {
       return;
     }
-    if (isDragLocked(event)) {
+    if (press === "pick" || isDragLocked(event)) {
       // Pinned items still take focus/selection but never start a drag.
       // Record the down position so the click handler can tell a real
       // click from an attempted (ignored) drag - no session tracks
@@ -988,8 +1228,8 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
     pointerDownTopRef.current = downEvent.clientY;
     const rect = downEvent.currentTarget.getBoundingClientRect();
     const withinBar = downEvent.clientX - rect.left;
-    // A pinned shift has no resize sessions.
-    const resizable = !isDragLocked(event);
+    // A pinned shift has no resize sessions, and neither has an item whose host says what a drag may change.
+    const resizable = !isResizeLocked(event);
     if (
       resizable &&
       withinBar <= resizeZoneWidth &&
@@ -999,6 +1239,7 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
       return;
     }
     if (
+      resizable &&
       withinBar >= rect.width - resizeZoneWidth &&
       barWidth > resizeZoneWidth * 3
     ) {
@@ -1291,6 +1532,39 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
     const cutAt = (edge: number): boolean => start < edge - 0.5 && end > edge + 0.5;
     return !cutAt(scrollLeft) && !cutAt(scrollLeft + visibleWidth);
   };
+  // The neighbouring day at each edge of the day strip, for a host that asks (edgeDays): its name, and its width.
+  const edgeCues = React.useMemo((): { readonly after?: string; readonly before?: string; readonly beforeWidth?: number; readonly marked?: "before" | "after" } => {
+    if (edgeDays !== true || !wideDays) {
+      return {};
+    }
+    const beyond = daysBeyondEdges(scrollLeft, visibleWidth, dayWidth, dayCells.length);
+    const nameOf = (index: number | undefined): string | undefined => {
+      const cell = index === undefined ? undefined : dayCells[index];
+      return cell ? formatDayLabelToFit(cell.date, dayWidth, dateNames) : undefined;
+    };
+    const before = nameOf(beyond.before);
+    const after = nameOf(beyond.after);
+    // A cue that names the day a panel beside the view shows carries that day's pin.
+    const shows = (index: number | undefined): boolean => {
+      const cell = index === undefined ? undefined : dayCells[index];
+      return cell !== undefined && panelDay !== undefined && isSameDay(cell.date, panelDay.marked);
+    };
+    const marked = shows(beyond.before) ? ("before" as const) : shows(beyond.after) ? ("after" as const) : undefined;
+    // A cue's words and its 8px on each side; the pin's 16px where it has one.
+    const cueWidth = (text: string | undefined, pinned = false): number => (text === undefined ? 0 : Math.ceil(labelWidth(`‹ ${text}`, `12px ${boardFont}`)) + 16 + (pinned ? 16 : 0));
+    // A board too narrow for the two cues and a day's own name between them names no neighbour: the day in view comes first.
+    const ownWidth = Math.ceil(labelWidth(formatDayLabelToFit(timeWindow.start, dayWidth, dateNames), `600 12px ${boardFont}`)) + 24;
+    if (cueWidth(before, marked === "before") + ownWidth + cueWidth(after, marked === "after") > visibleWidth) {
+      return {};
+    }
+    return {
+      ...(after !== undefined ? { after: `${after} ›` } : {}),
+      ...(before !== undefined ? { before: `‹ ${before}` } : {}),
+      // The day's own name starts after the cue.
+      beforeWidth: cueWidth(before, marked === "before"),
+      ...(marked ? { marked } : {}),
+    };
+  }, [boardFont, dateNames, dayCells, dayWidth, edgeDays, panelDay, scrollLeft, timeWindow.start, visibleWidth, wideDays]);
   const nowOffset =
     now && now >= timeWindow.start && now <= timeWindow.end
       ? dateToOffset(now, timeWindow, pxPerHour)
@@ -1304,6 +1578,16 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
     () => displayEntries.slice(virtualRange.startIndex, virtualRange.endIndex),
     [displayEntries, virtualRange.startIndex, virtualRange.endIndex],
   );
+  // The host hears which resources' rows are drawn, once for each change of that list (OnRowsInView).
+  const rowsInViewKey = React.useMemo(
+    () => resourcesInRange(displayEntries, virtualRange, (entry) => (entry.kind === "row" || entry.kind === "lane" ? entry.row?.resource.id : undefined)).join("\n"),
+    [displayEntries, virtualRange],
+  );
+  const onRowsInViewRef = React.useRef(onRowsInView);
+  onRowsInViewRef.current = onRowsInView;
+  React.useEffect(() => {
+    onRowsInViewRef.current?.(rowsInViewKey === "" ? [] : rowsInViewKey.split("\n"));
+  }, [rowsInViewKey]);
 
   return (
     <div className="chrona-sched__timeline-wrap">
@@ -1312,7 +1596,11 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
       aria-rowcount={displayEntries.length}
       className="chrona-sched__timeline"
       onKeyDown={handleKeyDown}
+      onKeyDownCapture={noteUserScroll}
+      onPointerDownCapture={notePointerDown}
       onScroll={handleScroll}
+      onTouchStartCapture={noteUserScroll}
+      onWheelCapture={noteUserScroll}
       ref={scrollRef}
       role="grid"
       tabIndex={0}
@@ -1372,26 +1660,49 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
             </div>
           ) : null}
           <div className="chrona-sched__axis-days">
+            {edgeCues.before !== undefined ? (
+              <span aria-hidden="true" className="chrona-sched__edge-day chrona-sched__edge-day--before" data-testid="edge-day-before" style={{ left: labelColumnWidth }}>
+                <span>
+                  {edgeCues.marked === "before" ? <Location12Filled aria-hidden="true" className="chrona-sched__day-pick-pin" /> : null}
+                  {edgeCues.before}
+                </span>
+              </span>
+            ) : null}
             {dayCells.map((cell) => (
               <div
                 className={[
                   "chrona-sched__axis-cell chrona-sched__tick--day",
                   wideDays ? "chrona-sched__tick--day-wide" : "",
                   isSameDay(cell.date, todayStart) ? "chrona-sched__axis-cell--today" : "",
-                ].join(" ").trim()}
+                  panelDay ? "chrona-sched__day-pick" : "",
+                  panelDay && isSameDay(cell.date, panelDay.marked) ? "chrona-sched__day-pick--marked" : "",
+                ].filter(Boolean).join(" ")}
                 key={cell.date.getTime()}
                 style={{ width: dayWidth }}
+                {...(panelDay ? dayPickProps(panelDay, cell.date) : {})}
               >
                 {wideDays ? (
                   // Sticky, like the week band: a wide day keeps its date in view while scrolling.
-                  <span className="chrona-sched__tick-label" style={{ left: labelColumnWidth + 8 }}>
+                  <span className="chrona-sched__tick-label" style={{ left: labelColumnWidth + 8 + (edgeCues.beforeWidth ?? 0) }}>
+                    {panelDay && isSameDay(cell.date, panelDay.marked) ? <Location12Filled aria-hidden="true" className="chrona-sched__day-pick-pin" /> : null}
                     {formatDayLabelToFit(cell.date, dayWidth, dateNames)}
                   </span>
                 ) : (
-                  formatDayLabelToFit(cell.date, dayWidth, dateNames)
+                  <React.Fragment>
+                    {panelDay && isSameDay(cell.date, panelDay.marked) ? <Location12Filled aria-hidden="true" className="chrona-sched__day-pick-pin" /> : null}
+                    {formatDayLabelToFit(cell.date, dayWidth, dateNames)}
+                  </React.Fragment>
                 )}
               </div>
             ))}
+            {edgeCues.after !== undefined ? (
+              <span aria-hidden="true" className="chrona-sched__edge-day chrona-sched__edge-day--after" data-testid="edge-day-after">
+                <span>
+                  {edgeCues.marked === "after" ? <Location12Filled aria-hidden="true" className="chrona-sched__day-pick-pin" /> : null}
+                  {edgeCues.after}
+                </span>
+              </span>
+            ) : null}
           </div>
           {dailyLabels ? null : (
             <div className="chrona-sched__axis-times">
@@ -1554,6 +1865,7 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                         // Everything in the lane is open: on call, an extension's kind, or needing cover.
                         openShiftNote(positioned.event, strings, kindOf) ?? strings.legendNeedsCover,
                         ...(positioned.event.requiredTags ?? []),
+                        ...(openMarkOf(positioned.event) ? [openMarkOf(positioned.event)?.label ?? ""] : []),
                       ].join(", ")}
                       className={[
                         "chrona-sched__lane-bar",
@@ -1585,9 +1897,11 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                       }}
                       type="button"
                     >
+                      <ShiftMarkGlyph mark={openMarkOf(positioned.event)} place="lead" />
                       <span className="chrona-sched__lane-bar-title">
                         {positioned.event.title}
                       </span>
+                      <ShiftMarkGlyph mark={openMarkOf(positioned.event)} place="trail" />
                       {/* A short bar keeps its title whole; the time and the skills stay in its name and hover card. */}
                       {positioned.width >= 96 ? (
                         <span className="chrona-sched__bar-time">
@@ -1633,8 +1947,20 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
             (drag.session.kind === "assign" || drag.session.kind === "move") &&
             sourceEvent &&
             fit
-              ? fit.missing(row.resource, sourceEvent).length > 0
+              ? misfitOf(fit, sourceEvent, row.resource)
               : false;
+          // What an extension's row layer is handed (TimelineExtension.rowUnderlay, previewLabelKeepsClear).
+          const underlayInput = (resource: SchedulerResource): RowUnderlayInput => ({
+            boardFont,
+            laneHeight: config.rowHeight,
+            offset: (date) => dateToOffset(date, timeWindow, pxPerHour),
+            pxPerHour,
+            resource,
+            rowHeight,
+            window: timeWindow,
+            ...(visibleWidth > 0 ? { visible: { left: scrollLeft, right: scrollLeft + visibleWidth } } : {}),
+            ...(preview && sourceEvent ? { drag: { end: preview.result.end, eventId: sourceEvent.id, resourceId: preview.result.resourceId, start: preview.result.start } } : {}),
+          });
           const rowCanvasClasses = [
             "chrona-sched__row-canvas",
             assignActive && !sessionMismatch
@@ -1653,6 +1979,7 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                 className="chrona-sched__resource-label"
                 data-resource-id={row.resource.id}
                 style={{ height: rowHeight }}
+                {...resourceNameProps(nameOpens)}
               >
                 <span className="chrona-sched__resource-name">
                   {row.resource.name}
@@ -1680,6 +2007,9 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                     ))}
                   </span>
                 ) : null}
+                {/* An extension's summary of the row (TimelineExtension.rowSummary): absent = the label as before. It is its
+                    own hover target: the resource's card does not open over it (SchedulerSurface, data-hover-own). */}
+                {rowSummaryOf(rowSummary, row.resource)}
               </div>
               <div
                 className={rowCanvasClasses}
@@ -1749,6 +2079,8 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                       },
                     )
                   : null}
+                {/* An extension's layer behind the bars (TimelineExtension.rowUnderlay), with the drag's place: absent = none. */}
+                {rowUnderlay?.(underlayInput(row.resource)) ?? null}
                 {nowOffset !== undefined ? (
                   <div
                     className="chrona-sched__now"
@@ -1792,10 +2124,25 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                       : "",
                     clipStart ? "chrona-sched__bar--clip-start" : "",
                     clipEnd ? "chrona-sched__bar--clip-end" : "",
+                    readOnlyNote !== undefined && !editable ? "chrona-sched__bar--read-only-note" : "",
                   ]
                     .filter(Boolean)
                     .join(" ");
                   const shiftMark = shiftMarkOf(positioned.event);
+                  const barTimes = formatTimeRange(positioned.event.start, positioned.event.end);
+                  // For a host that asks (wholeBarTimes): the times show whole beside the title, or not at all.
+                  const showsBarTimes =
+                    wholeBarTimes !== true ||
+                    barHoldsTimes(positioned.width, {
+                      glyphs:
+                        (isPinned ? 1 : 0) +
+                        (positioned.event.flag ? 1 : 0) +
+                        (positioned.event.night ? 1 : 0) +
+                        (shiftMark && shiftMark.quiet !== true && shiftMark.leads !== true ? 1 : 0),
+                      leadMark: shiftMark !== undefined && shiftMark.quiet !== true && shiftMark.leads === true,
+                      time: labelWidth(barTimes, `12px ${boardFont}`),
+                      title: labelWidth(positioned.event.title, `12px ${boardFont}`),
+                    });
                   const barLabel = [
                     positioned.event.title,
                     formatTimeRange(
@@ -1843,7 +2190,9 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                         )
                       }
                       role="gridcell"
+                      title={readOnlyNote !== undefined && !editable ? readOnlyNote : undefined}
                       data-on-color={fill.color !== undefined ? "" : undefined}
+                      data-tint={fill.borderLeftColor !== undefined ? "" : undefined}
                       style={{
                         ...fill,
                         height: config.rowHeight - 8,
@@ -1872,7 +2221,7 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                             .join(" ")}
                         />
                       ))}
-                      {editable && !isFixed && positioned.width > 30 ? (
+                      {editable && !isFixed && !isResizeLocked(positioned.event) && positioned.width > 30 ? (
                         <span
                           aria-hidden="true"
                           className="chrona-sched__bar-handle chrona-sched__bar-handle--start"
@@ -1900,21 +2249,17 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                           ‹
                         </span>
                       ) : null}
+                      <ShiftMarkGlyph mark={shiftMark} place="lead" />
                       {isPinned ? <PinGlyph /> : null}
                       {positioned.event.flag ? (
                         <FlagGlyph
                           title={flagReasonText(strings, positioned.event.flag)}
                         />
                       ) : null}
-                      <span>{positioned.event.title}</span>
+                      <span className={titleEllipsis ? "chrona-sched__bar-title--ellipsis" : undefined}>{positioned.event.title}</span>
                       {positioned.event.night ? <NightGlyph title={strings.nightShift} /> : null}
-                      <ShiftMarkGlyph mark={shiftMark} />
-                      <span className="chrona-sched__bar-time">
-                        {formatTimeRange(
-                          positioned.event.start,
-                          positioned.event.end,
-                        )}
-                      </span>
+                      <ShiftMarkGlyph mark={shiftMark} place="trail" />
+                      {showsBarTimes ? <span className="chrona-sched__bar-time">{barTimes}</span> : null}
                       {clipEnd ? (
                         <span
                           aria-hidden="true"
@@ -1923,7 +2268,7 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                           ›
                         </span>
                       ) : null}
-                      {editable && !isFixed && positioned.width > 30 ? (
+                      {editable && !isFixed && !isResizeLocked(positioned.event) && positioned.width > 30 ? (
                         <span
                           aria-hidden="true"
                           className="chrona-sched__bar-handle chrona-sched__bar-handle--end"
@@ -1977,9 +2322,10 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                 ) : null}
                 {rowPreview ? (
                   <div
-                    aria-label={rowPreview.verdict.reason}
-                    className={`chrona-sched__preview chrona-sched__preview--${rowPreview.verdict.kind}`}
-                    title={rowPreview.verdict.reason}
+                    aria-label={rowPreview.verdict?.pending ? undefined : rowPreview.verdict?.reason}
+                    className={`chrona-sched__preview chrona-sched__preview--${rowPreview.verdict?.pending ? "pending" : (rowPreview.verdict ? shownKind(rowPreview.verdict, takesBlockedChanges) : "pending")}`}
+                    data-drop-check={rowPreview.verdict && !rowPreview.verdict.pending ? "checked" : "pending"}
+                    title={rowPreview.verdict?.pending ? undefined : rowPreview.verdict?.reason}
                     style={{
                       height: config.rowHeight - 8,
                       left: dateToOffset(
@@ -2004,18 +2350,44 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                     }}
                   >
                     {/* With a reason, the words sit in a label beside the box, which keeps its true width;
-                        the label goes on the box's left when the box is in the right half of what is in view. */}
+                        the label goes on the box's left when the box is in the right half of what is in view.
+                        A host that asks (previewLabelInFreeSpace) has it placed in free space instead. */}
+                    {(() => {
+                      const viewWidth = visibleWidth > 0 ? visibleWidth : dateToOffset(timeWindow.end, timeWindow, pxPerHour);
+                      const previewLeft = dateToOffset(rowPreview.result.start, timeWindow, pxPerHour);
+                      const previewEnd = dateToOffset(rowPreview.result.end, timeWindow, pxPerHour);
+                      const previewRight = Math.max(previewLeft + 4, previewEnd);
+                      const spot =
+                        previewLabelInFreeSpace === true && rowPreview.verdict?.reason
+                          ? previewLabelSpot(
+                              { left: previewLeft, right: previewRight },
+                              [
+                                ...row.events
+                                  .filter((positioned) => positioned.lane === 0 && positioned.event.id !== drag.session?.sourceEvent?.id)
+                                  .map((positioned) => ({ left: positioned.left, right: positioned.left + positioned.width })),
+                                // An extension's stretches to keep clear (TimelineExtension.previewLabelKeepsClear): absent = none.
+                                ...(previewLabelKeepsClear?.(underlayInput(row.resource)) ?? []),
+                              ],
+                              previewLabelWidth,
+                              { left: scrollLeft, right: scrollLeft + viewWidth },
+                              previewLabelNeighbours(displayEntries, entry, row),
+                            )
+                          : undefined;
+                      const atStart = spot ? spot.side === "before" : (previewLeft + previewEnd) / 2 - scrollLeft > viewWidth / 2;
+                      return (
                     <span
+                      ref={spot ? previewLabelRef : undefined}
+                      style={spot ? { left: spot.offset, right: "auto" } : undefined}
                       className={
-                        rowPreview.verdict.reason
+                        rowPreview.verdict?.reason
                           ? `chrona-sched__preview-label${
-                              (dateToOffset(rowPreview.result.start, timeWindow, pxPerHour) +
-                                dateToOffset(rowPreview.result.end, timeWindow, pxPerHour)) /
-                                2 -
-                                scrollLeft >
-                              (visibleWidth > 0 ? visibleWidth : dateToOffset(timeWindow.end, timeWindow, pxPerHour)) / 2
-                                ? " chrona-sched__preview-label--start"
-                                : ""
+                              spot?.side === "above"
+                                ? " chrona-sched__preview-label--above"
+                                : spot?.side === "below"
+                                  ? " chrona-sched__preview-label--below"
+                                  : atStart
+                                    ? " chrona-sched__preview-label--start"
+                                    : ""
                             }`
                           : "chrona-sched__preview-inline"
                       }
@@ -2031,12 +2403,14 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
                           x{rowPreview.groupCount}
                         </span>
                       ) : null}
-                      {rowPreview.verdict.reason ? (
+                      {rowPreview.verdict?.reason ? (
                         <span className="chrona-sched__preview-reason">
-                          {rowPreview.verdict.reason}
+                          {rowPreview.verdict?.reason}
                         </span>
                       ) : null}
                     </span>
+                      );
+                    })()}
                   </div>
                 ) : null}
               </div>
@@ -2053,6 +2427,43 @@ export function ChronaTimeline(props: ChronaTimelineProps): JSX.Element {
           />
         ) : null}
       </div>
+      {displayEntries.length > 0 ? (
+        /*
+         * The room under the last row, where a host scrolls the rows and its board is taller than they are (rowsFollow.ts;
+         * styles.css shows it for such a host alone): the grid's lines, today's column, the non-working time of every
+         * row, the line of now and the period lines run on to the view's foot, so the board does not end in a blank band.
+         * It holds no row and takes no pointer.
+         */
+        <div
+          aria-hidden="true"
+          className="chrona-sched__timeline-rest"
+          data-testid="timeline-rest"
+          style={{ gridTemplateColumns: `${labelColumnWidth}px 1fr`, minWidth: canvasWidth + labelColumnWidth }}
+        >
+          <div className="chrona-sched__timeline-rest-label" />
+          <div className="chrona-sched__timeline-rest-canvas" style={{ width: canvasWidth }}>
+            <div className="chrona-sched__row-grid" style={rowGridBackground} />
+            {todayColumn ? <div className="chrona-sched__today-col" style={{ left: todayColumn.left, width: todayColumn.width }} /> : null}
+            {(decorations ?? []).map((decoration, decorationIndex) => {
+              if (decoration.kind !== "nonWorking" || decoration.resourceId !== undefined) {
+                return null;
+              }
+              const clampedStart = Math.max(decoration.start.getTime(), timeWindow.start.getTime());
+              const clampedEnd = Math.min(decoration.end.getTime(), timeWindow.end.getTime());
+              if (clampedEnd <= clampedStart) {
+                return null;
+              }
+              const left = dateToOffset(new Date(clampedStart), timeWindow, pxPerHour);
+              const width = dateToOffset(new Date(clampedEnd), timeWindow, pxPerHour) - left;
+              return <div className="chrona-sched__decoration chrona-sched__decoration--nonWorking" key={`${decorationIndex}-${clampedStart}`} style={{ left, width }} />;
+            })}
+            {nowOffset !== undefined ? <div className="chrona-sched__now" style={{ left: nowOffset }} /> : null}
+            {boundaryOffsets.map((offset) => (
+              <div className="chrona-sched__period-boundary" key={`rest-boundary-${offset}`} style={{ left: offset }} />
+            ))}
+          </div>
+        </div>
+      ) : null}
       {resources.length === 0 && openInWindow.length === 0 ? (
         // Sibling of the wide grid, not a child: a block here is as wide
         // as the scrollport (not the canvas), and sticky keeps it in view

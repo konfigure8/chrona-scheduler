@@ -35,6 +35,7 @@ import {
 import { createPreferenceStore, type PreferenceStore } from "./preferences";
 import type { SchedulerSurfaceProps } from "./SchedulerSurface";
 import type { TagColorMap } from "./tagColors";
+import type { HourFormat } from "./timeAxis";
 import {
   browserTimeZone,
   defaultDisplayTimeZone,
@@ -81,6 +82,8 @@ interface UndoEntry {
 }
 
 export interface FixtureHostOptions {
+  /** The board's hour format, as the host resolves it (resolveHourFormat). */
+  readonly hourFormat: HourFormat;
   /** Preference persistence scope; omit for an isolated default. */
   readonly preferenceKey?: string;
   /** Maker grouping (ordered set names); without it, the data's first set. */
@@ -190,6 +193,7 @@ interface FixtureRuleData {
     readonly SchedulerUiEvent[]
   >;
   readonly extraRules: readonly ScheduleRule[];
+  readonly hourFormat: HourFormat;
   readonly resources: readonly SchedulerResource[];
 }
 
@@ -208,6 +212,7 @@ function fixtureValidateChange(
       events: data.events,
       eventsByResource: data.eventsByResource,
       extraRules: data.extraRules,
+      hourFormat: data.hourFormat,
       proposed,
       resources: data.resources,
     }),
@@ -215,13 +220,13 @@ function fixtureValidateChange(
 }
 
 export function useFixtureScheduleHost(
-  options?: FixtureHostOptions,
+  options: FixtureHostOptions,
 ): FixtureHostResult {
-  const showWeekends = options?.showWeekends ?? true;
-  const viewKind = options?.viewKind ?? "timeline";
+  const showWeekends = options.showWeekends ?? true;
+  const viewKind = options.viewKind ?? "timeline";
   // Keyed by value: the caller builds a new config object on every render.
-  const periodAnchorTime = options?.periodConfig?.anchor?.getTime();
-  const periodUnit = options?.periodConfig?.unit;
+  const periodAnchorTime = options.periodConfig?.anchor?.getTime();
+  const periodUnit = options.periodConfig?.unit;
   const periodConfig = React.useMemo<SchedulerPeriodConfig | undefined>(
     () =>
       periodAnchorTime !== undefined && periodUnit
@@ -229,18 +234,18 @@ export function useFixtureScheduleHost(
         : undefined,
     [periodAnchorTime, periodUnit],
   );
-  const rulesConfig = options?.rulesConfig ?? demoRulesConfig;
-  const workingHours = options?.workingHours ?? "6-22";
+  const rulesConfig = options.rulesConfig ?? demoRulesConfig;
+  const workingHours = options.workingHours ?? "6-22";
 
   const defaultFixture = React.useMemo(() => buildPlainFixture(), []);
-  const fixture = options?.dataset ?? defaultFixture;
-  const hostTagColors = options?.tagColors;
+  const fixture = options.dataset ?? defaultFixture;
+  const hostTagColors = options.tagColors;
   const store = React.useMemo(
     () =>
       createPreferenceStore(
-        options?.preferenceKey ?? "chrona-sched:v1:fixture-host",
+        options.preferenceKey ?? "chrona-sched:v1:fixture-host",
       ),
-    [options?.preferenceKey],
+    [options.preferenceKey],
   );
   const stored = React.useMemo(() => store.load(), [store]);
 
@@ -259,7 +264,7 @@ export function useFixtureScheduleHost(
     emptyUndoRedo(),
   );
   const [anchor, setAnchorState] = React.useState<Date>(fixture.window.start);
-  const bounds = options?.navigationBounds;
+  const bounds = options.navigationBounds;
   const setAnchor = React.useCallback(
     (next: Date): void => {
       if (!bounds) {
@@ -350,7 +355,7 @@ export function useFixtureScheduleHost(
       resolveWindowForScale(anchor, {
         representation: "timeline",
         timeScale: scale,
-        weekStartsOn: options?.weekStartsOn,
+        weekStartsOn: options.weekStartsOn,
       });
     if (!bounds) {
       return resolved;
@@ -360,7 +365,7 @@ export function useFixtureScheduleHost(
     const start = resolved.start < bounds.start ? bounds.start : resolved.start;
     const end = resolved.end > bounds.end ? bounds.end : resolved.end;
     return end > start ? { end, start } : bounds;
-  }, [anchor, bounds, interval, options?.weekStartsOn, rosterPeriod, viewKind]);
+  }, [anchor, bounds, interval, options.weekStartsOn, rosterPeriod, viewKind]);
 
   const decorations = React.useMemo(() => {
     const collected: RowDecoration[] = [];
@@ -374,9 +379,9 @@ export function useFixtureScheduleHost(
         ),
       );
     }
-    collected.push(...(options?.decorations ?? []));
+    collected.push(...(options.decorations ?? []));
     return collected;
-  }, [window, workingHours, showWeekends, options?.decorations]);
+  }, [window, workingHours, showWeekends, options.decorations]);
 
   const workingStartHour = React.useMemo(() => {
     const parsed = Number(workingHours.split("-")[0]);
@@ -396,16 +401,17 @@ export function useFixtureScheduleHost(
       config: rulesConfig,
       events: ruleEvents,
       eventsByResource: buildEventsByResource(ruleEvents),
-      extraRules: options?.extraRules ?? [],
+      extraRules: options.extraRules ?? [],
+      hourFormat: options.hourFormat,
       resources: fixture.resources.filter(
         (resource) => resource.id !== "r-open",
       ),
     };
-  }, [events, fixture, options?.extraRules, rulesConfig]);
+  }, [events, fixture, options.extraRules, options.hourFormat, rulesConfig]);
 
   // The latest callback, so applyEvents stays one function for the host's lifetime.
-  const onEventsAppliedRef = React.useRef(options?.onEventsApplied);
-  onEventsAppliedRef.current = options?.onEventsApplied;
+  const onEventsAppliedRef = React.useRef(options.onEventsApplied);
+  onEventsAppliedRef.current = options.onEventsApplied;
   const applyEvents = React.useCallback(
     (
       next:
@@ -525,7 +531,7 @@ export function useFixtureScheduleHost(
   }, [undo, redo]);
 
   // Night shifts are read on the stored instants, on the site's clock, before the display zone.
-  const isNightShift = options?.isNightShift;
+  const isNightShift = options.isNightShift;
   const nightMarked = React.useMemo(
     () =>
       isNightShift
@@ -568,6 +574,7 @@ export function useFixtureScheduleHost(
   );
 
   const surfaceProps: Omit<SchedulerSurfaceProps, "view"> = {
+    hourFormat: options.hourFormat,
     availableTags: hostTagColors ? Object.keys(hostTagColors).sort() : undefined,
     anchor,
     announcement: message,
@@ -728,7 +735,7 @@ export function useFixtureScheduleHost(
       );
     },
     // The maker's grouping; without one, the board groups by the data's first set.
-    groupBy: options?.defaultGroupBy,
+    groupBy: options.defaultGroupBy,
     scorecardVisible,
     onScorecardVisibleChange: (visible) => {
       setScorecardVisibleState(visible);
@@ -752,7 +759,7 @@ export function useFixtureScheduleHost(
     selectedEventIds,
     showWeekends,
     slotMinutes,
-    tagColors: options?.plain ? undefined : hostTagColors,
+    tagColors: options.plain ? undefined : hostTagColors,
     // The site's city on the toolbar, as the control shows it.
     timeZoneDetail:
       formatTimeZoneCity(zoneId) === "UTC"
@@ -761,7 +768,7 @@ export function useFixtureScheduleHost(
     timeZoneLabel: formatTimeZoneCity(zoneId),
     today: fixture.window.start,
     toInstant: toStored,
-    weekStartsOn: options?.weekStartsOn,
+    weekStartsOn: options.weekStartsOn,
     // Nobody, as the rows without a person carry it.
     unassignedResourceId: "r-open",
     undatedEvents: undated,

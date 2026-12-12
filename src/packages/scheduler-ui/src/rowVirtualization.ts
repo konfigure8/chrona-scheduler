@@ -15,6 +15,28 @@ export interface VirtualEntry {
 }
 
 /**
+ * A host that reads more of each row once it is in view (its work items' details, for one) hears the resources of the
+ * rows drawn here: the rows in view and the overscan around them, each resource once, in the order drawn. Told when
+ * that list changes, and never with the same list twice. Absent = the host is not told.
+ */
+export type OnRowsInView = (resourceIds: readonly string[]) => void;
+
+/** The resources of the rows a range draws, each once, in the order drawn; an entry with no resource (a header) has none. */
+export function resourcesInRange<Entry>(entries: readonly Entry[], range: Pick<VirtualRange, "endIndex" | "startIndex">, resourceOf: (entry: Entry) => string | undefined): string[] {
+  const ids: string[] = [];
+  const seen = new Set<string>();
+  for (let index = range.startIndex; index < range.endIndex; index += 1) {
+    const entry = entries[index];
+    const id = entry === undefined ? undefined : resourceOf(entry);
+    if (id !== undefined && !seen.has(id)) {
+      seen.add(id);
+      ids.push(id);
+    }
+  }
+  return ids;
+}
+
+/**
  * Windowed rendering over variable-height entries (rows and group headers).
  * Binary search for the first visible entry, then walk to the last; spacers
  * preserve scroll geometry. Pointer hit-testing is unaffected because it

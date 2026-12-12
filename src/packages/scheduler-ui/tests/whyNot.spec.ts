@@ -88,7 +88,7 @@ function linesSplitByPersonAndWordEachRule(): void {
       { resourceId: "kai", rule: "minimumHours", shiftIds: [] },
     ],
   });
-  const lines = whyNotLines(answer, { eventsById, nameOf, strings, takenOffId: "sam" });
+  const lines = whyNotLines(answer, { eventsById, hourFormat: "24", nameOf, strings, takenOffId: "sam" });
   assert.deepEqual(lines.picked, [
     // Without the extension's words, a short rest reads with its gap and other rules by name.
     { text: "Adds a short rest for Ava (8 h)", tone: "add" },
@@ -104,6 +104,7 @@ function linesSplitByPersonAndWordEachRule(): void {
   ]);
   // The extension's words win for a Must match it knows.
   const described = whyNotLines(check({ added: [{ resourceId: "ava", rule: "restBetweenShifts", shiftIds: ["d1", "n2"] }] }), {
+    hourFormat: "24",
     describe: (match) => (match.rule === "restBetweenShifts" ? "Rest under 10 h (8 h gap)" : undefined),
     eventsById,
     nameOf,
@@ -116,7 +117,7 @@ function linesSplitByPersonAndWordEachRule(): void {
       added: [{ resourceId: "ava", rule: "preferredTime", shiftIds: ["n2"] }],
       removed: [{ resourceId: "ava", rule: "unpreferredTime", shiftIds: ["n9"] }],
     }),
-    { eventsById, nameOf, strings },
+    { eventsById, hourFormat: "24", nameOf, strings },
   );
   assert.deepEqual(open, {
     picked: [
@@ -144,6 +145,7 @@ const checkMust = (events: readonly SchedulerUiEvent[]): { readonly matches: rea
 
 const actionInput = (events: readonly SchedulerUiEvent[], shiftId: string, pickedId: string): WhyNotActionInput => ({
   checkMust,
+  hourFormat: "24",
   events,
   nameOf,
   names: englishDateNames,
@@ -192,8 +194,8 @@ function swapsWhenBothMovesPass(): void {
       ],
     );
     assert.deepEqual(action.lines, [
-      { text: `Ava takes ${whyNotShiftLabel(events[1] as SchedulerUiEvent, englishDateNames)}`, tone: "move" },
-      { text: `Sam takes ${whyNotShiftLabel(events[0] as SchedulerUiEvent, englishDateNames)}`, tone: "move" },
+      { text: `Ava takes ${whyNotShiftLabel(events[1] as SchedulerUiEvent, englishDateNames, "24")}`, tone: "move" },
+      { text: `Sam takes ${whyNotShiftLabel(events[0] as SchedulerUiEvent, englishDateNames, "24")}`, tone: "move" },
     ]);
   }
   // The swap fixes what the board counted before it.
@@ -215,7 +217,7 @@ function namesTheShiftLeftOpenOtherwise(): void {
   const action = whyNotAction(actionInput(events, "d2b", "ava"));
   assert.deepEqual(action, {
     kind: "leftOpen",
-    text: `Ava's ${whyNotShiftLabel(events[0] as SchedulerUiEvent, englishDateNames)} would be left open`,
+    text: `Ava's ${whyNotShiftLabel(events[0] as SchedulerUiEvent, englishDateNames, "24")} would be left open`,
   });
   // An open shift has nobody to swap with.
   const open = [shift("d2a", "ava", day(2, 7), 8), shift("d2b", "open", day(2, 7), 8)];
@@ -250,8 +252,8 @@ namesTheShiftLeftOpenOtherwise();
 // A shift with no name is named by its time alone: no stray separator, never its id (AGENTS.md 0.1).
 {
   const nameless = shift("x1", "ava", day(3, 7), 8, { title: "" });
-  const named = whyNotShiftLabel(shift("x1", "ava", day(3, 7), 8), englishDateNames);
-  assert.equal(whyNotShiftLabel(nameless, englishDateNames), named.slice(named.indexOf(" · ") + 3));
-  assert.equal(whyNotShiftLabel(nameless, englishDateNames).includes("·"), false);
+  const named = whyNotShiftLabel(shift("x1", "ava", day(3, 7), 8), englishDateNames, "24");
+  assert.equal(whyNotShiftLabel(nameless, englishDateNames, "24"), named.slice(named.indexOf(" · ") + 3));
+  assert.equal(whyNotShiftLabel(nameless, englishDateNames, "24").includes("·"), false);
 }
 console.log("whyNot tests passed");

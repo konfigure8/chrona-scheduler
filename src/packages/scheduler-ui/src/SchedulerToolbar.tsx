@@ -234,6 +234,69 @@ function DateNavigator(props: {
   );
 }
 
+/**
+ * One day behind a calendar icon, for a panel beside the view that shows a day of the board's dates (the board's
+ * map): the toolbar's own picker, limited to those dates. The days outside them can't be picked, and `note` under
+ * the calendar says why.
+ */
+export function BoardDayPicker(props: {
+  readonly value: Date;
+  /** The first and the last day that can be picked. */
+  readonly min: Date;
+  readonly max: Date;
+  /** The day as the button writes it. */
+  readonly label: string;
+  /** The button's tooltip and the calendar's name. */
+  readonly tooltip: string;
+  /** Under the calendar: why the other days can't be picked. */
+  readonly note: string;
+  readonly onPick: (day: Date) => void;
+  readonly today?: Date;
+  readonly weekStartsOn?: number;
+  readonly testId?: string;
+}): JSX.Element {
+  const strings = useSchedulerStrings();
+  const [open, setOpen] = React.useState(false);
+  const mountNode = useFullScreen()?.mountNode;
+  const names = React.useMemo(() => dateNamesFrom(strings), [strings]);
+  const localized = React.useMemo(() => calendarStrings(strings, names), [strings, names]);
+  const formatting = React.useMemo(() => calendarDateFormatting(names), [names]);
+  return (
+    <Popover mountNode={mountNode} onOpenChange={(_event, data) => setOpen(data.open)} open={open} positioning="below-start" trapFocus>
+      <PopoverTrigger disableButtonEnhancement>
+        <Tooltip content={props.tooltip} mountNode={mountNode} relationship="description">
+          <Button appearance="subtle" className="chrona-sched__toolbar-range chrona-sched__day-picker-button" data-testid={props.testId} icon={<CalendarLtr20Regular />} size="medium">
+            {props.label}
+          </Button>
+        </Tooltip>
+      </PopoverTrigger>
+      <PopoverSurface aria-label={props.tooltip}>
+        <Calendar
+          dateRangeType={DateRangeType.Day}
+          dateTimeFormatter={formatting}
+          firstDayOfWeek={(props.weekStartsOn ?? DayOfWeek.Monday) as DayOfWeek}
+          highlightSelectedMonth
+          isMonthPickerVisible={false}
+          maxDate={props.max}
+          minDate={props.min}
+          onDismiss={() => setOpen(false)}
+          onSelectDate={(date) => {
+            setOpen(false);
+            props.onPick(date);
+          }}
+          showGoToToday={false}
+          strings={localized}
+          today={props.today}
+          value={props.value}
+        />
+        <div className="chrona-sched__day-picker-note" data-testid="day-picker-note">
+          {props.note}
+        </div>
+      </PopoverSurface>
+    </Popover>
+  );
+}
+
 function timeScaleOptionLabel(
   strings: SchedulerStrings,
   minutes: number,

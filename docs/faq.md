@@ -15,44 +15,38 @@ The solution appears in the Solutions list, under the **Managed** filter, and th
 The platform finishes the import in the background for a minute or so after the banner. Wait a minute and select **Save** again.
 
 ### Does anyone need a Chrona account?
-No. The scheduler works without one. **Try a free sample run** in the Auto Schedule dialog connects your environment to the Chrona service without a sign-up form. A Chrona account matters only for plans and usage.
+Not for drag and drop or for setting a scheduler up in Chrona Data Wrangler: they work without one. Auto Schedule needs your organisation's Chrona account, because its five free resources a month are counted for the account. An administrator connects the environment in **Scheduler settings** > **Auto Schedule** > **Connect**, without a sign-up form.
 
 ### Connect says my organisation already has a Chrona account
-Each organisation has one Chrona account. Its first environment connects at once. Each further environment needs an owner or admin of the account to approve it in the Chrona Portal, under **Needs your attention**. Then select **Try a free sample run** again within 24 hours.
+Each organisation has one Chrona account. Its first environment connects at once. Each further environment needs an owner or admin of the account to approve it in the Chrona Portal, under **Needs your attention**. Then select **Connect** again within 24 hours.
 
-## Binding the scheduler
+### I updated from a 0.1 version. Where did my scheduler on a view go?
+From 0.2.0, Chrona Scheduler is no longer put on a view: each scheduler's board is on its record, on the **Board** tab. You don't need to take Chrona Scheduler off your views before the import. A view that still has it shows a notice that says where the board is now. Nothing is converted: set each scheduler up once in **Scheduler settings** > **Data** > **Start setup**, then set its board in **Scheduler settings** > **Board**. A scheduler's resource mapping, its capacity hours, the overlap rule's **Off** and **Warn**, several views on one scheduler and each view's own display settings don't carry over.
 
-### Chrona Scheduler is not in the Add a component list.
-Select **Get more components**, select the **Chrona Scheduler** row, then **Add**. It then appears in the list. The added entry does not survive leaving the designer without saving.
+## Setting up a scheduler
 
-### Done stays grey in the property pane.
-Title, Start and End must be bound first.
+### The Board tab says the scheduler isn't set up yet.
+Select **Scheduler settings** there, or the gear on the board, then **Data** > **Start setup**, and activate a setup. See [Set up on your own tables](https://chrona365.com/docs/scheduler/data-wrangler).
 
-### Resource does not offer Owner.
-Resource takes a plain lookup to one table. Add a lookup column, for example Assigned to, pointing at User or your people table. When you create that column, the related table search for "User" lists several tables; choose the entry named exactly User.
+### My work table isn't offered.
+Chrona Data Wrangler offers a work table only when it has a lookup to the resource table you picked. Add a lookup column, for example Assigned to, pointing at your resource table. Virtual and external tables can't be used.
 
-### The property pane shows loading placeholders that never resolve.
-That happens when the bindings of a view that already has the scheduler are edited again. Add the scheduler to a fresh view instead.
-
-### My new columns are not on the form.
-After adding columns, select **Update forms and views**, pick the columns, then **Update**, then **Publish all customizations** under Solutions. The app can keep the old form for a few minutes; reload it.
-
-### Which platforms should I tick under Show component on?
-Keep Web and Tablet and untick Mobile. A phone layout is not part of this release.
+### My new columns are not offered.
+After adding columns, select **Publish all customizations** under Solutions, then open Chrona Data Wrangler again.
 
 ## Using it
 
-### What is saved when I drag a row?
-The row's start, end and, with a Resource binding, its lookup. Every edit writes to your table at once; Undo and Redo write back the same way.
+### What is saved when I drag a work item?
+Its resource lookup and, when you move it in time, its start and end, on your own row, at once. With travel on, the trips the move changes are saved in its **Travel** column too.
 
 ### What does Auto Schedule send?
-A pseudonymous copy of the rows in the period: each person or asset becomes the same placeholder in every run, a keyed one-way hash of its id, and no personal names or titles travel. The run also carries the calendar's name, so Plan and billing can show usage by calendar. You can read the exact payload before the first run from the Auto Schedule dialog. The answer comes back as a proposal on the board; nothing is written until you select **Apply**.
+The work items and resources of the run's planning window: their times, their skills and territories as codes, and with travel on their coordinates. Each work item goes by its record id; each resource goes as a keyed one-way hash of its id. No names, labels or notes travel. From Chrona, only coordinates go on to its routing sources. With the map open, the board also sends Chrona the coordinates of the routes it draws and reads Chrona's own map file. Until you connect, nothing leaves your environment. The answer comes back as a proposal on the board; nothing is written until you select **Apply**.
 
 ### What does a connected environment cost?
-Nothing for the scheduler. A connected environment gets a free daily allowance of Auto Schedule runs. Scenario solutions such as Chrona Workforce Scheduler are licensed separately.
+Nothing for the scheduler. Auto Schedule is free forever for up to five resources a month on your Chrona account: each resource in a run counts once a month, across every scheduler, site and environment. Above five, start a free trial or subscribe in [Plan and billing](https://chrona365.com/docs/account/billing#chrona-scheduler). Travel times and the map are included with every Chrona account: you need no map account and no key, and Chrona charges nothing for them. Scenario solutions such as Chrona Workforce Scheduler are licensed separately.
 
-### What happens when the day's free allowance is used up?
-The board says so beside **Auto Schedule**, which runs again the next day. Scheduling itself keeps working.
+### What happens above five resources?
+Auto Schedule says it can't run, with the reason: "This run would bring Auto Schedule to 6 resources this month, and 5 are free." Start a free trial or subscribe in Plan and billing, or plan fewer resources with **Which resources**. Scheduling by hand keeps working.
 
 ## Languages
 
@@ -73,7 +67,7 @@ The user's Power Apps language selects available scheduler text. Dataverse insta
 
 ## Removing the solution
 
-Take Chrona Scheduler off every view that uses it first, then delete the solution from the Solutions list. The platform refuses to delete a solution a view still depends on and names those views.
+Delete the solution from the Solutions list. The platform refuses to delete a solution that something of yours still depends on, such as an app with the Chrona Scheduler table, and names it: take it out first.
 
 ## Help
 

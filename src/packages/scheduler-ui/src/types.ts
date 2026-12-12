@@ -148,6 +148,14 @@ export interface SchedulerUiEvent {
   readonly code?: string;
   readonly color?: string;
   /**
+   * "tint" = the colour is drawn as a soft tint of itself with a stripe
+   * of the full colour on the leading edge, and the board's own text
+   * (Matt 2026-11-18: "tint, stripe no other changes"), for a host whose
+   * colours are a customer's own values: any colour reads calm and the
+   * text keeps its contrast. Absent = the colour fills the item, as before.
+   */
+  readonly colorStyle?: "tint";
+  /**
    * Busy elsewhere (Docs/domain_model.md, BUSY ELSEWHERE): the person's
    * shift on another board, which a solve must see but cannot move. It
    * travels pinned and as history, so it counts for rest, overlap and
@@ -223,6 +231,19 @@ export interface SchedulerUiEvent {
    * starts it on the snapped slot and keeps its length.
    */
   readonly undated?: boolean;
+  /**
+   * With `undated`: the host knows no length for the item, so the unscheduled list shows none (the placeholder
+   * `start` and `end` say nothing). Absent = the list shows the length from start to end, as before.
+   */
+  readonly lengthUnknown?: boolean;
+  /**
+   * What a drag of the item may change, for a host whose records decide it. "row": the row only; the item keeps its
+   * time (a drag across the grid, a drop from the side list and a Roster cell drop all leave its start and end as
+   * they are), and "Move to…" is not offered for it. "rowAndStart": the row and the start; the item keeps its
+   * length. With either, the item has no resize handles. Read it through `src/locks.ts`. Absent = a drag changes
+   * the row, the start and, by its edges, the length, as before.
+   */
+  readonly moves?: "row" | "rowAndStart";
 }
 
 /** Why a flagged generated shift could not be removed. */

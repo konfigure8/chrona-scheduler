@@ -107,6 +107,9 @@ function buildsLegendFromPresentKindsOnly(): void {
   assertEqual(entries[1]?.label, "Non-working time");
   assertEqual(entries[2]?.kind, "needsCover");
 
+  // A resource's own not-available time is said by its host's legend, as a break is: the package's legend leaves it out.
+  assertEqual(buildLegendEntries([{ end: new Date(2026, 7, 18), kind: "notAvailable", resourceId: "r1", start: new Date(2026, 7, 17) }], false).length, 0);
+
   assertEqual(buildLegendEntries(undefined, false).length, 0);
   assertEqual(buildLegendEntries([], true)[0]?.kind, "needsCover");
 }

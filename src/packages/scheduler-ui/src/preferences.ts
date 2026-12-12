@@ -12,6 +12,16 @@
  */
 
 export interface SchedulerPreferencesV1 {
+  /**
+   * The layout the planner chose, for a host that lets the planner choose one (the board on a scheduler's record).
+   * Absent for every host whose layout is the maker's setting.
+   */
+  readonly layout?: string;
+  /**
+   * What the planner colours the bars by, for a host that lets the planner choose (the board on a scheduler's
+   * record). Absent for every host whose colours are the maker's setting.
+   */
+  readonly colorBy?: string;
   /** The zoom saved before zoom was kept per interval; a Day zoom now. */
   readonly pxPerHour?: number;
   /** The zoom the planner chose in each interval (day, week, month, span). */
@@ -27,6 +37,13 @@ export interface SchedulerPreferencesV1 {
   /** True filters the unscheduled panel to the visible window. */
   readonly unscheduledInViewOnly?: boolean;
   readonly unscheduledPanelWidth?: number;
+  /** A host's panel beside the view (BoardExtension.viewPanel): whether the planner left it open, and its width. */
+  readonly viewPanelOpen?: boolean;
+  /** A host's header (BoardExtension.header): whether the planner left its open part open. Absent = the host's default. */
+  readonly headerOpen?: boolean;
+  readonly viewPanelWidth?: number;
+  /** A host's note of the work its last applied plan could not reach by road, with that plan's run (the board control's; kept as given). */
+  readonly noRoad?: { readonly runId?: string; readonly work: readonly string[]; readonly held: readonly string[] };
   readonly v: 1;
 }
 
@@ -84,6 +101,16 @@ export function createPreferenceStore(
       const unscheduledInViewOnly = raw["unscheduledInViewOnly"];
       const unscheduledPanelWidth = raw["unscheduledPanelWidth"];
       const scorecardHidden = raw["scorecardHidden"];
+      const viewPanelOpen = raw["viewPanelOpen"];
+      const headerOpen = raw["headerOpen"];
+      const viewPanelWidth = raw["viewPanelWidth"];
+      const noRoadRaw = raw["noRoad"] as { runId?: unknown; work?: unknown; held?: unknown } | null | undefined;
+      const noRoad =
+        typeof noRoadRaw === "object" && noRoadRaw !== null && Array.isArray(noRoadRaw.work) && Array.isArray(noRoadRaw.held)
+          ? { ...(typeof noRoadRaw.runId === "string" ? { runId: noRoadRaw.runId } : {}), held: noRoadRaw.held.filter((entry): entry is string => typeof entry === "string").slice(0, 500), work: noRoadRaw.work.filter((entry): entry is string => typeof entry === "string").slice(0, 500) }
+          : undefined;
+      const layout = raw["layout"];
+      const colorBy = raw["colorBy"];
       const rosterStatsRaw = raw["rosterStats"];
       const rosterStats = Array.isArray(rosterStatsRaw)
         ? rosterStatsRaw
@@ -105,6 +132,8 @@ export function createPreferenceStore(
             )
           : undefined;
       return {
+        ...(typeof layout === "string" && layout ? { layout } : {}),
+        ...(typeof colorBy === "string" && colorBy ? { colorBy } : {}),
         ...(typeof pxPerHour === "number" ? { pxPerHour } : {}),
         ...(typeof resourceColumnWidth === "number"
           ? { resourceColumnWidth }
@@ -119,6 +148,10 @@ export function createPreferenceStore(
         ...(typeof unscheduledPanelWidth === "number"
           ? { unscheduledPanelWidth }
           : {}),
+        ...(typeof viewPanelOpen === "boolean" ? { viewPanelOpen } : {}),
+        ...(typeof headerOpen === "boolean" ? { headerOpen } : {}),
+        ...(typeof viewPanelWidth === "number" ? { viewPanelWidth } : {}),
+        ...(noRoad ? { noRoad } : {}),
         ...(zoomByInterval ? { zoomByInterval } : {}),
         v: 1,
       };

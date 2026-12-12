@@ -10,20 +10,17 @@
     "noEmit": false,
     "noUncheckedIndexedAccess": true,
     "outDir": "../out-unit",
+    "resolveJsonModule": true,
     "rootDir": "..",
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2019",
     "types": [
-      "node",
-      "powerapps-component-framework"
+      "node"
     ]
   },
   "include": [
-    "../SchedulerControl/controlStrings.ts",
-    "../SchedulerControl/dataverseData.ts",
-    "../SchedulerControl/configLoader.ts",
-    "../SchedulerControl/refusedWrites.ts",
+    "../SchedulerControl/noticeKeys.ts",
     "./*.spec.ts"
   ]
 }

@@ -1,0 +1,1425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
+  <data name="agendaEmpty" xml:space="preserve">
+    <value>Nulla pianificato in questo periodo.</value>
+  </data>
+  <data name="apply" xml:space="preserve">
+    <value>Applica</value>
+  </data>
+  <data name="assignedTo" xml:space="preserve">
+    <value>Assegnato a</value>
+  </data>
+  <data name="dateLabelPattern" xml:space="preserve">
+    <value>{day} {month}</value>
+  </data>
+  <data name="dateLongPattern" xml:space="preserve">
+    <value>{day} {month} {year}</value>
+  </data>
+  <data name="dayLabelPattern" xml:space="preserve">
+    <value>{weekday} {day} {month}</value>
+  </data>
+  <data name="dayRangePattern" xml:space="preserve">
+    <value>{from}–{to} {month}</value>
+  </data>
+  <data name="dayShortPattern" xml:space="preserve">
+    <value>{weekday} {day}</value>
+  </data>
+  <data name="drillOnCallOpenMany" xml:space="preserve">
+    <value>{count} turni di reperibilità scoperti, non contati</value>
+  </data>
+  <data name="drillOnCallOpenOne" xml:space="preserve">
+    <value>1 turno di reperibilità scoperto, non contato</value>
+  </data>
+  <data name="gridTimeEnd" xml:space="preserve">
+    <value>Fine</value>
+  </data>
+  <data name="gridTimeReasons" xml:space="preserve">
+    <value>{reasons} · {reason}</value>
+  </data>
+  <data name="gridTimeTry" xml:space="preserve">
+    <value>Scegli un altro giorno o un’altra risorsa.</value>
+  </data>
+  <data name="legendOnCall" xml:space="preserve">
+    <value>Reperibilità</value>
+  </data>
+  <data name="legendName" xml:space="preserve">
+    <value>Legenda</value>
+  </data>
+  <data name="unassigned" xml:space="preserve">
+    <value>Non assegnato</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="capabilityAssignment" xml:space="preserve">
+    <value>assegnazioni</value>
+  </data>
+  <data name="capabilityAvailability" xml:space="preserve">
+    <value>disponibilità</value>
+  </data>
+  <data name="capabilityCost" xml:space="preserve">
+    <value>costi</value>
+  </data>
+  <data name="capabilityHours" xml:space="preserve">
+    <value>ore</value>
+  </data>
+  <data name="capabilityLocks" xml:space="preserve">
+    <value>blocchi</value>
+  </data>
+  <data name="capabilityRoles" xml:space="preserve">
+    <value>ruoli</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="conversionAllClear" xml:space="preserve">
+    <value>Nessuna segnalazione nei dati attuali. Conteggio locale, nessun invio.</value>
+  </data>
+  <data name="conversionAxisLabels" xml:space="preserve">
+    <value>Lun 8:00|Lun 12:00|Lun 16:00|Mar 8:00</value>
+  </data>
+  <data name="conversionClaimBase" xml:space="preserve">
+    <value>Lavoro assegnato. Conflitti risolti.</value>
+  </data>
+  <data name="conversionClaimRespected" xml:space="preserve">
+    <value>Criteri rispettati: {list}.</value>
+  </data>
+  <data name="conversionConnect" xml:space="preserve">
+    <value>Prova gratis</value>
+  </data>
+  <data name="conversionCountsSuffix" xml:space="preserve">
+    <value> — conteggio locale, nessun invio.</value>
+  </data>
+  <data name="conversionCoverageGaps" xml:space="preserve">
+    <value>{gaps} carenze di copertura</value>
+  </data>
+  <data name="conversionInfoBody" xml:space="preserve">
+    <value>Collegare Chrona non cambia il funzionamento del pianificatore.</value>
+  </data>
+  <data name="conversionInfoLead" xml:space="preserve">
+    <value>Facoltativo. Prova gratis.</value>
+  </data>
+  <data name="conversionInspect" xml:space="preserve">
+    <value>Vedi i dati esatti</value>
+  </data>
+  <data name="conversionLearnMore" xml:space="preserve">
+    <value>Scopri di più</value>
+  </data>
+  <data name="conversionLockLine" xml:space="preserve">
+    <value>Gratis. Senza carta. Nessun invio prima del collegamento. L'esempio non modifica mai i tuoi turni.</value>
+  </data>
+  <data name="conversionNotNow" xml:space="preserve">
+    <value>Non ora</value>
+  </data>
+  <data name="conversionOptimize" xml:space="preserve">
+    <value>Pianificazione automatica</value>
+  </data>
+  <data name="conversionPayloadNote" xml:space="preserve">
+    <value>Questo JSON esatto. Nessun invio prima del collegamento.</value>
+  </data>
+  <data name="conversionPitchMechanism" xml:space="preserve">
+    <value>Chrona valuta tutti i turni: competenze, disponibilità, ore, costi e conflitti.</value>
+  </data>
+  <data name="conversionPitchProblem" xml:space="preserve">
+    <value>Pianificare un elemento alla volta ignora le interazioni.</value>
+  </data>
+  <data name="conversionSampleAfter" xml:space="preserve">
+    <value>Dopo la pianificazione automatica</value>
+  </data>
+  <data name="conversionSampleBefore" xml:space="preserve">
+    <value>Prima</value>
+  </data>
+  <data name="conversionSampleCounts" xml:space="preserve">
+    <value>{open} elementi da assegnare · {conflicts} conflitti</value>
+  </data>
+  <data name="conversionSampleTitle" xml:space="preserve">
+    <value>Esempio di esecuzione</value>
+  </data>
+  <data name="conversionSentNothingElse" xml:space="preserve">
+    <value>Nient'altro: niente nomi, note, contatti o record non pertinenti</value>
+  </data>
+  <data name="conversionSentPeople" xml:space="preserve">
+    <value>Persone: ID risorsa, competenze, disponibilità, ore e tariffe</value>
+  </data>
+  <data name="conversionSentTitle" xml:space="preserve">
+    <value>Dati per un'esecuzione reale</value>
+  </data>
+  <data name="conversionSentWork" xml:space="preserve">
+    <value>Attività: orari, requisiti e ID dell'assegnatario</value>
+  </data>
+  <data name="conversionTitle" xml:space="preserve">
+    <value>Tutti i turni, in una volta</value>
+  </data>
+  <data name="delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="deleteConfirmAction" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="deleteConfirmCount" xml:space="preserve">
+    <value>Eliminare {count} elementi?</value>
+  </data>
+  <data name="deleteConfirmMessage" xml:space="preserve">
+    <value>Eliminare {title}? L'azione è irreversibile.</value>
+  </data>
+  <data name="deleteConfirmUndone" xml:space="preserve">
+    <value>L’azione è irreversibile.</value>
+  </data>
+  <data name="deleteConfirmTitle" xml:space="preserve">
+    <value>Conferma eliminazione</value>
+  </data>
+  <data name="dialogBestOptions" xml:space="preserve">
+    <value>Opzioni migliori</value>
+  </data>
+  <data name="dialogFinishAfterStart" xml:space="preserve">
+    <value>La fine deve seguire l'inizio.</value>
+  </data>
+  <data name="dialogNameRequired" xml:space="preserve">
+    <value>Il nome è obbligatorio.</value>
+  </data>
+  <data name="dialogNotAllowed" xml:space="preserve">
+    <value>Questa modifica non è consentita.</value>
+  </data>
+  <data name="dialogOtherOptions" xml:space="preserve">
+    <value>Altre</value>
+  </data>
+  <data name="directionEarlier" xml:space="preserve">
+    <value>Prima</value>
+  </data>
+  <data name="directionLater" xml:space="preserve">
+    <value>Dopo</value>
+  </data>
+  <data name="draftItem" xml:space="preserve">
+    <value>Nuovo elemento</value>
+  </data>
+  <data name="hoverHours" xml:space="preserve">
+    <value>{hours} h</value>
+  </data>
+  <data name="hoverHoursMinutes" xml:space="preserve">
+    <value>{hours} h {minutes} min</value>
+  </data>
+  <data name="hoverTimes" xml:space="preserve">
+    <value>Orari</value>
+  </data>
+  <data name="hoverDayTime" xml:space="preserve">
+    <value>{day} {time}</value>
+  </data>
+  <data name="hoverTimesLength" xml:space="preserve">
+    <value>{times} ({length})</value>
+  </data>
+  <data name="hoverWorkedAndSpan" xml:space="preserve">
+    <value>{worked} lavorate, arco di {span}</value>
+  </data>
+  <data name="hoverBreaks" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="hoverBreak" xml:space="preserve">
+    <value>Pausa</value>
+  </data>
+  <data name="hoverBreakPaid" xml:space="preserve">
+    <value>{break} (retribuita)</value>
+  </data>
+  <data name="hoverBreakUnpaid" xml:space="preserve">
+    <value>{break} (non retribuita)</value>
+  </data>
+  <data name="hoverPinned" xml:space="preserve">
+    <value>Fissato</value>
+  </data>
+  <data name="hoverSplitShift" xml:space="preserve">
+    <value>Turno spezzato</value>
+  </data>
+  <data name="emptyResources" xml:space="preserve">
+    <value>Nessuna risorsa. Controlla le impostazioni della vista.</value>
+  </data>
+  <data name="entitlementGrace" xml:space="preserve">
+    <value>Pagamento scaduto. Proroga fino al {date}</value>
+  </data>
+  <data name="entitlementLapsed" xml:space="preserve">
+    <value>Abbonamento Chrona scaduto. Pianificazione automatica e generazione sospese fino alla regolarizzazione del pagamento.</value>
+  </data>
+  <data name="entitlementPaused" xml:space="preserve">
+    <value>Pianificazione automatica sospesa dal {since}. Chrona non è raggiungibile; puoi continuare a pianificare.</value>
+  </data>
+  <data name="entitlementPlanUsage" xml:space="preserve">
+    <value>Piano e utilizzo</value>
+  </data>
+  <data name="entitlementRetry" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="finish" xml:space="preserve">
+    <value>Fine</value>
+  </data>
+  <data name="flagCauseAssigned" xml:space="preserve">
+    <value>assegnato</value>
+  </data>
+  <data name="flagCauseEdited" xml:space="preserve">
+    <value>modificato</value>
+  </data>
+  <data name="flagCausePinned" xml:space="preserve">
+    <value>fissato</value>
+  </data>
+  <data name="flagReason" xml:space="preserve">
+    <value>Non più necessario: {required} richiesti, {existing} presenti. Mantenuto perché {cause}.</value>
+  </data>
+  <data name="goToDate" xml:space="preserve">
+    <value>Vai alla data</value>
+  </data>
+  <data name="gridTimeCheckFailed" xml:space="preserve">
+    <value>Non è stato possibile controllare gli orari.</value>
+  </data>
+  <data name="gridTimeChecking" xml:space="preserve">
+    <value>Controllo degli orari…</value>
+  </data>
+  <data name="gridTimeDate" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="gridTimeDropHint" xml:space="preserve">
+    <value>Rilascia per impostare l’ora di inizio</value>
+  </data>
+  <data name="gridTimeInvalid" xml:space="preserve">
+    <value>Digita un orario, ad esempio {example}.</value>
+  </data>
+  <data name="gridTimeNoFit" xml:space="preserve">
+    <value>Nessun orario è adatto in questo giorno.</value>
+  </data>
+  <data name="gridTimeNoFitReason" xml:space="preserve">
+    <value>Nessun orario è adatto in questo giorno: {reason}</value>
+  </data>
+  <data name="gridTimeRequired" xml:space="preserve">
+    <value>Digita un’ora di inizio.</value>
+  </data>
+  <data name="gridTimeTitle" xml:space="preserve">
+    <value>Imposta ora di inizio</value>
+  </data>
+  <data name="interval" xml:space="preserve">
+    <value>Intervallo</value>
+  </data>
+  <data name="intervalDay" xml:space="preserve">
+    <value>Giorno</value>
+  </data>
+  <data name="intervalDaySpan" xml:space="preserve">
+    <value>Fascia</value>
+  </data>
+  <data name="intervalMonth" xml:space="preserve">
+    <value>Mese</value>
+  </data>
+  <data name="intervalWeek" xml:space="preserve">
+    <value>Settimana</value>
+  </data>
+  <data name="itemsCount" xml:space="preserve">
+    <value>{count} elementi</value>
+  </data>
+  <data name="legendBusyElsewhere" xml:space="preserve">
+    <value>Occupato altrove</value>
+  </data>
+  <data name="legendCustom" xml:space="preserve">
+    <value>Evidenziato</value>
+  </data>
+  <data name="legendHoliday" xml:space="preserve">
+    <value>Festivo</value>
+  </data>
+  <data name="legendNeedsCover" xml:space="preserve">
+    <value>Da coprire</value>
+  </data>
+  <data name="legendNonWorking" xml:space="preserve">
+    <value>Fuori orario</value>
+  </data>
+  <data name="legendPreferred" xml:space="preserve">
+    <value>Orari preferiti</value>
+  </data>
+  <data name="legendUnavailable" xml:space="preserve">
+    <value>Non disponibile</value>
+  </data>
+  <data name="legendUnpreferred" xml:space="preserve">
+    <value>Orari non preferiti</value>
+  </data>
+  <data name="listAnd" xml:space="preserve">
+    <value>e</value>
+  </data>
+  <data name="menuDeleteCount" xml:space="preserve">
+    <value>Elimina {count} elementi</value>
+  </data>
+  <data name="menuMoveTo" xml:space="preserve">
+    <value>Sposta a…</value>
+  </data>
+  <data name="menuMoveToCount" xml:space="preserve">
+    <value>Sposta {count} elementi a…</value>
+  </data>
+  <data name="menuOpen" xml:space="preserve">
+    <value>Apri</value>
+  </data>
+  <data name="menuOpenRecord" xml:space="preserve">
+    <value>Apri record</value>
+  </data>
+  <data name="menuPin" xml:space="preserve">
+    <value>Fissa</value>
+  </data>
+  <data name="menuPinCount" xml:space="preserve">
+    <value>Fissa {count} elementi</value>
+  </data>
+  <data name="menuReassign" xml:space="preserve">
+    <value>Riassegna a…</value>
+  </data>
+  <data name="menuReassignCount" xml:space="preserve">
+    <value>Riassegna {count} elementi a…</value>
+  </data>
+  <data name="menuUnpin" xml:space="preserve">
+    <value>Sblocca</value>
+  </data>
+  <data name="menuUnpinCount" xml:space="preserve">
+    <value>Sblocca {count} elementi</value>
+  </data>
+  <data name="menuUnschedule" xml:space="preserve">
+    <value>Rimuovi assegnazione</value>
+  </data>
+  <data name="menuUnscheduleCount" xml:space="preserve">
+    <value>Rimuovi l’assegnazione di {count} elementi</value>
+  </data>
+  <data name="unscheduleConfirmCount" xml:space="preserve">
+    <value>Mantengono l’orario e tornano in Non pianificati.</value>
+  </data>
+  <data name="monthMore" xml:space="preserve">
+    <value>+{count} altri</value>
+  </data>
+  <data name="monthsLong" xml:space="preserve">
+    <value>gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre</value>
+  </data>
+  <data name="monthsShort" xml:space="preserve">
+    <value>gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic</value>
+  </data>
+  <data name="moveAmount" xml:space="preserve">
+    <value>Quantità</value>
+  </data>
+  <data name="moveDialogTitle" xml:space="preserve">
+    <value>Sposta a</value>
+  </data>
+  <data name="moveDirection" xml:space="preserve">
+    <value>Direzione</value>
+  </data>
+  <data name="moveUnit" xml:space="preserve">
+    <value>Unità</value>
+  </data>
+  <data name="msgApplyUncheckable" xml:space="preserve">
+    <value>Impossibile leggere i turni all'avvio della pianificazione automatica: non si può applicare nulla. Scarta la proposta e riavvia la pianificazione automatica.</value>
+  </data>
+  <data name="msgApplyUnchecked" xml:space="preserve">
+    <value>Impossibile verificare se i turni sono cambiati dopo la pianificazione automatica: non è stato applicato nulla. Seleziona Applica per riprovare.</value>
+  </data>
+  <data name="msgApplyNoneSaved" xml:space="preserve">
+    <value>Impossibile salvare le modifiche. Restano nella proposta. Seleziona Applica per riprovare.</value>
+  </data>
+  <data name="msgApplyRestNotSaved" xml:space="preserve">
+    <value>Modifiche salvate: {saved} su {count}. Le altre non sono state salvate.</value>
+  </data>
+  <data name="msgApplySomeSaved" xml:space="preserve">
+    <value>Modifiche salvate: {saved} su {count}. Le altre restano nella proposta. Seleziona Applica per riprovare.</value>
+  </data>
+  <data name="msgCalendarUnread" xml:space="preserve">
+    <value>Impossibile leggere le impostazioni di questo pianificatore. Ricarica la pagina per riprovare.</value>
+  </data>
+  <data name="msgCannotCreateHere" xml:space="preserve">
+    <value>Impossibile creare qui</value>
+  </data>
+  <data name="msgCannotCreateNoColumns" xml:space="preserve">
+    <value>Impossibile creare qui: la bacheca non ha una colonna di inizio, di fine o di titolo.</value>
+  </data>
+  <data name="msgConnectAdminOnly" xml:space="preserve">
+    <value>Un amministratore collega Chrona a questo ambiente (ruolo Chrona Scheduler Admin).</value>
+  </data>
+  <data name="msgConnectFailed" xml:space="preserve">
+    <value>Collegamento a Chrona fallito: {message}</value>
+  </data>
+  <data name="msgConnected" xml:space="preserve">
+    <value>Chrona collegato ({limit} esecuzioni gratuite al giorno). Avvio della prima prova…</value>
+  </data>
+  <data name="msgConnectedUnlimited" xml:space="preserve">
+    <value>Chrona collegato. Avvio della prima pianificazione automatica…</value>
+  </data>
+  <data name="msgCreateFailed" xml:space="preserve">
+    <value>Impossibile creare {title} (colonne obbligatorie mancanti?)</value>
+  </data>
+  <data name="msgCreated" xml:space="preserve">
+    <value>{title} creato</value>
+  </data>
+  <data name="msgDeletedMany" xml:space="preserve">
+    <value>{count} elementi eliminati</value>
+  </data>
+  <data name="msgDeletedOne" xml:space="preserve">
+    <value>{title} eliminato</value>
+  </data>
+  <data name="msgLocalOnly" xml:space="preserve">
+    <value> (solo locale, senza Dataverse)</value>
+  </data>
+  <data name="msgMovedMany" xml:space="preserve">
+    <value>{count} elementi spostati</value>
+  </data>
+  <data name="msgNotSaved" xml:space="preserve">
+    <value>Non salvato: {reason}</value>
+  </data>
+  <data name="msgNotSavedMany" xml:space="preserve">
+    <value>Non salvato: {count} su {total} elementi. {reason}</value>
+  </data>
+  <data name="msgNotSavedNoColumns" xml:space="preserve">
+    <value>Non salvato: la bacheca non ha una colonna di inizio o di fine.</value>
+  </data>
+  <data name="msgNotSavedNoReason" xml:space="preserve">
+    <value>Dataverse ha rifiutato la modifica senza indicare il motivo. Riprova.</value>
+  </data>
+  <data name="msgNotSavedOne" xml:space="preserve">
+    <value>Non salvato: {title}. {reason}</value>
+  </data>
+  <data name="msgNotSavedReason" xml:space="preserve">
+    <value>{reason} Se succede di nuovo, mostra questo messaggio all'amministratore.</value>
+  </data>
+  <data name="msgPersonNotSaved" xml:space="preserve">
+    <value>Non salvato: la bacheca non è riuscita ad assegnare l'elemento. Riprova.</value>
+  </data>
+  <data name="fieldBundle" xml:space="preserve">
+    <value>Gruppo collegato</value>
+  </data>
+  <data name="fieldProvenance" xml:space="preserve">
+    <value>Origine</value>
+  </data>
+  <data name="fieldPublishState" xml:space="preserve">
+    <value>Pubblicazione</value>
+  </data>
+  <data name="fieldStatus" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="msgPinnedMany" xml:space="preserve">
+    <value>{count} elementi fissati</value>
+  </data>
+  <data name="msgPinnedOne" xml:space="preserve">
+    <value>{title} fissato</value>
+  </data>
+  <data name="msgRedid" xml:space="preserve">
+    <value>Modifica ripetuta</value>
+  </data>
+  <data name="msgRestoreSkipped" xml:space="preserve">
+    <value> ({count} elementi non ripristinati)</value>
+  </data>
+  <data name="msgResourcesUnread" xml:space="preserve">
+    <value>Impossibile caricare le risorse, quindi anche i loro elementi sono nascosti. Ricarica la pagina per riprovare.</value>
+  </data>
+  <data name="msgResourcesUnreadGrid" xml:space="preserve">
+    <value>Impossibile caricare le risorse.</value>
+  </data>
+  <data name="msgRestored" xml:space="preserve">
+    <value>Ripristinato</value>
+  </data>
+  <data name="msgResumeChanged" xml:space="preserve">
+    <value>Una pianificazione automatica è terminata mentre eri via, ma i turni sono cambiati. Il risultato non è più applicabile.</value>
+  </data>
+  <data name="msgRowCapReached" xml:space="preserve">
+    <value>Sono visibili solo le prime {count} righe. Filtra la vista per vedere le altre.</value>
+  </data>
+  <data name="msgRowsSkipped" xml:space="preserve">
+    <value>{count} righe ignorate (inizio/fine assente o non valido)</value>
+  </data>
+  <data name="msgSelected" xml:space="preserve">
+    <value>{title} selezionato</value>
+  </data>
+  <data name="msgSessionFailed" xml:space="preserve">
+    <value>Impossibile avviare la pianificazione automatica: {message}</value>
+  </data>
+  <data name="msgSolveNoPrivilege" xml:space="preserve">
+    <value>La pianificazione automatica richiede il ruolo Chrona Scheduler User.</value>
+  </data>
+  <data name="msgSolveNoCalendar" xml:space="preserve">
+    <value>Questa vista non ha ancora un pianificatore, quindi la pianificazione automatica non può partire.</value>
+  </data>
+  <data name="msgUndid" xml:space="preserve">
+    <value>Modifica annullata</value>
+  </data>
+  <data name="msgUnpinnedMany" xml:space="preserve">
+    <value>{count} elementi sbloccati</value>
+  </data>
+  <data name="msgUnpinnedOne" xml:space="preserve">
+    <value>{title} sbloccato</value>
+  </data>
+  <data name="msgUnscheduled" xml:space="preserve">
+    <value>Assegnazione di {title} rimossa</value>
+  </data>
+  <data name="msgUpdated" xml:space="preserve">
+    <value>{title} aggiornato</value>
+  </data>
+  <data name="msgViewSettingsUnread" xml:space="preserve">
+    <value>Impossibile leggere le impostazioni di questa visualizzazione. Ricarica la pagina per riprovare.</value>
+  </data>
+  <data name="msgYourTimeZone" xml:space="preserve">
+    <value>Il tuo fuso orario ({offset})</value>
+  </data>
+  <data name="msgNoTimeZone" xml:space="preserve">
+    <value>Questo pianificatore non ha un fuso orario, quindi ognuno vede gli orari nel proprio fuso orario. Apri il pianificatore da Impostazioni del pianificatore per impostarne uno.</value>
+  </data>
+  <data name="msgNoTimeZoneAskAdmin" xml:space="preserve">
+    <value>Questo pianificatore non ha un fuso orario, quindi ognuno vede gli orari nel proprio fuso orario. Chiedi all'amministratore di impostarne uno.</value>
+  </data>
+  <data name="msgNewSchedulerZone" xml:space="preserve">
+    <value>Il fuso orario del dispositivo non corrisponde a quello di Power Apps. Imposta lo stesso fuso in Power Apps (Impostazioni &gt; Impostazioni personali), poi riprova.</value>
+  </data>
+  <data name="msgWarningSuffix" xml:space="preserve">
+    <value> (avviso: {reason})</value>
+  </data>
+  <data name="name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="needsCover" xml:space="preserve">
+    <value>Da coprire</value>
+  </data>
+  <data name="newEvent" xml:space="preserve">
+    <value>Nuovo</value>
+  </data>
+  <data name="next" xml:space="preserve">
+    <value>Avanti</value>
+  </data>
+  <data name="noticeBlocked" xml:space="preserve">
+    <value>Non consentito: {reason}</value>
+  </data>
+  <data name="noticeWarning" xml:space="preserve">
+    <value>Nota: {reason}</value>
+  </data>
+  <data name="openChronaAccount" xml:space="preserve">
+    <value>Apri account Chrona</value>
+  </data>
+  <data name="periodNext" xml:space="preserve">
+    <value>Periodo successivo</value>
+  </data>
+  <data name="periodOf" xml:space="preserve">
+    <value>giorno {day} di {days}</value>
+  </data>
+  <data name="periodPrevious" xml:space="preserve">
+    <value>Periodo precedente</value>
+  </data>
+  <data name="periodBoundaryLabel" xml:space="preserve">
+    <value>Periodo dal {date}</value>
+  </data>
+  <data name="weekNumberLabel" xml:space="preserve">
+    <value>Sett. {week}</value>
+  </data>
+  <data name="pinnedNotice" xml:space="preserve">
+    <value>Fissato. Sblocca per modificare.</value>
+  </data>
+  <data name="previous" xml:space="preserve">
+    <value>Indietro</value>
+  </data>
+  <data name="proposalAppliedMany" xml:space="preserve">
+    <value>{count} modifiche applicate</value>
+  </data>
+  <data name="proposalAppliedOne" xml:space="preserve">
+    <value>1 modifica applicata</value>
+  </data>
+  <data name="proposalApply" xml:space="preserve">
+    <value>Applica</value>
+  </data>
+  <data name="proposalDiscard" xml:space="preserve">
+    <value>Scarta</value>
+  </data>
+  <data name="proposalEmpty" xml:space="preserve">
+    <value>Nessuna modifica proposta</value>
+  </data>
+  <data name="proposalDropped" xml:space="preserve">
+    <value>{count} scartati</value>
+  </data>
+  <data name="proposalDropChange" xml:space="preserve">
+    <value>Scarta modifica</value>
+  </data>
+  <data name="proposalKeepChange" xml:space="preserve">
+    <value>Mantieni modifica</value>
+  </data>
+  <data name="proposalKeepAll" xml:space="preserve">
+    <value>Mantieni tutte</value>
+  </data>
+  <data name="proposalKeepNone" xml:space="preserve">
+    <value>Non mantenere nessuna</value>
+  </data>
+  <data name="proposalPerPerson" xml:space="preserve">
+    <value>{count} modifiche, riassunte per persona.</value>
+  </data>
+  <data name="proposalPersonShifts" xml:space="preserve">
+    <value>{count} turni · {hours} h</value>
+  </data>
+  <data name="proposalPersonShiftOne" xml:space="preserve">
+    <value>1 turno · {hours} h</value>
+  </data>
+  <data name="proposalHeldBack" xml:space="preserve">
+    <value>Trattenute ({count})</value>
+  </data>
+  <data name="proposalHeldBackHint" xml:space="preserve">
+    <value>Ognuna creerebbe una doppia assegnazione, quindi Applica la esclude.</value>
+  </data>
+  <data name="proposalApplyAll" xml:space="preserve">
+    <value>Applica tutte e {count}</value>
+  </data>
+  <data name="proposalApplySome" xml:space="preserve">
+    <value>Applica {kept} su {count}</value>
+  </data>
+  <data name="proposalReviewHint" xml:space="preserve">
+    <value>Proposta in esame. Applica o scarta per modificare.</value>
+  </data>
+  <data name="proposalStoppedHint" xml:space="preserve">
+    <value>Interrotto in anticipo: il miglior piano turni finora. Applica o scarta per modificare.</value>
+  </data>
+  <data name="proposalShowCurrent" xml:space="preserve">
+    <value>Attuale</value>
+  </data>
+  <data name="proposalShowProposed" xml:space="preserve">
+    <value>Proposto</value>
+  </data>
+  <data name="proposalHoldCompare" xml:space="preserve">
+    <value>Tieni premuto per confrontare</value>
+  </data>
+  <data name="proposalChangesOnly" xml:space="preserve">
+    <value>Solo modifiche</value>
+  </data>
+  <data name="proposalPanelTitle" xml:space="preserve">
+    <value>Modifiche proposte</value>
+  </data>
+  <data name="proposalPanelToggle" xml:space="preserve">
+    <value>Modifiche proposte ({count})</value>
+  </data>
+  <data name="panelCollapse" xml:space="preserve">
+    <value>Comprimi</value>
+  </data>
+  <data name="panelExpand" xml:space="preserve">
+    <value>Espandi {title}</value>
+  </data>
+  <data name="infoButton" xml:space="preserve">
+    <value>Altre informazioni</value>
+  </data>
+  <data name="proposalGroupAssigned" xml:space="preserve">
+    <value>Assegnati ({count})</value>
+  </data>
+  <data name="proposalGroupMoved" xml:space="preserve">
+    <value>Spostati ({count})</value>
+  </data>
+  <data name="proposalGroupUnassigned" xml:space="preserve">
+    <value>Non assegnati ({count})</value>
+  </data>
+  <data name="proposalMustBroken" xml:space="preserve">
+    <value>Alcune regole obbligatorie violate</value>
+  </data>
+  <data name="proposalMustKept" xml:space="preserve">
+    <value>Tutte le regole obbligatorie rispettate</value>
+  </data>
+  <data name="proposalWas" xml:space="preserve">
+    <value>prima: {detail}</value>
+  </data>
+  <data name="proposalTitle" xml:space="preserve">
+    <value>Turni proposti</value>
+  </data>
+  <data name="proposalSummaryChangeOne" xml:space="preserve">
+    <value>1 modifica</value>
+  </data>
+  <data name="proposalSummaryChanges" xml:space="preserve">
+    <value>{count} modifiche</value>
+  </data>
+  <data name="proposalFilled" xml:space="preserve">
+    <value>{filled} turni coperti su {total}</value>
+  </data>
+  <data name="proposalLeftEnded" xml:space="preserve">
+    <value>Già terminati, lasciati scoperti: {count}</value>
+  </data>
+  <data name="proposalLeftPinned" xml:space="preserve">
+    <value>Fissati, lasciati scoperti: {count}</value>
+  </data>
+  <data name="scorecardLabel" xml:space="preserve">
+    <value>Rispetto ai turni attuali</value>
+  </data>
+  <data name="scoreFilled" xml:space="preserve">
+    <value>Turni coperti</value>
+  </data>
+  <data name="scoreFilledToday" xml:space="preserve">
+    <value>(ora {filled} / {total})</value>
+  </data>
+  <data name="scoreMustBroken" xml:space="preserve">
+    <value>Regole obbligatorie violate</value>
+  </data>
+  <data name="scoreNone" xml:space="preserve">
+    <value>Nessuna</value>
+  </data>
+  <data name="scoreSome" xml:space="preserve">
+    <value>Alcune</value>
+  </data>
+  <data name="scoreNotChecked" xml:space="preserve">
+    <value>Non verificato</value>
+  </data>
+  <data name="scoreChanges" xml:space="preserve">
+    <value>Modifiche</value>
+  </data>
+  <data name="scorePeople" xml:space="preserve">
+    <value>Persone coinvolte</value>
+  </data>
+  <data name="scoreVsNow" xml:space="preserve">
+    <value>{delta} vs attuale</value>
+  </data>
+  <data name="scoreNoChange" xml:space="preserve">
+    <value>Invariato</value>
+  </data>
+  <data name="scoreOfPeople" xml:space="preserve">
+    <value>su {count} persone</value>
+  </data>
+  <data name="scorecardToggle" xml:space="preserve">
+    <value>Indicatori</value>
+  </data>
+  <data name="scoreSearch" xml:space="preserve">
+    <value>Turnazioni valutate</value>
+  </data>
+  <data name="scoreSearchNote" xml:space="preserve">
+    <value>{better} miglioramenti · {seconds} s</value>
+  </data>
+  <data name="scoreSearchNoteOne" xml:space="preserve">
+    <value>1 miglioramento · {seconds} s</value>
+  </data>
+  <data name="scoreSearchUnit" xml:space="preserve">
+    <value>versioni</value>
+  </data>
+  <data name="proposalCheckFoundMany" xml:space="preserve">
+    <value>{count} modifiche non sono più aggiornate. Controllale, poi applica di nuovo.</value>
+  </data>
+  <data name="proposalCheckFoundOne" xml:space="preserve">
+    <value>1 modifica non è più aggiornata. Controllala, poi applica di nuovo.</value>
+  </data>
+  <data name="proposalDoubleBookingMany" xml:space="preserve">
+    <value>{count} doppie assegnazioni</value>
+  </data>
+  <data name="proposalDoubleBookingOne" xml:space="preserve">
+    <value>1 doppia assegnazione</value>
+  </data>
+  <data name="proposalDoubleBooks" xml:space="preserve">
+    <value>Doppia assegnazione di {person} con {title}</value>
+  </data>
+  <data name="proposalGroupOutOfDate" xml:space="preserve">
+    <value>Non aggiornate ({count})</value>
+  </data>
+  <data name="proposalOutOfDate" xml:space="preserve">
+    <value>{count} non aggiornate</value>
+  </data>
+  <data name="proposalOutOfDateOne" xml:space="preserve">
+    <value>1 non aggiornata</value>
+  </data>
+  <data name="proposalReasonChanged" xml:space="preserve">
+    <value>Modificato dopo la creazione del piano</value>
+  </data>
+  <data name="proposalReasonNewShift" xml:space="preserve">
+    <value>{person} ha ora un altro turno a quest'ora</value>
+  </data>
+  <data name="proposalReasonPersonChanged" xml:space="preserve">
+    <value>I dati di {person} sono cambiati dopo la creazione del piano</value>
+  </data>
+  <data name="proposalReasonStarted" xml:space="preserve">
+    <value>Già iniziato</value>
+  </data>
+  <data name="proposalReasonUnavailable" xml:space="preserve">
+    <value>{person} ora non è disponibile a quest'ora</value>
+  </data>
+  <data name="solvePeriodPassed" xml:space="preserve">
+    <value>Questo periodo è passato</value>
+  </data>
+  <data name="solveQueued" xml:space="preserve">
+    <value>In coda…</value>
+  </data>
+  <data name="solveElapsed" xml:space="preserve">
+    <value>{seconds} s</value>
+  </data>
+  <data name="reasonMinimumBreak" xml:space="preserve">
+    <value>Pausa inferiore a {minimum} min (intervallo: {gap} min)</value>
+  </data>
+  <data name="reasonOutsideGroup" xml:space="preserve">
+    <value>Fuori da {group}</value>
+  </data>
+  <data name="reasonOutsideHours" xml:space="preserve">
+    <value>Fuori orario ({start}‑{end})</value>
+  </data>
+  <data name="reasonOverlap" xml:space="preserve">
+    <value>Si sovrappone a un elemento esistente</value>
+  </data>
+  <data name="reassignDialogTitle" xml:space="preserve">
+    <value>Riassegna a</value>
+  </data>
+  <data name="redo" xml:space="preserve">
+    <value>Ripeti</value>
+  </data>
+  <data name="requiredSkills" xml:space="preserve">
+    <value>Ruoli richiesti</value>
+  </data>
+  <data name="resizeResources" xml:space="preserve">
+    <value>Ridimensiona colonna risorse</value>
+  </data>
+  <data name="resizeUnscheduled" xml:space="preserve">
+    <value>Ridimensiona pannello non pianificati</value>
+  </data>
+  <data name="resourceHeader" xml:space="preserve">
+    <value>Risorsa</value>
+  </data>
+  <data name="resumeChanged" xml:space="preserve">
+    <value>Una pianificazione automatica è terminata mentre eri via, ma i turni sono cambiati. Il risultato non è più applicabile.</value>
+  </data>
+  <data name="resumeDiscard" xml:space="preserve">
+    <value>Scarta</value>
+  </data>
+  <data name="resumeFinished" xml:space="preserve">
+    <value>Una pianificazione automatica è terminata mentre eri via.</value>
+  </data>
+  <data name="resumeFollow" xml:space="preserve">
+    <value>Segui</value>
+  </data>
+  <data name="resumeReview" xml:space="preserve">
+    <value>Rivedi</value>
+  </data>
+  <data name="resumeRunning" xml:space="preserve">
+    <value>Una pianificazione automatica è in corso per questi turni.</value>
+  </data>
+  <data name="rosterCreateHint" xml:space="preserve">
+    <value>Premi INVIO su un giorno per aggiungere un elemento.</value>
+  </data>
+  <data name="rosterOpenShifts" xml:space="preserve">
+    <value>Turni aperti</value>
+  </data>
+  <data name="save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="solve" xml:space="preserve">
+    <value>Pianificazione automatica</value>
+  </data>
+  <data name="solveCapabilitiesLine" xml:space="preserve">
+    <value>Pianificazione automatica con: {list}</value>
+  </data>
+  <data name="solveFailed" xml:space="preserve">
+    <value>Pianificazione automatica non riuscita: {message}</value>
+  </data>
+  <data name="solveQuotaExhausted" xml:space="preserve">
+    <value>Esecuzioni gratuite di oggi esaurite. Torna domani o passa al piano illimitato.</value>
+  </data>
+  <data name="solveQuotaRemaining" xml:space="preserve">
+    <value>Restano {remaining} esecuzioni gratuite su {limit} oggi</value>
+  </data>
+  <data name="solveQuotaUpgrade" xml:space="preserve">
+    <value>Cambia piano</value>
+  </data>
+  <data name="solveSolving" xml:space="preserve">
+    <value>Pianificazione automatica…</value>
+  </data>
+  <data name="solveStop" xml:space="preserve">
+    <value>Interrompi e rivedi</value>
+  </data>
+  <data name="solveStopping" xml:space="preserve">
+    <value>Interruzione…</value>
+  </data>
+  <data name="solveRunTitle" xml:space="preserve">
+    <value>Pianificazione automatica di {shifts} turni per {workers} lavoratori</value>
+  </data>
+  <data name="solveStageReading" xml:space="preserve">
+    <value>Lettura di regole e lavoratori</value>
+  </data>
+  <data name="solveStageFirst" xml:space="preserve">
+    <value>Prima turnazione</value>
+  </data>
+  <data name="solveStageImproving" xml:space="preserve">
+    <value>Miglioramento</value>
+  </data>
+  <data name="solveStagePolish" xml:space="preserve">
+    <value>Rifinitura finale</value>
+  </data>
+  <data name="solveChartLabel" xml:space="preserve">
+    <value>Qualità della turnazione durante il calcolo</value>
+  </data>
+  <data name="solveChartBetter" xml:space="preserve">
+    <value>Meglio</value>
+  </data>
+  <data name="solveChartWorse" xml:space="preserve">
+    <value>Peggio</value>
+  </data>
+  <data name="solveCancelled" xml:space="preserve">
+    <value>Annullato. Nessuna modifica.</value>
+  </data>
+  <data name="solveConnectionLost" xml:space="preserve">
+    <value>Connessione persa durante la pianificazione automatica. Nessuna modifica.</value>
+  </data>
+  <data name="solveStoppedNothing" xml:space="preserve">
+    <value>Interrotto prima della prima turnazione. Nessuna modifica.</value>
+  </data>
+  <data name="solveStopFailed" xml:space="preserve">
+    <value>Impossibile interrompere l’esecuzione. Continua e il piano turni si aprirà al termine.</value>
+  </data>
+  <data name="start" xml:space="preserve">
+    <value>Inizio</value>
+  </data>
+  <data name="timeScale" xml:space="preserve">
+    <value>Scala temporale</value>
+  </data>
+  <data name="timeScaleLeast" xml:space="preserve">
+    <value>{count} minuti – meno spazio per i dettagli</value>
+  </data>
+  <data name="timeScaleMinutes" xml:space="preserve">
+    <value>{count} minuti</value>
+  </data>
+  <data name="timeScaleMost" xml:space="preserve">
+    <value>{count} minuti – più spazio per i dettagli</value>
+  </data>
+  <data name="timeScaleShort" xml:space="preserve">
+    <value>{count} min</value>
+  </data>
+  <data name="timeZoneChip" xml:space="preserve">
+    <value>Fuso orario visualizzato</value>
+  </data>
+  <data name="timelineLabel" xml:space="preserve">
+    <value>Cronologia risorse</value>
+  </data>
+  <data name="today" xml:space="preserve">
+    <value>Oggi</value>
+  </data>
+  <data name="undo" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="ungrouped" xml:space="preserve">
+    <value>Senza gruppo</value>
+  </data>
+  <data name="unitDays" xml:space="preserve">
+    <value>Giorni</value>
+  </data>
+  <data name="unitHours" xml:space="preserve">
+    <value>Ore</value>
+  </data>
+  <data name="unitWeeks" xml:space="preserve">
+    <value>Settimane</value>
+  </data>
+  <data name="unscheduleConfirmAction" xml:space="preserve">
+    <value>Rimuovi assegnazione</value>
+  </data>
+  <data name="unscheduleConfirmMessage" xml:space="preserve">
+    <value>Rimuovere l'assegnazione di {title}? Il turno mantiene l'orario e torna in Non pianificati per riassegnarlo.</value>
+  </data>
+  <data name="unscheduleConfirmCountTitle" xml:space="preserve">
+    <value>Rimuovere l’assegnazione di {count} elementi?</value>
+  </data>
+  <data name="unscheduleConfirmTitle" xml:space="preserve">
+    <value>Rimuovi assegnazione</value>
+  </data>
+  <data name="unscheduledAll" xml:space="preserve">
+    <value>Tutti</value>
+  </data>
+  <data name="unscheduledEmpty" xml:space="preserve">
+    <value>Tutto coperto.</value>
+  </data>
+  <data name="unscheduledEmptyInView" xml:space="preserve">
+    <value>Nulla in questo periodo.</value>
+  </data>
+  <data name="unscheduledEmptyShort" xml:space="preserve">
+    <value>Nessun turno aperto.</value>
+  </data>
+  <data name="unscheduledFilterLabel" xml:space="preserve">
+    <value>Filtra elementi non pianificati</value>
+  </data>
+  <data name="unscheduledInView" xml:space="preserve">
+    <value>Nella vista</value>
+  </data>
+  <data name="unscheduledLaneLabel" xml:space="preserve">
+    <value>Non pianificati · {count}</value>
+  </data>
+  <data name="unscheduledTitle" xml:space="preserve">
+    <value>Non pianificati</value>
+  </data>
+  <data name="weekdaysShort" xml:space="preserve">
+    <value>dom|lun|mar|mer|gio|ven|sab</value>
+  </data>
+  <data name="DataSet_WorkItems" xml:space="preserve">
+    <value>Attività</value>
+  </data>
+  <data name="Prop_CalendarConfig" xml:space="preserve">
+    <value>Configurazione (facoltativa)</value>
+  </data>
+  <data name="Prop_CalendarConfig_Desc" xml:space="preserve">
+    <value>ID o nome di un Chrona Scheduler. Lascia vuoto: Connect ne crea uno per questa vista.</value>
+  </data>
+  <data name="Prop_Title" xml:space="preserve">
+    <value>Titolo (obbligatorio)</value>
+  </data>
+  <data name="Prop_Title_Desc" xml:space="preserve">
+    <value>Testo sulle barre: colonna nome o oggetto.</value>
+  </data>
+  <data name="Prop_Code" xml:space="preserve">
+    <value>Codice (facoltativo)</value>
+  </data>
+  <data name="Prop_Code_Desc" xml:space="preserve">
+    <value>Codice breve di ogni turno nella griglia turni, ad es. AM. Altrimenti le iniziali del titolo.</value>
+  </data>
+  <data name="Prop_Start" xml:space="preserve">
+    <value>Inizio (obbligatorio)</value>
+  </data>
+  <data name="Prop_Start_Desc" xml:space="preserve">
+    <value>Data e ora di inizio.</value>
+  </data>
+  <data name="Prop_End" xml:space="preserve">
+    <value>Fine (obbligatoria)</value>
+  </data>
+  <data name="Prop_End_Desc" xml:space="preserve">
+    <value>Data e ora di fine.</value>
+  </data>
+  <data name="Prop_Resource" xml:space="preserve">
+    <value>Risorsa (corsie)</value>
+  </data>
+  <data name="Prop_Resource_Desc" xml:space="preserve">
+    <value>Ricerca della persona o del bene assegnato. Collegata: una corsia per persona. Non collegata: calendario. Usa una ricerca, non Proprietario.</value>
+  </data>
+  <data name="Prop_Status" xml:space="preserve">
+    <value>Stato (facoltativo)</value>
+  </data>
+  <data name="Prop_Status_Desc" xml:space="preserve">
+    <value>Colonna testo o scelta. Le righe aperte o non assegnate risultano da coprire.</value>
+  </data>
+  <data name="Prop_Group" xml:space="preserve">
+    <value>Gruppo (facoltativo)</value>
+  </data>
+  <data name="Prop_Group_Desc" xml:space="preserve">
+    <value>Colonna testo o scelta per raggruppare le righe, ad esempio per squadra.</value>
+  </data>
+  <data name="Prop_Pinned" xml:space="preserve">
+    <value>Fissato (facoltativo)</value>
+  </data>
+  <data name="Prop_Pinned_Desc" xml:space="preserve">
+    <value>Colonna Sì/No. Una riga fissata mantiene persona e orario nella pianificazione automatica.</value>
+  </data>
+  <data name="Prop_Bundle" xml:space="preserve">
+    <value>Gruppo collegato (facoltativo)</value>
+  </data>
+  <data name="Prop_Bundle_Desc" xml:space="preserve">
+    <value>Testo che collega righe pianificate insieme.</value>
+  </data>
+  <data name="Prop_PublishState" xml:space="preserve">
+    <value>Pubblicazione (facoltativa)</value>
+  </data>
+  <data name="Prop_PublishState_Desc" xml:space="preserve">
+    <value>Colonna testo o scelta per il ciclo di vita: bozza, pubblicato, ecc.</value>
+  </data>
+  <data name="Prop_Provenance" xml:space="preserve">
+    <value>Provenienza (facoltativa)</value>
+  </data>
+  <data name="Prop_Provenance_Desc" xml:space="preserve">
+    <value>Colonna testo o scelta che registra chi ha modificato la riga: persona o pianificazione automatica.</value>
+  </data>
+  <data name="Prop_WindowStart" xml:space="preserve">
+    <value>Inizio finestra (facoltativo)</value>
+  </data>
+  <data name="Prop_WindowStart_Desc" xml:space="preserve">
+    <value>Inizio più anticipato consentito.</value>
+  </data>
+  <data name="Prop_WindowEnd" xml:space="preserve">
+    <value>Fine finestra (facoltativa)</value>
+  </data>
+  <data name="Prop_WindowEnd_Desc" xml:space="preserve">
+    <value>Fine più tardiva consentita.</value>
+  </data>
+  <data name="Prop_Origin" xml:space="preserve">
+    <value>Origine generazione (facoltativa)</value>
+  </data>
+  <data name="Prop_Origin_Desc" xml:space="preserve">
+    <value>Testo per riconciliare le righe generate. Non collegare senza Chrona Workforce Scheduler.</value>
+  </data>
+  <data name="Prop_Role" xml:space="preserve">
+    <value>Ruolo</value>
+  </data>
+  <data name="Prop_Role_Desc" xml:space="preserve">
+    <value>Ricerca del ruolo richiesto. Le persone sono abbinate in base ai loro ruoli.</value>
+  </data>
+  <data name="Prop_Subgroup" xml:space="preserve">
+    <value>Sottogruppo</value>
+  </data>
+  <data name="Prop_Subgroup_Desc" xml:space="preserve">
+    <value>Secondo livello di corsia a cui appartiene l'elemento.</value>
+  </data>
+  <data name="nextMonth" xml:space="preserve">
+    <value>Mese successivo</value>
+  </data>
+  <data name="previousMonth" xml:space="preserve">
+    <value>Mese precedente</value>
+  </data>
+  <data name="schedulerSettings" xml:space="preserve">
+    <value>Impostazioni del pianificatore</value>
+  </data>
+  <data name="timeFormatPatternUnread" xml:space="preserve">
+    <value>Impossibile mostrare gli orari: Chrona non riesce a leggere il tuo formato ora di Power Apps. Impostalo in Power Apps (Impostazioni &gt; Impostazioni personali &gt; Formati) o scegli 12 ore o 24 ore in Impostazioni del pianificatore.</value>
+  </data>
+  <data name="timeFormatPatternUnreadAskAdmin" xml:space="preserve">
+    <value>Impossibile mostrare gli orari: Chrona non riesce a leggere il tuo formato ora di Power Apps. Impostalo in Power Apps (Impostazioni &gt; Impostazioni personali &gt; Formati) o chiedi al tuo amministratore di scegliere 12 ore o 24 ore in Impostazioni del pianificatore.</value>
+  </data>
+  <data name="timeFormatSettingUnread" xml:space="preserve">
+    <value>Impossibile mostrare gli orari: Chrona non riconosce il Formato ora di questo pianificatore. Scegli un formato in Impostazioni del pianificatore.</value>
+  </data>
+  <data name="timeFormatSettingUnreadAskAdmin" xml:space="preserve">
+    <value>Impossibile mostrare gli orari: Chrona non riconosce il Formato ora di questo pianificatore. Chiedi al tuo amministratore di scegliere un formato in Impostazioni del pianificatore.</value>
+  </data>
+  <data name="fullScreen" xml:space="preserve">
+    <value>Schermo intero</value>
+  </data>
+  <data name="fullScreenExit" xml:space="preserve">
+    <value>Esci da schermo intero</value>
+  </data>
+  <data name="weekdaysLong" xml:space="preserve">
+    <value>domenica|lunedì|martedì|mercoledì|giovedì|venerdì|sabato</value>
+  </data>
+  <data name="msgSettingsFailed" xml:space="preserve">
+    <value>Impossibile aprire le impostazioni del pianificatore</value>
+  </data>
+  <data name="msgSettingsUnreadGrid" xml:space="preserve">
+    <value>Impossibile caricare le impostazioni.</value>
+  </data>
+  <data name="noDate" xml:space="preserve">
+    <value>Senza data</value>
+  </data>
+  <data name="Prop_Duration" xml:space="preserve">
+    <value>Durata (facoltativa)</value>
+  </data>
+  <data name="Prop_Duration_Desc" xml:space="preserve">
+    <value>Minuti occupati da una riga senza data quando viene rilasciata nel calendario. Senza associazione, un'ora.</value>
+  </data>
+  <data name="scoreNotCounted" xml:space="preserve">
+    <value>Non conteggiato stavolta</value>
+  </data>
+  <data name="mustUncounted" xml:space="preserve">
+    <value>Una regola obbligatoria violata non è elencata qui.</value>
+  </data>
+  <data name="mustBreakdownTitle" xml:space="preserve">
+    <value>Regole obbligatorie</value>
+  </data>
+  <data name="mustRowRest" xml:space="preserve">
+    <value>Riposo tra turni</value>
+  </data>
+  <data name="mustRowDaysInARow" xml:space="preserve">
+    <value>Giorni consecutivi</value>
+  </data>
+  <data name="mustRowSite" xml:space="preserve">
+    <value>Sede errata</value>
+  </data>
+  <data name="mustRowSkills" xml:space="preserve">
+    <value>Competenze</value>
+  </data>
+  <data name="mustRowOnLeave" xml:space="preserve">
+    <value>Assente o non disponibile</value>
+  </data>
+  <data name="mustRowMaximumHours" xml:space="preserve">
+    <value>Ore massime</value>
+  </data>
+  <data name="mustRowDaysOff" xml:space="preserve">
+    <value>Giorni liberi</value>
+  </data>
+  <data name="mustRowWeeklyRest" xml:space="preserve">
+    <value>Riposo settimanale</value>
+  </data>
+  <data name="mustRowAverageHours" xml:space="preserve">
+    <value>Ore medie</value>
+  </data>
+  <data name="mustRowNights" xml:space="preserve">
+    <value>Turni di notte</value>
+  </data>
+  <data name="nightShift" xml:space="preserve">
+    <value>Turno di notte</value>
+  </data>
+  <data name="mustRowOther" xml:space="preserve">
+    <value>Altre regole obbligatorie</value>
+  </data>
+  <data name="mustKindOverlap" xml:space="preserve">
+    <value>Doppia assegnazione</value>
+  </data>
+  <data name="mustKindUnlisted" xml:space="preserve">
+    <value>Altre</value>
+  </data>
+  <data name="mustRowSummary" xml:space="preserve">
+    <value>{rule}: {now} ora, {proposed} nella proposta</value>
+  </data>
+  <data name="mustRowOpen" xml:space="preserve">
+    <value>{rule}: {now} ora, {proposed} nella proposta. Mostra turni</value>
+  </data>
+  <data name="mustUncheckedOne" xml:space="preserve">
+    <value>Non verificato per 1 persona</value>
+  </data>
+  <data name="mustUnchecked" xml:space="preserve">
+    <value>Non verificato per {count} persone</value>
+  </data>
+  <data name="mustNoAgreementOne" xml:space="preserve">
+    <value>1 persona non ha un accordo: riposo e limiti di giorni non verificati.</value>
+  </data>
+  <data name="mustNoAgreement" xml:space="preserve">
+    <value>{count} persone non hanno un accordo: riposo e limiti di giorni non verificati.</value>
+  </data>
+  <data name="mustNoAgreementNobody" xml:space="preserve">
+    <value>Nessuno ha un accordo: riposo e limiti di giorni non verificati.</value>
+  </data>
+  <data name="proposalMustKeptUncheckedOne" xml:space="preserve">
+    <value>Regole obbligatorie rispettate · non verificato per 1 persona</value>
+  </data>
+  <data name="proposalMustKeptUnchecked" xml:space="preserve">
+    <value>Regole obbligatorie rispettate · non verificato per {count} persone</value>
+  </data>
+  <data name="drillGroup" xml:space="preserve">
+    <value>{rule} ({count})</value>
+  </data>
+  <data name="drillGroupFixed" xml:space="preserve">
+    <value>{rule} ({count}) · risolto</value>
+  </data>
+  <data name="drillMore" xml:space="preserve">
+    <value>e altri {count}</value>
+  </data>
+  <data name="reasonFixesRest" xml:space="preserve">
+    <value>Corregge il riposo di {name} ({hours} h)</value>
+  </data>
+  <data name="reasonFixesDaysInARow" xml:space="preserve">
+    <value>Corregge i giorni consecutivi di {name}</value>
+  </data>
+  <data name="reasonFixesSite" xml:space="preserve">
+    <value>Corregge una sede errata</value>
+  </data>
+  <data name="reasonFixesSkill" xml:space="preserve">
+    <value>Corregge una competenza mancante</value>
+  </data>
+  <data name="reasonFixesMust" xml:space="preserve">
+    <value>Corregge una regola obbligatoria violata</value>
+  </data>
+  <data name="reasonAddsRest" xml:space="preserve">
+    <value>Crea un riposo breve per {name} ({hours} h)</value>
+  </data>
+  <data name="reasonAddsMust" xml:space="preserve">
+    <value>Viola una regola obbligatoria</value>
+  </data>
+  <data name="reasonUnpreferred" xml:space="preserve">
+    <value>{name} preferisce non lavorare in quell'orario</value>
+  </data>
+  <data name="reasonAvoidsUnpreferred" xml:space="preserve">
+    <value>Evita gli orari non preferiti di {name}</value>
+  </data>
+  <data name="reasonFillsOpen" xml:space="preserve">
+    <value>Copre un turno aperto</value>
+  </data>
+  <data name="reasonPersonFixesOne" xml:space="preserve">
+    <value>Corregge 1 violazione</value>
+  </data>
+  <data name="reasonPersonFixes" xml:space="preserve">
+    <value>Corregge {count} violazioni</value>
+  </data>
+  <data name="countsOnlyNote" xml:space="preserve">
+    <value>Turni numerosi: solo conteggi. I motivi non sono mostrati.</value>
+  </data>
+  <data name="tryAgain" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="menuWhyNot" xml:space="preserve">
+    <value>Perché non…?</value>
+  </data>
+  <data name="whyNotHeading" xml:space="preserve">
+    <value>Perché non?</value>
+  </data>
+  <data name="whyNotPerson" xml:space="preserve">
+    <value>Persona</value>
+  </data>
+  <data name="whyNotPlaceholder" xml:space="preserve">
+    <value>Digita un nome</value>
+  </data>
+  <data name="whyNotNoMatch" xml:space="preserve">
+    <value>Nessun risultato</value>
+  </data>
+  <data name="whyNotNow" xml:space="preserve">
+    <value>ora {name}</value>
+  </data>
+  <data name="whyNotChecking" xml:space="preserve">
+    <value>Verifica di {name}…</value>
+  </data>
+  <data name="whyNotVerdictMustOne" xml:space="preserve">
+    <value>{name} violerebbe 1 regola obbligatoria</value>
+  </data>
+  <data name="whyNotVerdictMust" xml:space="preserve">
+    <value>{name} violerebbe {count} regole obbligatorie</value>
+  </data>
+  <data name="whyNotVerdictShould" xml:space="preserve">
+    <value>{name} rispetta tutte le regole obbligatorie ma si adatta peggio</value>
+  </data>
+  <data name="whyNotVerdictEqual" xml:space="preserve">
+    <value>{name} si adatta altrettanto bene.</value>
+  </data>
+  <data name="whyNotVerdictEqualReview" xml:space="preserve">
+    <value>{name} si adatta altrettanto bene. La pianificazione automatica ha dovuto scegliere.</value>
+  </data>
+  <data name="whyNotVerdictBetter" xml:space="preserve">
+    <value>{name} si adatta meglio.</value>
+  </data>
+  <data name="whyNotTakingOff" xml:space="preserve">
+    <value>{name} perde il turno</value>
+  </data>
+  <data name="whyNotPrefers" xml:space="preserve">
+    <value>{name} preferisce lavorare in quell'orario</value>
+  </data>
+  <data name="ruleSpreadOfShifts" xml:space="preserve">
+    <value>Distribuzione dei turni</value>
+  </data>
+  <data name="ruleMinimumHours" xml:space="preserve">
+    <value>Ore minime</value>
+  </data>
+  <data name="whyNotLessEven" xml:space="preserve">
+    <value>{rule}: meno equilibrata</value>
+  </data>
+  <data name="whyNotMoreEven" xml:space="preserve">
+    <value>{rule}: più equilibrata</value>
+  </data>
+  <data name="whyNotWorse" xml:space="preserve">
+    <value>{rule}: peggio</value>
+  </data>
+  <data name="whyNotBetter" xml:space="preserve">
+    <value>{rule}: meglio</value>
+  </data>
+  <data name="whyNotNoAgreement" xml:space="preserve">
+    <value>{name} non ha un accordo: riposo e limiti di giorni non verificati.</value>
+  </data>
+  <data name="whyNotUnavailable" xml:space="preserve">
+    <value>Impossibile verificare ora</value>
+  </data>
+  <data name="whyNotRetryIn" xml:space="preserve">
+    <value>Impossibile verificare ora. Riprova tra {seconds} s.</value>
+  </data>
+  <data name="whyNotRosterChanged" xml:space="preserve">
+    <value>I turni sono cambiati.</value>
+  </data>
+  <data name="whyNotAskAgain" xml:space="preserve">
+    <value>Chiedi di nuovo</value>
+  </data>
+  <data name="whyNotAssign" xml:space="preserve">
+    <value>Assegna {name}</value>
+  </data>
+  <data name="whyNotSwap" xml:space="preserve">
+    <value>Scambia {name} e {other}</value>
+  </data>
+  <data name="whyNotTakes" xml:space="preserve">
+    <value>{name} prende {shift}</value>
+  </data>
+  <data name="whyNotLeftOpen" xml:space="preserve">
+    <value>{shift} di {name} resterebbe scoperto</value>
+  </data>
+  <data name="whyNotInReview" xml:space="preserve">
+    <value>Per usare {name}, scarta questa modifica e agisci dopo Applica.</value>
+  </data>
+  <data name="scorePreferences" xml:space="preserve">
+    <value>Preferenze rispettate</value>
+  </data>
+  <data name="scorePreferencesValue" xml:space="preserve">
+    <value>{met} su {total}</value>
+  </data>
+  <data name="scorePreferencesNone" xml:space="preserve">
+    <value>Nessuna preferenza inserita</value>
+  </data>
+  <data name="preferencesUnmetTitle" xml:space="preserve">
+    <value>Preferenze non rispettate</value>
+  </data>
+  <data name="msgCommandsFailed" xml:space="preserve">
+    <value>Impossibile caricare i comandi dell’app. Riapri il menu per riprovare.</value>
+  </data>
+</root>

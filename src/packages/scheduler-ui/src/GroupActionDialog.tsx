@@ -5,6 +5,7 @@ import {
   buildReassignChanges,
   dragResultChangesEvent,
   refusesChange,
+  shownKind,
   type OffsetUnit,
   type TimelineChange,
   type ValidateChange,
@@ -82,6 +83,13 @@ export function GroupActionDialog(props: GroupActionDialogProps): JSX.Element {
     : outcome.changes.find(
         (change) => change.verdict.kind === "warn" && change.verdict.reason,
       )?.verdict.reason;
+  // A block the host's planner can take anyway (ChangeVerdict.anyway, interactions.ts shownKind) is told as a note, as
+  // the place a drag is aimed at shows it: Apply is on, and "Not allowed" would say otherwise. Without it nothing changes.
+  const taken = outcome.blocked !== undefined && shownKind(outcome.blocked, takesBlockedChanges) === "warn" ? (outcome.blocked.reason ?? strings.dialogNotAllowed) : undefined;
+  // The reason line's place has a name, so Apply can say why it is refused or noted.
+  const reasonId = React.useRef(
+    `chrona-dialog-reason-${Math.random().toString(36).slice(2)}`,
+  ).current;
 
   const apply = (): void => {
     if (refusesChange(outcome.blocked, takesBlockedChanges)) {
@@ -187,32 +195,40 @@ export function GroupActionDialog(props: GroupActionDialogProps): JSX.Element {
               </select>
             </label>
           )}
-          {outcome.blocked ? (
-            <p className="chrona-sched__dialog-block" role="alert">
-              {outcome.blocked.reason
-                ? formatString(strings.noticeBlocked, {
-                    reason: outcome.blocked.reason,
-                  })
-                : strings.dialogNotAllowed}
-            </p>
-          ) : null}
-          {warning ? (
-            <p className="chrona-sched__dialog-warn" role="status">
-              {formatString(strings.noticeWarning, { reason: warning })}
-            </p>
-          ) : null}
+          {/* The reason line's place is kept, so the dialog stays as tall when a choice is refused or noted. */}
+          <div className="chrona-sched__dialog-reason" id={reasonId}>
+            {taken !== undefined ? (
+              <p className="chrona-sched__dialog-warn" role="status">
+                {formatString(strings.noticeWarning, { reason: taken })}
+              </p>
+            ) : outcome.blocked ? (
+              <p className="chrona-sched__dialog-block" role="alert">
+                {outcome.blocked.reason
+                  ? formatString(strings.noticeBlocked, {
+                      reason: outcome.blocked.reason,
+                    })
+                  : strings.dialogNotAllowed}
+              </p>
+            ) : null}
+            {warning ? (
+              <p className="chrona-sched__dialog-warn" role="status">
+                {formatString(strings.noticeWarning, { reason: warning })}
+              </p>
+            ) : null}
+          </div>
         </div>
         <div className="chrona-sched__dialog-actions">
+          <button onClick={onClose} type="button">
+            {strings.cancel}
+          </button>
           <button
+            aria-describedby={outcome.blocked || warning ? reasonId : undefined}
             className="chrona-sched__dialog-primary"
             disabled={refusesChange(outcome.blocked, takesBlockedChanges)}
             onClick={apply}
             type="button"
           >
             {strings.apply}
-          </button>
-          <button onClick={onClose} type="button">
-            {strings.cancel}
           </button>
         </div>
       </div>

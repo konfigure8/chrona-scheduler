@@ -102,6 +102,7 @@ const names = new Map([
   ["sam", "Sam"],
 ]);
 const context = {
+  hourFormat: "24" as const,
   eventsById: new Map(current.map((event) => [event.id, event])),
   nameOf: (id: string): string => names.get(id) ?? id,
   strings: defaultSchedulerStrings,

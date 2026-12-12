@@ -1,0 +1,1821 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
+  <data name="Ctl_SchedulerBoard" xml:space="preserve">
+    <value>Chrona Scheduler-bord</value>
+  </data>
+  <data name="Ctl_SchedulerBoard_Desc" xml:space="preserve">
+    <value>Toont de resources en het werk van een planner op het bord.</value>
+  </data>
+  <data name="Prop_Scheduler" xml:space="preserve">
+    <value>Planner (verplicht)</value>
+  </data>
+  <data name="Prop_Scheduler_Desc" xml:space="preserve">
+    <value>De naamkolom van de planner. Het besturingselement leest de record waarop het staat en wijzigt deze kolom nooit.</value>
+  </data>
+  <data name="sbCardAnywhere" xml:space="preserve">
+    <value>Overal</value>
+  </data>
+  <data name="sbCardDayUnread" xml:space="preserve">
+    <value>Niet leesbaar</value>
+  </data>
+  <data name="sbCardDoesntWorkIn" xml:space="preserve">
+    <value>Niet inzetbaar in</value>
+  </data>
+  <data name="sbCardExcluded" xml:space="preserve">
+    <value>Uitgesloten</value>
+  </data>
+  <data name="sbCardFailed" xml:space="preserve">
+    <value>De details kunnen niet worden geladen.</value>
+  </data>
+  <data name="sbCardHours" xml:space="preserve">
+    <value>Beschikbaarheid</value>
+  </data>
+  <data name="sbCardLinkName" xml:space="preserve">
+    <value>{section}: {link}, wordt geopend in een nieuw tabblad</value>
+  </data>
+  <data name="sbCardLoading" xml:space="preserve">
+    <value>Details laden…</value>
+  </data>
+  <data name="sbCardLocation" xml:space="preserve">
+    <value>Locatie</value>
+  </data>
+  <data name="sbCardMoreDay" xml:space="preserve">
+    <value>en nog 1 dag</value>
+  </data>
+  <data name="sbCardMoreDays" xml:space="preserve">
+    <value>en nog {count} dagen</value>
+  </data>
+  <data name="sbCardNoHours" xml:space="preserve">
+    <value>Niet beschikbaar</value>
+  </data>
+  <data name="sbCardNoRequired" xml:space="preserve">
+    <value>Geen</value>
+  </data>
+  <data name="sbCardNoSkills" xml:space="preserve">
+    <value>Geen vaardigheden</value>
+  </data>
+  <data name="sbCardNoTerritoryWork" xml:space="preserve">
+    <value>Geen werk met een gebied</value>
+  </data>
+  <data name="sbCardOpenMap" xml:space="preserve">
+    <value>Openen in Google Maps</value>
+  </data>
+  <data name="sbCardPreferred" xml:space="preserve">
+    <value>Voorkeur</value>
+  </data>
+  <data name="sbCardPrefers" xml:space="preserve">
+    <value>Voorkeur voor</value>
+  </data>
+  <data name="sbCardSkillFrom" xml:space="preserve">
+    <value>{skill} (vanaf {date})</value>
+  </data>
+  <data name="sbCardSkillTo" xml:space="preserve">
+    <value>{skill} (tot en met {date})</value>
+  </data>
+  <data name="sbCardStartLocation" xml:space="preserve">
+    <value>Startlocatie</value>
+  </data>
+  <data name="sbCardTimeWindow" xml:space="preserve">
+    <value>Tijdvenster</value>
+  </data>
+  <data name="sbCardWhyHoursLeftOut" xml:space="preserve">
+    <value>Gebruikelijke werktijden buiten beschouwing</value>
+  </data>
+  <data name="sbCardWhyNoRow" xml:space="preserve">
+    <value>Geen rij met Beschikbaar</value>
+  </data>
+  <data name="sbCardWhyNotWorking" xml:space="preserve">
+    <value>Geen gebruikelijke werkdag</value>
+  </data>
+  <data name="sbCardWorksIn" xml:space="preserve">
+    <value>Inzetbaar in</value>
+  </data>
+  <data name="sbColorNotHex" xml:space="preserve">
+    <value>Geen hex-kleur zoals #0078d4</value>
+  </data>
+  <data name="sbDropDoesntWorkInNamed" xml:space="preserve">
+    <value>Werkt niet in het gebied {territory}</value>
+  </data>
+  <data name="sbDropMissingSkill" xml:space="preserve">
+    <value>Vaardigheid ontbreekt: {skills}</value>
+  </data>
+  <data name="sbDropMissingSkills" xml:space="preserve">
+    <value>Vaardigheden ontbreken: {skills}</value>
+  </data>
+  <data name="sbDropTerritoryNamed" xml:space="preserve">
+    <value>{territory}: buiten het gebied ({resource})</value>
+  </data>
+  <data name="sbDropWindowFrom" xml:space="preserve">
+    <value>Start niet vóór {time}</value>
+  </data>
+  <data name="sbDropWindowTo" xml:space="preserve">
+    <value>Einde uiterlijk {time}</value>
+  </data>
+  <data name="sbGridTimeTry" xml:space="preserve">
+    <value>Probeer een andere dag of wissel van {resource}.</value>
+  </data>
+  <data name="sbLabelUnread" xml:space="preserve">
+    <value>Label niet leesbaar</value>
+  </data>
+  <data name="sbLeftOut" xml:space="preserve">
+    <value>{Resource}: niet op dit bord</value>
+  </data>
+  <data name="sbLeftOutResource" xml:space="preserve">
+    <value>De resource staat niet op dit bord</value>
+  </data>
+  <data name="sbLegendSkipped" xml:space="preserve">
+    <value>‘Automatisch plannen’ slaat deze over</value>
+  </data>
+  <data name="sbMapNotOpened" xml:space="preserve">
+    <value>De kaart kan niet worden geopend.</value>
+  </data>
+  <data name="sbMarkFix" xml:space="preserve">
+    <value>Open {record} om dit op te lossen.</value>
+  </data>
+  <data name="sbMarkFixRecord" xml:space="preserve">
+    <value>Open het record om dit op te lossen.</value>
+  </data>
+  <data name="sbMarkMore" xml:space="preserve">
+    <value>+{count} meer</value>
+  </data>
+  <data name="sbMarkNotShown" xml:space="preserve">
+    <value>Kan niet op het bord worden getoond</value>
+  </data>
+  <data name="sbMarkSkipped" xml:space="preserve">
+    <value>‘Automatisch plannen’ slaat dit over</value>
+  </data>
+  <data name="sbMinutes" xml:space="preserve">
+    <value>{minutes} min</value>
+  </data>
+  <data name="sbNameUnread" xml:space="preserve">
+    <value>Naam niet leesbaar</value>
+  </data>
+  <data name="sbNotAssigned" xml:space="preserve">
+    <value>Niet toegewezen</value>
+  </data>
+  <data name="sbOpenRecord" xml:space="preserve">
+    <value>{record} openen</value>
+  </data>
+  <data name="sbReading" xml:space="preserve">
+    <value>Bord laden…</value>
+  </data>
+  <data name="sbRecordNotOpened" xml:space="preserve">
+    <value>Kan deze record niet openen.</value>
+  </data>
+  <data name="sbRunResource" xml:space="preserve">
+    <value>Resource</value>
+  </data>
+  <data name="sbSettingsNotOpened" xml:space="preserve">
+    <value>Kan de plannerinstellingen niet openen.</value>
+  </data>
+  <data name="sbSideDated" xml:space="preserve">
+    <value>Met datum</value>
+  </data>
+  <data name="sbSideUndated" xml:space="preserve">
+    <value>Niet gepland</value>
+  </data>
+  <data name="sbSideEmpty" xml:space="preserve">
+    <value>Niets te plannen.</value>
+  </data>
+  <data name="sbSideTitle" xml:space="preserve">
+    <value>Te plannen: {Table}</value>
+  </data>
+  <data name="sbStateDraft" xml:space="preserve">
+    <value>Rond de configuratie af en activeer deze in de plannerinstellingen.</value>
+  </data>
+  <data name="sbStateFailedConnection" xml:space="preserve">
+    <value>De server is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.</value>
+  </data>
+  <data name="sbStateFailedScheduler" xml:space="preserve">
+    <value>De configuratie of de records van deze planner kunnen niet worden gelezen. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbStateFailedTable" xml:space="preserve">
+    <value>{Table}: lezen is mislukt. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbStateNoAccess" xml:space="preserve">
+    <value>Je hebt geen toegang tot de records die deze planner leest. Vraag je beheerder om leestoegang.</value>
+  </data>
+  <data name="sbStateNoAccessTable" xml:space="preserve">
+    <value>Je hebt geen toegang tot de tabel {table}. Vraag je beheerder om leestoegang.</value>
+  </data>
+  <data name="sbStateNoSettings" xml:space="preserve">
+    <value>De bordinstellingen van deze planner zijn niet ingesteld. Stel ze in bij de plannerinstellingen.</value>
+  </data>
+  <data name="sbStateNoSetup" xml:space="preserve">
+    <value>Deze planner is nog niet geconfigureerd. Configureer hem in de plannerinstellingen.</value>
+  </data>
+  <data name="sbStateNoSetupStart" xml:space="preserve">
+    <value>Deze planner is nog niet geconfigureerd. Start de configuratie om de tabellen te kiezen die hij plant.</value>
+  </data>
+  <data name="sbStateNoZone" xml:space="preserve">
+    <value>Deze planner heeft geen tijdzone. Stel de tijdzone in bij de plannerinstellingen.</value>
+  </data>
+  <data name="sbStateNotSaved" xml:space="preserve">
+    <value>Sla deze planner op om het bord te zien.</value>
+  </data>
+  <data name="sbStateRepair" xml:space="preserve">
+    <value>De configuratie van deze planner moet worden gerepareerd. Corrigeer deze in de plannerinstellingen.</value>
+  </data>
+  <data name="sbStateZoneUnknown" xml:space="preserve">
+    <value>Deze browser kent de tijdzone van deze planner, {zone}, niet. Stel een andere tijdzone in bij de plannerinstellingen.</value>
+  </data>
+  <data name="sbc_availability" xml:space="preserve">
+    <value>Beschikbaarheid</value>
+  </data>
+  <data name="sbc_endLocation" xml:space="preserve">
+    <value>Eindlocatie</value>
+  </data>
+  <data name="sbc_f_assignment" xml:space="preserve">
+    <value>Toewijzing</value>
+  </data>
+  <data name="sbc_f_color" xml:space="preserve">
+    <value>Kleur</value>
+  </data>
+  <data name="sbc_f_duration" xml:space="preserve">
+    <value>Duur</value>
+  </data>
+  <data name="sbc_f_end" xml:space="preserve">
+    <value>Einde</value>
+  </data>
+  <data name="sbc_f_endLatitude" xml:space="preserve">
+    <value>Eindbreedtegraad</value>
+  </data>
+  <data name="sbc_f_endLongitude" xml:space="preserve">
+    <value>Eindlengtegraad</value>
+  </data>
+  <data name="sbc_f_group" xml:space="preserve">
+    <value>Groep</value>
+  </data>
+  <data name="sbc_f_label" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="sbc_f_latitude" xml:space="preserve">
+    <value>Breedtegraad</value>
+  </data>
+  <data name="sbc_f_longitude" xml:space="preserve">
+    <value>Lengtegraad</value>
+  </data>
+  <data name="sbc_f_name" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="sbc_f_overhead" xml:space="preserve">
+    <value>Extra tijd bij aankomst</value>
+  </data>
+  <data name="sbc_f_pinned" xml:space="preserve">
+    <value>Vastgezet</value>
+  </data>
+  <data name="sbc_f_priority" xml:space="preserve">
+    <value>Prioriteit</value>
+  </data>
+  <data name="sbc_f_start" xml:space="preserve">
+    <value>Begin</value>
+  </data>
+  <data name="sbc_f_startLatitude" xml:space="preserve">
+    <value>Startbreedtegraad</value>
+  </data>
+  <data name="sbc_f_startLongitude" xml:space="preserve">
+    <value>Startlengtegraad</value>
+  </data>
+  <data name="sbc_f_subgroup" xml:space="preserve">
+    <value>Subgroep</value>
+  </data>
+  <data name="sbc_f_timeZone" xml:space="preserve">
+    <value>Tijdzone</value>
+  </data>
+  <data name="sbc_f_windowEnd" xml:space="preserve">
+    <value>Tijdvenster eindigt</value>
+  </data>
+  <data name="sbc_f_windowStart" xml:space="preserve">
+    <value>Tijdvenster begint</value>
+  </data>
+  <data name="sbc_requiredSkills" xml:space="preserve">
+    <value>Vereiste vaardigheden</value>
+  </data>
+  <data name="sbc_skills" xml:space="preserve">
+    <value>Vaardigheden</value>
+  </data>
+  <data name="sbc_territories" xml:space="preserve">
+    <value>Gebieden</value>
+  </data>
+  <data name="sbc_territory" xml:space="preserve">
+    <value>Gebied</value>
+  </data>
+  <data name="sbs_availabilityColumnEmpty" xml:space="preserve">
+    <value>Beschikbaarheid: {columnName} is leeg</value>
+  </data>
+  <data name="sbs_availabilityEndsBeforeStart" xml:space="preserve">
+    <value>Beschikbaarheid: eindigt vóór het begin</value>
+  </data>
+  <data name="sbs_availabilityNoEnd" xml:space="preserve">
+    <value>Beschikbaarheid: geen einde</value>
+  </data>
+  <data name="sbs_availabilityNoStart" xml:space="preserve">
+    <value>Beschikbaarheid: geen begin</value>
+  </data>
+  <data name="sbs_belowZero" xml:space="preserve">
+    <value>{Field}: onder nul</value>
+  </data>
+  <data name="sbs_cantRead" xml:space="preserve">
+    <value>{Field}: niet leesbaar</value>
+  </data>
+  <data name="sbs_endsBeforeStart" xml:space="preserve">
+    <value>Eindigt vóór het begin</value>
+  </data>
+  <data name="sbs_hoursSkipped" xml:space="preserve">
+    <value>Zomer-/wintertijd: {time} bestaat niet op {date}</value>
+  </data>
+  <data name="sbs_hoursTwice" xml:space="preserve">
+    <value>Zomer-/wintertijd: {time} komt twee keer voor op {date}</value>
+  </data>
+  <data name="sbs_longerThanWindow" xml:space="preserve">
+    <value>Langer dan het tijdvenster</value>
+  </data>
+  <data name="sbs_no" xml:space="preserve">
+    <value>Geen {field}</value>
+  </data>
+  <data name="sbs_noMatch" xml:space="preserve">
+    <value>{Field}: geen overeenkomst</value>
+  </data>
+  <data name="sbs_noTerritory" xml:space="preserve">
+    <value>Geen gebied</value>
+  </data>
+  <data name="sbs_noWindowEnd" xml:space="preserve">
+    <value>Geen einde van het tijdvenster</value>
+  </data>
+  <data name="sbs_noWindowStart" xml:space="preserve">
+    <value>Geen begin van het tijdvenster</value>
+  </data>
+  <data name="sbs_notHex" xml:space="preserve">
+    <value>{Field}: geen hex-kleur</value>
+  </data>
+  <data name="sbs_outOfRange" xml:space="preserve">
+    <value>{Field}: buiten het bereik</value>
+  </data>
+  <data name="sbs_outsideRegions" xml:space="preserve">
+    <value>Buiten ondersteunde regio’s</value>
+  </data>
+  <data name="sbs_pinnedLeftOut" xml:space="preserve">
+    <value>Vastgezet, maar {Resource} staat niet op dit bord</value>
+  </data>
+  <data name="sbs_pinnedLeftOutNoName" xml:space="preserve">
+    <value>Vastgezet, maar de resource staat niet op dit bord</value>
+  </data>
+  <data name="sbs_requiredSkillCantRead" xml:space="preserve">
+    <value>Vereiste vaardigheid: niet leesbaar</value>
+  </data>
+  <data name="sbs_skillCantRead" xml:space="preserve">
+    <value>Vaardigheid: niet leesbaar</value>
+  </data>
+  <data name="sbs_skillValidity" xml:space="preserve">
+    <value>Vaardigheid: geldigheid onbekend</value>
+  </data>
+  <data name="sbs_timeSkipped" xml:space="preserve">
+    <value>{Field}: tijd die de klok overslaat</value>
+  </data>
+  <data name="sbs_timeTwice" xml:space="preserve">
+    <value>{Field}: tijd die de klok twee keer toont</value>
+  </data>
+  <data name="sbs_tooLong" xml:space="preserve">
+    <value>{Field}: te lang</value>
+  </data>
+  <data name="sbs_windowEndsBeforeStart" xml:space="preserve">
+    <value>Tijdvenster eindigt vóór het begin</value>
+  </data>
+  <data name="sbs_zoneCantRead" xml:space="preserve">
+    <value>Tijdzone niet leesbaar</value>
+  </data>
+  <data name="sbs_zoneUnknown" xml:space="preserve">
+    <value>Onbekende tijdzone</value>
+  </data>
+  <data name="sbRunTitle" xml:space="preserve">
+    <value>‘Automatisch plannen’ starten?</value>
+  </data>
+  <data name="sbRunSubtitle" xml:space="preserve">
+    <value>Plant je werk voor de dagen hieronder.</value>
+  </data>
+  <data name="sbRunCantRun" xml:space="preserve">
+    <value>‘Automatisch plannen’ kan nog niet starten.</value>
+  </data>
+  <data name="sbRunDates" xml:space="preserve">
+    <value>Dagen</value>
+  </data>
+  <data name="sbRunDaysLabel" xml:space="preserve">
+    <value>Te plannen dagen</value>
+  </data>
+  <data name="sbRunDaysHint" xml:space="preserve">
+    <value>1 tot {most}, alleen voor deze run</value>
+  </data>
+  <data name="sbRunDaysInvalid" xml:space="preserve">
+    <value>Voer een geheel getal van 1 tot {most} in.</value>
+  </data>
+  <data name="sbRunDaysHintOpen" xml:space="preserve">
+    <value>Alleen voor deze run</value>
+  </data>
+  <data name="sbRunDaysInvalidOpen" xml:space="preserve">
+    <value>Voer een geheel aantal dagen in.</value>
+  </data>
+  <data name="sbRunSummary" xml:space="preserve">
+    <value>Overzicht</value>
+  </data>
+  <data name="sbRunWorkItems" xml:space="preserve">
+    <value>Werkitems</value>
+  </data>
+  <data name="sbRunWorkItem" xml:space="preserve">
+    <value>Werkitem</value>
+  </data>
+  <data name="sbRunResources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="sbRunLeftOutRow" xml:space="preserve">
+    <value>Overgeslagen</value>
+  </data>
+  <data name="sbRunLeftOutMany" xml:space="preserve">
+    <value>{count} {table} blijven buiten deze run</value>
+  </data>
+  <data name="sbRunLeftOutOne" xml:space="preserve">
+    <value>1 {record} blijft buiten deze run</value>
+  </data>
+  <data name="sbRunWhyNotReady" xml:space="preserve">
+    <value>{count} niet gereed</value>
+  </data>
+  <data name="sbRunWhyOutsideRegions" xml:space="preserve">
+    <value>{count} buiten ondersteunde regio’s</value>
+  </data>
+  <data name="sbRunWhyHeld" xml:space="preserve">
+    <value>{count} vastgezet</value>
+  </data>
+  <data name="sbRunWhyOutside" xml:space="preserve">
+    <value>{count} buiten deze dagen</value>
+  </data>
+  <data name="sbRunGo" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="sbRunNoteCounting" xml:space="preserve">
+    <value>Nog aan het tellen…</value>
+  </data>
+  <data name="sbRunNoteDays" xml:space="preserve">
+    <value>Voer de te plannen dagen in.</value>
+  </data>
+  <data name="sbRunNoteNothing" xml:space="preserve">
+    <value>Er is niets klaar om te plannen.</value>
+  </data>
+  <data name="sbRunNoteRefused" xml:space="preserve">
+    <value>‘Automatisch plannen’ kan nu niet starten.</value>
+  </data>
+  <data name="sbRunNoteSettings" xml:space="preserve">
+    <value>Pas de configuratie aan in de plannerinstellingen om te starten.</value>
+  </data>
+  <data name="sbRunNoteFewerDays" xml:space="preserve">
+    <value>Plan minder dagen om te starten.</value>
+  </data>
+  <data name="sbRunCountFailed" xml:space="preserve">
+    <value>Kan niet tellen wat deze run plant. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbRunStartFailed" xml:space="preserve">
+    <value>‘Automatisch plannen’ kon niet starten. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbRunChronaRefused" xml:space="preserve">
+    <value>Chrona heeft de run niet gestart.</value>
+  </data>
+  <data name="sbRunDayUsed" xml:space="preserve">
+    <value>De {minutes} minuten van vandaag voor ‘Automatisch plannen’ zijn op. Start het opnieuw na {time}.</value>
+  </data>
+  <data name="sbRunDayUsedUnclaimed" xml:space="preserve">
+    <value>Tot iemand van je organisatie zich aanmeldt bij de Chrona-portal, heeft ‘Automatisch plannen’ {minutes} minuten per dag, en die van vandaag zijn op. Meld je aan bij de Chrona-portal voor meer.</value>
+  </data>
+  <data name="sbRunInFlight" xml:space="preserve">
+    <value>‘Automatisch plannen’ loopt al voor deze planner.</value>
+  </data>
+  <data name="sbRunFreePlaces" xml:space="preserve">
+    <value>Alle plaatsen voor gratis ‘Automatisch plannen’ zijn nu bezet. Probeer het over een minuut opnieuw.</value>
+  </data>
+  <data name="sbRunFollow" xml:space="preserve">
+    <value>Voortgang tonen</value>
+  </data>
+  <data name="sbRunTooOften" xml:space="preserve">
+    <value>‘Automatisch plannen’ is te vaak gestart in één minuut. Probeer het over een minuut opnieuw.</value>
+  </data>
+  <data name="sbRunWindowNotSet" xml:space="preserve">
+    <value>Het planningsvenster van deze planner is niet ingesteld. Stel het in bij de plannerinstellingen.</value>
+  </data>
+  <data name="sbRunNotConnected" xml:space="preserve">
+    <value>Chrona is niet verbonden in deze omgeving. Vraag een beheerder om het te verbinden in de plannerinstellingen.</value>
+  </data>
+  <data name="sbRunNoWork" xml:space="preserve">
+    <value>{Table}: niets is klaar om te plannen in deze dagen. Los de gemarkeerde items op het bord op en start opnieuw.</value>
+  </data>
+  <data name="sbRunNoResources" xml:space="preserve">
+    <value>{Table}: niets is gereed en beschikbaar in deze dagen. Los de gemarkeerde items op het bord op en start opnieuw.</value>
+  </data>
+  <data name="sbRunByHand" xml:space="preserve">
+    <value>Deze planner wordt handmatig gepland, dus ‘Automatisch plannen’ draait niet. Wijzig de planningsmodus in de plannerinstellingen om het te gebruiken.</value>
+  </data>
+  <data name="sbRunTooMany" xml:space="preserve">
+    <value>Deze run zou {count} {table} plannen, en één run plant er hoogstens {most}. Plan minder dagen.</value>
+  </data>
+  <data name="sbRunTooSlow" xml:space="preserve">
+    <value>Het lezen van je records duurde te lang. Plan minder dagen en probeer het opnieuw.</value>
+  </data>
+  <data name="sbRunUnreachable" xml:space="preserve">
+    <value>Chrona is niet bereikbaar, dus er is geen run gestart. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbRunStartUnknown" xml:space="preserve">
+    <value>Chrona antwoordde niet op tijd. Probeer het opnieuw: er start geen tweede run.</value>
+  </data>
+  <data name="sbRunKeepWorking" xml:space="preserve">
+    <value>Je kunt intussen doorwerken.</value>
+  </data>
+  <data name="sbRunStepReading" xml:space="preserve">
+    <value>Je gegevens lezen</value>
+  </data>
+  <data name="sbRunStepChecking" xml:space="preserve">
+    <value>Controleren</value>
+  </data>
+  <data name="sbRunStepSending" xml:space="preserve">
+    <value>Verzenden</value>
+  </data>
+  <data name="sbRunStepScheduling" xml:space="preserve">
+    <value>Plannen</value>
+  </data>
+  <data name="sbRunStepDone" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="sbRunStepActive" xml:space="preserve">
+    <value>Bezig</value>
+  </data>
+  <data name="sbRunStepWaiting" xml:space="preserve">
+    <value>Wacht</value>
+  </data>
+  <data name="sbRunStepFailed" xml:space="preserve">
+    <value>Mislukt</value>
+  </data>
+  <data name="sbRunStepStopped" xml:space="preserve">
+    <value>Gestopt</value>
+  </data>
+  <data name="sbRunMinutes" xml:space="preserve">
+    <value>{minutes} min</value>
+  </data>
+  <data name="sbRunSeconds" xml:space="preserve">
+    <value>{seconds} s</value>
+  </data>
+  <data name="sbRunMinutesSeconds" xml:space="preserve">
+    <value>{minutes} min {seconds} s</value>
+  </data>
+  <data name="sbRunScenarios" xml:space="preserve">
+    <value>Geëvalueerde scenario’s</value>
+  </data>
+  <data name="sbRunScenariosNone" xml:space="preserve">
+    <value>Nog geen scenario’s geteld</value>
+  </data>
+  <data name="sbRunTimeLimit" xml:space="preserve">
+    <value>Maximaal {limit}</value>
+  </data>
+  <data name="sbRunStatusUnreadable" xml:space="preserve">
+    <value>Het antwoord van Chrona over deze run kan niet worden gelezen. Probeer het opnieuw.</value>
+  </data>
+  <data name="sbRunStop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="sbRunBackground" xml:space="preserve">
+    <value>Op de achtergrond uitvoeren</value>
+  </data>
+  <data name="sbRunStopFailed" xml:space="preserve">
+    <value>De run kon niet worden gestopt. Die loopt door.</value>
+  </data>
+  <data name="sbRunNoteStarting" xml:space="preserve">
+    <value>Stoppen kan zodra de run is gestart.</value>
+  </data>
+  <data name="sbRunStarting" xml:space="preserve">
+    <value>‘Automatisch plannen’ wordt gestart…</value>
+  </data>
+  <data name="sbRunFailed" xml:space="preserve">
+    <value>‘Automatisch plannen’ is mislukt, dus er is niets gepland. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbRunDataInvalid" xml:space="preserve">
+    <value>‘Automatisch plannen’ kon de gegevens van deze planner niet gebruiken, dus er is niets gepland. Controleer de configuratie in de plannerinstellingen en start opnieuw.</value>
+  </data>
+  <data name="sbRunOverdue" xml:space="preserve">
+    <value>De run was niet op tijd klaar, dus het bord wacht niet langer. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbRunLost" xml:space="preserve">
+    <value>De verbinding met de run is verbroken. Die loopt mogelijk nog. Controleer je verbinding en probeer het opnieuw.</value>
+  </data>
+  <data name="sbRunNoPlan" xml:space="preserve">
+    <value>De run is klaar, maar het plan kan niet worden gelezen. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbRunFinished" xml:space="preserve">
+    <value>Klaar.</value>
+  </data>
+  <data name="sbRunStopped" xml:space="preserve">
+    <value>Gestopt. Dit is het beste plan tot nu toe.</value>
+  </data>
+  <data name="sbRunStoppedNothing" xml:space="preserve">
+    <value>Gestopt voordat er een plan was. Er is niets gewijzigd.</value>
+  </data>
+  <data name="sbRunPlaced" xml:space="preserve">
+    <value>In het plan</value>
+  </data>
+  <data name="sbRunUnassigned" xml:space="preserve">
+    <value>Niet toegewezen</value>
+  </data>
+  <data name="sbRunBoardUnchanged" xml:space="preserve">
+    <value>Er verandert niets op het bord tot je het plan toepast.</value>
+  </data>
+  <data name="sbRunIndicatorDone" xml:space="preserve">
+    <value>Resultaat van ‘Automatisch plannen’</value>
+  </data>
+  <data name="sbRunIndicatorFailed" xml:space="preserve">
+    <value>‘Automatisch plannen’ mislukt</value>
+  </data>
+  <data name="sbRunNotStarted" xml:space="preserve">
+    <value>De run is niet gestart.</value>
+  </data>
+  <data name="sbRunLostTitle" xml:space="preserve">
+    <value>Verbinding verbroken</value>
+  </data>
+  <data name="sbRunFailedSubtitle" xml:space="preserve">
+    <value>De run is mislukt.</value>
+  </data>
+  <data name="sbRunLostSubtitle" xml:space="preserve">
+    <value>De verbinding is verbroken.</value>
+  </data>
+  <data name="sbRunReview" xml:space="preserve">
+    <value>Wijzigingen bekijken</value>
+  </data>
+  <data name="sbProposalReading" xml:space="preserve">
+    <value>Plan wordt gelezen…</value>
+  </data>
+  <data name="sbProposalFailed" xml:space="preserve">
+    <value>Kan het plan niet lezen</value>
+  </data>
+  <data name="sbProposalTakenOff" xml:space="preserve">
+    <value>{count} weggehaald</value>
+  </data>
+  <data name="sbProposalLeftUnassigned" xml:space="preserve">
+    <value>{count} niet toegewezen</value>
+  </data>
+  <data name="sbProposalCantSave" xml:space="preserve">
+    <value>{count} niet op te slaan</value>
+  </data>
+  <data name="sbProposalEmpty" xml:space="preserve">
+    <value>Het plan komt overeen met je records. Er valt niets te wijzigen.</value>
+  </data>
+  <data name="sbProposalDrop" xml:space="preserve">
+    <value>Verwerpen</value>
+  </data>
+  <data name="sbProposalKeep" xml:space="preserve">
+    <value>Behouden</value>
+  </data>
+  <data name="sbProposalDropHint" xml:space="preserve">
+    <value>Selecteer een wijziging op het bord om die te verwerpen.</value>
+  </data>
+  <data name="sbProposalDropCant" xml:space="preserve">
+    <value>Niet op te slane verwerpen</value>
+  </data>
+  <data name="sbProposalDiscard" xml:space="preserve">
+    <value>Voorstel verwerpen</value>
+  </data>
+  <data name="sbProposalDiscardOther" xml:space="preserve">
+    <value>De andere {count} verwerpen</value>
+  </data>
+  <data name="sbProposalNothingToSave" xml:space="preserve">
+    <value>Geen wijzigingen meer om toe te passen.</value>
+  </data>
+  <data name="sbMarkProposed" xml:space="preserve">
+    <value>Voorgestelde wijziging</value>
+  </data>
+  <data name="sbMarkFrom" xml:space="preserve">
+    <value>Was: {name}</value>
+  </data>
+  <data name="sbMarkNewlyAssigned" xml:space="preserve">
+    <value>Was: niet toegewezen</value>
+  </data>
+  <data name="sbMarkTimeMoved" xml:space="preserve">
+    <value>De tijd verandert</value>
+  </data>
+  <data name="sbMarkTakenOff" xml:space="preserve">
+    <value>Weggehaald bij {name}</value>
+  </data>
+  <data name="sbMarkTakenOffLegend" xml:space="preserve">
+    <value>Toewijzing weggehaald</value>
+  </data>
+  <data name="sbMarkDropped" xml:space="preserve">
+    <value>Wijziging verworpen</value>
+  </data>
+  <data name="sbMarkCantSave" xml:space="preserve">
+    <value>Niet op te slaan</value>
+  </data>
+  <data name="sbCantTimeChanged" xml:space="preserve">
+    <value>De tijd wijkt af van het record</value>
+  </data>
+  <data name="sbCantClosing" xml:space="preserve">
+    <value>Verwerp de wijziging of start ‘Automatisch plannen’ opnieuw.</value>
+  </data>
+  <data name="sbSaveUnassignedNoPlace" xml:space="preserve">
+    <value>{count} zonder plek in het plan</value>
+  </data>
+  <data name="sbSaveUnassignedTakenOff" xml:space="preserve">
+    <value>{count} met weggehaalde toewijzing</value>
+  </data>
+  <data name="sbSaveUnassignedDropped" xml:space="preserve">
+    <value>{count} in door jou verworpen wijzigingen, die blijven zoals ze zijn</value>
+  </data>
+  <data name="sbSaveUnassignedCant" xml:space="preserve">
+    <value>{count} in niet op te slane wijzigingen, die blijven zoals ze zijn</value>
+  </data>
+  <data name="sbSaveChangedMany" xml:space="preserve">
+    <value>Er is niets toegepast: {count} {table} zijn gewijzigd sinds je ze bekeek</value>
+  </data>
+  <data name="sbSaveChangedOne" xml:space="preserve">
+    <value>Er is niets toegepast: 1 {record} is gewijzigd sinds je het bekeek</value>
+  </data>
+  <data name="sbSaveNameReason" xml:space="preserve">
+    <value>{name}: {reason}</value>
+  </data>
+  <data name="sbChangedNotRead" xml:space="preserve">
+    <value>staat niet meer op het bord</value>
+  </data>
+  <data name="sbChangedPinned" xml:space="preserve">
+    <value>nu vastgezet</value>
+  </data>
+  <data name="sbChangedResource" xml:space="preserve">
+    <value>{resource}: niet meer gereed</value>
+  </data>
+  <data name="sbChangedTime" xml:space="preserve">
+    <value>de tijd is gewijzigd</value>
+  </data>
+  <data name="sbChangedOther" xml:space="preserve">
+    <value>is door iemand anders gewijzigd</value>
+  </data>
+  <data name="sbSaveReviewAgain" xml:space="preserve">
+    <value>Opnieuw bekijken</value>
+  </data>
+  <data name="sbSaveTryMoment" xml:space="preserve">
+    <value>Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbSaveBusy" xml:space="preserve">
+    <value>Chrona is nu druk. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbSaveRunGone" xml:space="preserve">
+    <value>Dit plan is verlopen</value>
+  </data>
+  <data name="sbSaveRunAgain" xml:space="preserve">
+    <value>Start ‘Automatisch plannen’ opnieuw.</value>
+  </data>
+  <data name="sbSaveNotPrepared" xml:space="preserve">
+    <value>De wijzigingen zijn niet meer klaar om toe te passen. Pas ze opnieuw toe.</value>
+  </data>
+  <data name="sbSaveNoWrite" xml:space="preserve">
+    <value>Je hebt schrijftoegang tot {table} nodig</value>
+  </data>
+  <data name="sbSaveNoWriteRecord" xml:space="preserve">
+    <value>Je hebt geen schrijftoegang tot {name}</value>
+  </data>
+  <data name="sbSaveNoWriteOne" xml:space="preserve">
+    <value>Je hebt geen schrijftoegang tot één record ({record})</value>
+  </data>
+  <data name="sbSaveAskAdmin" xml:space="preserve">
+    <value>Vraag het je beheerder.</value>
+  </data>
+  <data name="sbSaveByHand" xml:space="preserve">
+    <value>Deze planner wordt nu handmatig gepland, dus er is geen plan van ‘Automatisch plannen’ om toe te passen. Verwerp het voorstel.</value>
+  </data>
+  <data name="sbSaveTooMany" xml:space="preserve">
+    <value>Dit plan is te groot om toe te passen. Start ‘Automatisch plannen’ voor minder dagen.</value>
+  </data>
+  <data name="sbSaveTooSlow" xml:space="preserve">
+    <value>Het lezen van je records duurde te lang om dit plan toe te passen. Start ‘Automatisch plannen’ voor minder dagen.</value>
+  </data>
+  <data name="sbSaveDataInvalid" xml:space="preserve">
+    <value>Chrona kon de gegevens van deze planner niet gebruiken om het plan toe te passen. Controleer de configuratie in de plannerinstellingen en start ‘Automatisch plannen’ opnieuw.</value>
+  </data>
+  <data name="sbSaveExpired" xml:space="preserve">
+    <value>Deze wijzigingen zijn meer dan 15 minuten geleden voorbereid. Pas ze opnieuw toe.</value>
+  </data>
+  <data name="sbSaveOtherSave" xml:space="preserve">
+    <value>{Resource}: er wordt al iets opgeslagen. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbSaveChangedSince" xml:space="preserve">
+    <value>Records zijn intussen gewijzigd. Bekijk de wijzigingen opnieuw.</value>
+  </data>
+  <data name="sbSaveConflict" xml:space="preserve">
+    <value>Deze wijzigingen kunnen zo niet worden toegepast. Pas ze opnieuw toe.</value>
+  </data>
+  <data name="sbSaveWriteFailed" xml:space="preserve">
+    <value>Dataverse weigerde {name} op te slaan</value>
+  </data>
+  <data name="sbSaveWriteFailedOne" xml:space="preserve">
+    <value>Dataverse weigerde één record ({record}) op te slaan</value>
+  </data>
+  <data name="sbSaveUnreachable" xml:space="preserve">
+    <value>Chrona is niet bereikbaar. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbSaveDetails" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="sbSaveNotWritten" xml:space="preserve">
+    <value>De server gaf geen antwoord en er is niets toegepast. Je kunt opnieuw toepassen.</value>
+  </data>
+  <data name="sbSaveUnknown" xml:space="preserve">
+    <value>De server gaf geen antwoord, dus het resultaat is nog niet bekend. Controleer het resultaat voordat je opnieuw toepast.</value>
+  </data>
+  <data name="sbSaveCheckResult" xml:space="preserve">
+    <value>Resultaat controleren</value>
+  </data>
+  <data name="sbRuleMissingSkill" xml:space="preserve">
+    <value>Vereiste vaardigheid ontbreekt</value>
+  </data>
+  <data name="sbRuleTerritory" xml:space="preserve">
+    <value>Buiten het gebied ({resource})</value>
+  </data>
+  <data name="sbRuleExcluded" xml:space="preserve">
+    <value>{Resource}: uitgesloten</value>
+  </data>
+  <data name="sbDropOverlap" xml:space="preserve">
+    <value>Overlapt ander werk</value>
+  </data>
+  <data name="sbDropOverlapWith" xml:space="preserve">
+    <value>Overlapt {name}, {time}</value>
+  </data>
+  <data name="sbDropOutsideHours" xml:space="preserve">
+    <value>Buiten werktijd</value>
+  </data>
+  <data name="sbDropOvertime" xml:space="preserve">
+    <value>{amount} overuren</value>
+  </data>
+  <data name="sbDropPastOvertime" xml:space="preserve">
+    <value>Meer dan {amount} overuren</value>
+  </data>
+  <data name="sbDropBeforeHours" xml:space="preserve">
+    <value>Begint vóór werktijd</value>
+  </data>
+  <data name="sbDropNotAvailable" xml:space="preserve">
+    <value>Dan niet beschikbaar</value>
+  </data>
+  <data name="sbDropDoesntWorkIn" xml:space="preserve">
+    <value>Werkt niet in dit gebied</value>
+  </data>
+  <data name="sbDropOutsideWindow" xml:space="preserve">
+    <value>Buiten het tijdvenster</value>
+  </data>
+  <data name="sbDropPinned" xml:space="preserve">
+    <value>Vastgezet. Maak het los om het te verplaatsen.</value>
+  </data>
+  <data name="sbDropNotReady" xml:space="preserve">
+    <value>{Record} of {resource}: er is iets op te lossen</value>
+  </data>
+  <data name="sbDropKeepsTime" xml:space="preserve">
+    <value>Houdt zijn tijd. Wissel alleen van {resource}.</value>
+  </data>
+  <data name="sbDropKeepsLength" xml:space="preserve">
+    <value>Houdt zijn duur. Open het om de duur te wijzigen.</value>
+  </data>
+  <data name="sbDropNoTime" xml:space="preserve">
+    <value>Geen begin en einde. Open het om ze in te stellen.</value>
+  </data>
+  <data name="sbDropUnreadWork" xml:space="preserve">
+    <value>Niet te controleren: {record} is niet volledig leesbaar</value>
+  </data>
+  <data name="sbDropUnreadResource" xml:space="preserve">
+    <value>Niet te controleren: {resource} is niet volledig leesbaar</value>
+  </data>
+  <data name="sbDropSaving" xml:space="preserve">
+    <value>Opslaan…</value>
+  </data>
+  <data name="sbEditOffRules" xml:space="preserve">
+    <value>Slepen staat uit: de regels van deze planner konden niet worden gelezen.</value>
+  </data>
+  <data name="sbMarkSavedWarning" xml:space="preserve">
+    <value>Opgeslagen met een waarschuwing</value>
+  </data>
+  <data name="sbAnywayDrop" xml:space="preserve">
+    <value>Loslaten om toch toe te wijzen</value>
+  </data>
+  <data name="sbAnywayTitle" xml:space="preserve">
+    <value>Toch toewijzen</value>
+  </data>
+  <data name="sbAnywayLead" xml:space="preserve">
+    <value>Je regels staan dit niet toe:</value>
+  </data>
+  <data name="sbAnywayPins" xml:space="preserve">
+    <value>Wordt vastgezet: ‘Automatisch plannen’ laat het hier staan.</value>
+  </data>
+  <data name="sbAnywayPinsMany" xml:space="preserve">
+    <value>Worden vastgezet: ‘Automatisch plannen’ laat ze hier staan.</value>
+  </data>
+  <data name="sbAnywayMayMove" xml:space="preserve">
+    <value>De volgende keer kan ‘Automatisch plannen’ het verplaatsen.</value>
+  </data>
+  <data name="sbAnywayMayMoveMany" xml:space="preserve">
+    <value>De volgende keer kan ‘Automatisch plannen’ ze verplaatsen.</value>
+  </data>
+  <data name="sbWarnPinned" xml:space="preserve">
+    <value>Vastgezet: ‘Automatisch plannen’ laat het hier staan.</value>
+  </data>
+  <data name="sbManualNotSaved" xml:space="preserve">
+    <value>{name} is niet opgeslagen</value>
+  </data>
+  <data name="sbManualNotSavedOne" xml:space="preserve">
+    <value>Eén record ({record}) is niet opgeslagen</value>
+  </data>
+  <data name="sbManualNotSavedMany" xml:space="preserve">
+    <value>{count} wijzigingen zijn niet opgeslagen</value>
+  </data>
+  <data name="sbManualChanged" xml:space="preserve">
+    <value>Het is gewijzigd nadat het bord het las. Het bord toont het nu zoals het is.</value>
+  </data>
+  <data name="sbManualResourceGone" xml:space="preserve">
+    <value>{Resource}: staat niet meer op dit bord. Het bord toont de records nu zoals ze zijn.</value>
+  </data>
+  <data name="sbManualNoPinned" xml:space="preserve">
+    <value>De configuratie van deze planner heeft geen veld Vastgezet, dus je kunt hier geen werk vastzetten.</value>
+  </data>
+  <data name="sbManualRulesNotSet" xml:space="preserve">
+    <value>De regels van deze planner zijn niet ingesteld. Stel ze in bij de plannerinstellingen.</value>
+  </data>
+  <data name="sbManualWait" xml:space="preserve">
+    <value>Wacht tot {name} is opgeslagen.</value>
+  </data>
+  <data name="sbRunIndicatorFound" xml:space="preserve">
+    <value>Laatste automatische planning</value>
+  </data>
+  <data name="sbManualTooMany" xml:space="preserve">
+    <value>Dat zijn er meer dan {most} tegelijk. Selecteer er minder en probeer het opnieuw.</value>
+  </data>
+  <data name="sbManualElsewhere" xml:space="preserve">
+    <value>Zet het ergens anders neer.</value>
+  </data>
+  <data name="sbManualElsewhereOrRule" xml:space="preserve">
+    <value>Zet het ergens anders neer, of wijzig deze regel in de plannerinstellingen.</value>
+  </data>
+  <data name="sbManualMaybe" xml:space="preserve">
+    <value>{name} is misschien niet opgeslagen</value>
+  </data>
+  <data name="sbManualMaybeOne" xml:space="preserve">
+    <value>Eén record ({record}) is misschien niet opgeslagen</value>
+  </data>
+  <data name="sbManualMaybeMany" xml:space="preserve">
+    <value>{count} wijzigingen zijn misschien niet opgeslagen</value>
+  </data>
+  <data name="sbDropToFix" xml:space="preserve">
+    <value>Op te lossen: {what}</value>
+  </data>
+  <data name="sbDropReasons" xml:space="preserve">
+    <value>{reasons} · {reason}</value>
+  </data>
+  <data name="sbResultSavedTo" xml:space="preserve">
+    <value>{name} opgeslagen bij {resource}, {when}</value>
+  </data>
+  <data name="sbResultUnscheduled" xml:space="preserve">
+    <value>Toewijzing van {name} gewist</value>
+  </data>
+  <data name="sbResultPinned" xml:space="preserve">
+    <value>{name} vastgezet</value>
+  </data>
+  <data name="sbResultUnpinned" xml:space="preserve">
+    <value>{name} losgemaakt</value>
+  </data>
+  <data name="sbResultSavedMany" xml:space="preserve">
+    <value>{count} wijzigingen opgeslagen</value>
+  </data>
+  <data name="sbResultAt" xml:space="preserve">
+    <value>{result} · {when}</value>
+  </data>
+  <data name="sbMenuShowDetails" xml:space="preserve">
+    <value>Details weergeven</value>
+  </data>
+  <data name="sbMenuReassign" xml:space="preserve">
+    <value>Opnieuw toewijzen…</value>
+  </data>
+  <data name="sbUnscheduleTitle" xml:space="preserve">
+    <value>Toewijzing van {title} wissen?</value>
+  </data>
+  <data name="sbUnscheduleMessage" xml:space="preserve">
+    <value>Het houdt zijn tijd en gaat terug naar ‘Te plannen: {Table}’.</value>
+  </data>
+  <data name="sbUnscheduleMessageMany" xml:space="preserve">
+    <value>Ze houden hun tijd en gaan terug naar ‘Te plannen: {Table}’.</value>
+  </data>
+  <data name="sbLegendCantTake" xml:space="preserve">
+    <value>Kan dit werk niet aannemen</value>
+  </data>
+  <data name="sbProposalHandsOff" xml:space="preserve">
+    <value>Pas het voorstel toe of verwerp het om werk met de hand te verplaatsen.</value>
+  </data>
+  <data name="sbApply" xml:space="preserve">
+    <value>Toepassen</value>
+  </data>
+  <data name="sbApplying" xml:space="preserve">
+    <value>Bezig met toepassen…</value>
+  </data>
+  <data name="sbApplyingOf" xml:space="preserve">
+    <value>Bezig met toepassen… {done} van {total}</value>
+  </data>
+  <data name="sbApplyFailed" xml:space="preserve">
+    <value>De wijzigingen zijn niet toegepast</value>
+  </data>
+  <data name="sbApplyAgain" xml:space="preserve">
+    <value>Opnieuw toepassen</value>
+  </data>
+  <data name="sbAppliedPart" xml:space="preserve">
+    <value>Deels toegepast</value>
+  </data>
+  <data name="sbAppliedOf" xml:space="preserve">
+    <value>{done} van {total} toegepast</value>
+  </data>
+  <data name="sbApplyNotApplied" xml:space="preserve">
+    <value>Niet toegepast: {names}</value>
+  </data>
+  <data name="sbApplyRest" xml:space="preserve">
+    <value>De rest toepassen</value>
+  </data>
+  <data name="sbApplyDropOne" xml:space="preserve">
+    <value>{name} verwerpen en de rest toepassen</value>
+  </data>
+  <data name="sbApplyDropIt" xml:space="preserve">
+    <value>Verwerpen en de rest toepassen</value>
+  </data>
+  <data name="sbAppliedMany" xml:space="preserve">
+    <value>{count} wijzigingen toegepast</value>
+  </data>
+  <data name="sbAppliedOne" xml:space="preserve">
+    <value>1 wijziging toegepast</value>
+  </data>
+  <data name="sbAppliedUnassignedMany" xml:space="preserve">
+    <value>{count} {table} nog niet toegewezen</value>
+  </data>
+  <data name="sbAppliedUnassignedOne" xml:space="preserve">
+    <value>1 {record} nog niet toegewezen</value>
+  </data>
+  <data name="sbApplyAsking" xml:space="preserve">
+    <value>Resultaat wordt gecontroleerd…</value>
+  </data>
+  <data name="sbApplyUnknownTitle" xml:space="preserve">
+    <value>Het resultaat is niet bekend</value>
+  </data>
+  <data name="sbMarkWarning" xml:space="preserve">
+    <value>Met een waarschuwing</value>
+  </data>
+  <data name="sbMarkNotAllowed" xml:space="preserve">
+    <value>Niet toegestaan door je regels</value>
+  </data>
+  <data name="sbMarkAgainstRules" xml:space="preserve">
+    <value>Tegen je regels in</value>
+  </data>
+  <data name="sbRunStepTravel" xml:space="preserve">
+    <value>Reistijden</value>
+  </data>
+  <data name="sbRunStepStarting" xml:space="preserve">
+    <value>Solver starten</value>
+  </data>
+  <data name="sbRunTravelNote" xml:space="preserve">
+    <value>De reistijd tussen de locaties wordt berekend. De eerste run kan een paar minuten duren.</value>
+  </data>
+  <data name="sbRunTravelFillIncomplete" xml:space="preserve">
+    <value>De reistijden voor sommige locaties worden nog berekend. Start ‘Automatisch plannen’ opnieuw om verder te gaan.</value>
+  </data>
+  <data name="sbRunTravelAllowanceAt" xml:space="preserve">
+    <value>De reistijddienst van Chrona zit aan zijn limiet, dus er is niets gepland. Probeer het na {time} opnieuw.</value>
+  </data>
+  <data name="sbRunTravelAllowance" xml:space="preserve">
+    <value>De reistijddienst van Chrona zit aan zijn limiet, dus er is niets gepland. Probeer het later opnieuw.</value>
+  </data>
+  <data name="sbRunTravelTooMany" xml:space="preserve">
+    <value>Deze run heeft {count} verschillende locaties, en ‘Automatisch plannen’ plant reistijd voor hoogstens {most}. Plan minder dagen.</value>
+  </data>
+  <data name="sbRunTravelServiceDown" xml:space="preserve">
+    <value>De reistijddienst van Chrona gaf geen antwoord, dus er is niets gepland. Probeer het over een minuut opnieuw.</value>
+  </data>
+  <data name="sbRunTravelStoreDown" xml:space="preserve">
+    <value>Chrona kon de opgeslagen reistijden niet lezen, dus er is niets gepland. Probeer het over een paar minuten opnieuw.</value>
+  </data>
+  <data name="sbRunTravelFailed" xml:space="preserve">
+    <value>Chrona kon de reistijden niet berekenen, dus er is niets gepland. Neem contact op met Chrona-support als dit blijft gebeuren.</value>
+  </data>
+  <data name="sbRunAgain" xml:space="preserve">
+    <value>Opnieuw uitvoeren</value>
+  </data>
+  <data name="sbRunTravelRow" xml:space="preserve">
+    <value>Reistijd in dit plan</value>
+  </data>
+  <data name="sbRunTravelFromStart" xml:space="preserve">
+    <value>Vanaf de startlocatie</value>
+  </data>
+  <data name="sbRunTravelBetween" xml:space="preserve">
+    <value>Tussen stops</value>
+  </data>
+  <data name="sbRunTravelHome" xml:space="preserve">
+    <value>Naar huis</value>
+  </data>
+  <data name="sbRunKilometres" xml:space="preserve">
+    <value>{distance} km</value>
+  </data>
+  <data name="sbRunTimeDistance" xml:space="preserve">
+    <value>{time}, {distance}</value>
+  </data>
+  <data name="sbRunNoRoad" xml:space="preserve">
+    <value>Niet bereikbaar over de weg</value>
+  </data>
+  <data name="sbMarkNoRoad" xml:space="preserve">
+    <value>Geen weg leidt naar deze locatie</value>
+  </data>
+  <data name="sbMarkNoRoadResource" xml:space="preserve">
+    <value>{Resource}: geen weg leidt naar het begin- of eindpunt van de dag</value>
+  </data>
+  <data name="sbCardTravelFrom" xml:space="preserve">
+    <value>Reistijd vanaf de vorige stop</value>
+  </data>
+  <data name="sbRunNoRoadOfThese" xml:space="preserve">
+    <value>Waarvan niet bereikbaar over de weg</value>
+  </data>
+  <data name="sbRunStepNotFinished" xml:space="preserve">
+    <value>Niet voltooid</value>
+  </data>
+  <data name="sbTravelLabel" xml:space="preserve">
+    <value>{time} · {distance}</value>
+  </data>
+  <data name="sbTravelTrip" xml:space="preserve">
+    <value>Reistijd: {travel}, {times}</value>
+  </data>
+  <data name="sbTravelHome" xml:space="preserve">
+    <value>Reistijd naar huis: {travel}, {times}</value>
+  </data>
+  <data name="sbTravelFirst" xml:space="preserve">
+    <value>Reistijd vanaf de startlocatie: {travel}, {times}</value>
+  </data>
+  <data name="sbTravelWait" xml:space="preserve">
+    <value>Wachttijd: {length}, {times}</value>
+  </data>
+  <data name="sbTravelNoFit" xml:space="preserve">
+    <value>Reistijd past niet: {needed} nodig, {free} vrij</value>
+  </data>
+  <data name="sbTravelNotWorkedOut" xml:space="preserve">
+    <value>Reistijd nog niet bepaald</value>
+  </data>
+  <data name="sbTravelNoRoad" xml:space="preserve">
+    <value>Geen weg tussen deze plaatsen</value>
+  </data>
+  <data name="sbTravelNotOnMap" xml:space="preserve">
+    <value>Deze plaats staat niet op de kaart</value>
+  </data>
+  <data name="sbTravelUnreadable" xml:space="preserve">
+    <value>Opgeslagen reistijd niet leesbaar</value>
+  </data>
+  <data name="sbTravelUnreadableTip" xml:space="preserve">
+    <value>Werk de reistijden bij om hem opnieuw op te slaan.</value>
+  </data>
+  <data name="sbTravelFromPlan" xml:space="preserve">
+    <value>Met de auto, uit ‘Automatisch plannen’, {date}</value>
+  </data>
+  <data name="sbTravelFromMove" xml:space="preserve">
+    <value>Met de auto, na een verplaatsing, {date}</value>
+  </data>
+  <data name="sbTravelStale" xml:space="preserve">
+    <value>Opgeslagen vóór een wijziging. Werk de reistijden bij om hem opnieuw te bepalen.</value>
+  </data>
+  <data name="sbTravelStaleLegend" xml:space="preserve">
+    <value>Reistijd verouderd</value>
+  </data>
+  <data name="sbTravelSomeOld" xml:space="preserve">
+    <value>Sommige reistijden hier zijn verouderd of niet bepaald.</value>
+  </data>
+  <data name="sbTravelEffSome" xml:space="preserve">
+    <value>Sommige reistijden ontbreken of zijn verouderd</value>
+  </data>
+  <data name="sbTravelUpdate" xml:space="preserve">
+    <value>Reistijden bijwerken</value>
+  </data>
+  <data name="sbTravelUpdating" xml:space="preserve">
+    <value>Reistijden worden bijgewerkt…</value>
+  </data>
+  <data name="sbTravelUpdateNoAccount" xml:space="preserve">
+    <value>Verbind deze planner met Chrona om reistijden bij te werken.</value>
+  </data>
+  <data name="sbTravelWorkingOut" xml:space="preserve">
+    <value>Reistijd bepalen…</value>
+  </data>
+  <data name="sbTravelOutLimitAt" xml:space="preserve">
+    <value>De reistijddienst van Chrona zit aan zijn limiet, dus de reistijd van deze verplaatsing is niet bepaald. Probeer het na {time} opnieuw.</value>
+  </data>
+  <data name="sbTravelOutLimit" xml:space="preserve">
+    <value>De reistijddienst van Chrona zit aan zijn limiet, dus de reistijd van deze verplaatsing is niet bepaald. Probeer het later opnieuw.</value>
+  </data>
+  <data name="sbTravelOutProvider" xml:space="preserve">
+    <value>De reistijddienst van Chrona gaf geen antwoord, dus de reistijd van deze verplaatsing is niet bepaald.</value>
+  </data>
+  <data name="sbTravelOutRun" xml:space="preserve">
+    <value>Chrona bepaalt nu reistijden voor een run. Werk de reistijden bij als die klaar is.</value>
+  </data>
+  <data name="sbTravelOutUnreachable" xml:space="preserve">
+    <value>Chrona was niet bereikbaar, dus de reistijd van deze verplaatsing is niet bepaald.</value>
+  </data>
+  <data name="sbTravelOutNotSetUp" xml:space="preserve">
+    <value>Chrona kon de reistijd van deze verplaatsing niet bepalen.</value>
+  </data>
+  <data name="sbTravelOutNoAccount" xml:space="preserve">
+    <value>Verbind deze planner met Chrona om reistijden te bepalen als je werk verplaatst.</value>
+  </data>
+  <data name="sbTravelOutFree" xml:space="preserve">
+    <value>De reistijd van deze verplaatsing is niet bepaald: de {free} gratis {table} van ‘Automatisch plannen’ zijn deze maand op.</value>
+  </data>
+  <data name="sbTravelOutPlans" xml:space="preserve">
+    <value>Chrona kon je abonnement niet controleren, dus de reistijd van deze verplaatsing is niet bepaald. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbTravelUpLimitAt" xml:space="preserve">
+    <value>De reistijddienst van Chrona zit aan zijn limiet, dus de reistijden zijn niet bijgewerkt. Probeer het na {time} opnieuw.</value>
+  </data>
+  <data name="sbTravelUpLimit" xml:space="preserve">
+    <value>De reistijddienst van Chrona zit aan zijn limiet, dus de reistijden zijn niet bijgewerkt. Probeer het later opnieuw.</value>
+  </data>
+  <data name="sbTravelUpProvider" xml:space="preserve">
+    <value>De reistijddienst van Chrona gaf geen antwoord, dus de reistijden zijn niet bijgewerkt.</value>
+  </data>
+  <data name="sbTravelUpUnreachable" xml:space="preserve">
+    <value>Chrona was niet bereikbaar, dus de reistijden zijn niet bijgewerkt.</value>
+  </data>
+  <data name="sbTravelUpNotSetUp" xml:space="preserve">
+    <value>Chrona kon de reistijden niet bijwerken.</value>
+  </data>
+  <data name="sbTravelUpFree" xml:space="preserve">
+    <value>De reistijden zijn niet bijgewerkt: de {free} gratis {table} van ‘Automatisch plannen’ zijn deze maand op.</value>
+  </data>
+  <data name="sbTravelUpPlans" xml:space="preserve">
+    <value>Chrona kon je abonnement niet controleren, dus de reistijden zijn niet bijgewerkt. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbTravelStarting" xml:space="preserve">
+    <value>De reistijddienst van Chrona start nog op. Probeer het over een minuut opnieuw.</value>
+  </data>
+  <data name="sbRunTravelOutside" xml:space="preserve">
+    <value>Chrona kan voor {count} plaatsen geen reistijd bepalen: ze liggen buiten ondersteunde regio’s. Er is niets gepland. Zet ‘Reizen plannen’ uit in de plannerinstellingen om zonder reistijd te plannen.</value>
+  </data>
+  <data name="sbRunTravelOutsideOne" xml:space="preserve">
+    <value>Chrona kan voor 1 plaats geen reistijd bepalen: die ligt buiten ondersteunde regio’s. Er is niets gepland. Zet ‘Reizen plannen’ uit in de plannerinstellingen om zonder reistijd te plannen.</value>
+  </data>
+  <data name="sbRunTravelRegions" xml:space="preserve">
+    <value>Deze plaatsen liggen in meer dan één regio ({regions}). Chrona bepaalt reistijd binnen één regio tegelijk, dus er is niets gepland. Kies minder {resources} of datums.</value>
+  </data>
+  <data name="sbTravelOutsideNames" xml:space="preserve">
+    <value>Buiten de regio’s: {names}</value>
+  </data>
+  <data name="sbRegionNa" xml:space="preserve">
+    <value>VS en Canada</value>
+  </data>
+  <data name="sbRegionEu" xml:space="preserve">
+    <value>Europa</value>
+  </data>
+  <data name="sbRegionAu" xml:space="preserve">
+    <value>Australië</value>
+  </data>
+  <data name="sbRegionNz" xml:space="preserve">
+    <value>Nieuw-Zeeland</value>
+  </data>
+  <data name="sbTravelOutOutside" xml:space="preserve">
+    <value>Chrona kan de reistijd van deze verplaatsing niet bepalen: een plaats ligt buiten ondersteunde regio’s. Zet ‘Reizen plannen’ uit in de plannerinstellingen om zonder reistijd te plannen.</value>
+  </data>
+  <data name="sbTravelOutRegions" xml:space="preserve">
+    <value>Chrona kan de reistijd van deze verplaatsing niet bepalen: de plaatsen liggen in meer dan één regio ({regions}). Controleer de coördinaten van de plaatsen.</value>
+  </data>
+  <data name="sbTravelUpOutside" xml:space="preserve">
+    <value>De reistijden zijn niet bijgewerkt: sommige plaatsen liggen buiten de regio’s die Chrona dekt. Zet ‘Reizen plannen’ uit in de plannerinstellingen om zonder reistijd te plannen.</value>
+  </data>
+  <data name="sbTravelUpRegions" xml:space="preserve">
+    <value>De reistijden zijn niet bijgewerkt: de plaatsen liggen in meer dan één regio ({regions}). Controleer de coördinaten van de plaatsen.</value>
+  </data>
+  <data name="sbTravelReadOutside" xml:space="preserve">
+    <value>Chrona kan hier geen reistijd bepalen: sommige plaatsen liggen buiten ondersteunde regio’s. Zet ‘Reizen plannen’ uit in de plannerinstellingen om zonder reistijd te plannen.</value>
+  </data>
+  <data name="sbLeftOutOutsideMany" xml:space="preserve">
+    <value>Automatisch plannen en reistijd slaan {count} {table} over: de plaatsen liggen buiten ondersteunde regio’s.</value>
+  </data>
+  <data name="sbLeftOutOutsideOne" xml:space="preserve">
+    <value>Automatisch plannen en reistijd slaan 1 {record} over: de plaats ligt buiten ondersteunde regio’s.</value>
+  </data>
+  <data name="sbTravelReadRegions" xml:space="preserve">
+    <value>Chrona kan hier geen reistijd bepalen: de plaatsen liggen in meer dan één regio ({regions}). Controleer de coördinaten van de plaatsen.</value>
+  </data>
+  <data name="sbTravelAttribution" xml:space="preserve">
+    <value>Reistijden © {name}-bijdragers</value>
+  </data>
+  <data name="sbManualTravelNoFit" xml:space="preserve">
+    <value>De reistijd ervoor of erna past niet.</value>
+  </data>
+  <data name="sbTravelReadFailed" xml:space="preserve">
+    <value>Reistijden zijn nu niet te zien tijdens het slepen. Verplaatsingen bepalen ze wel.</value>
+  </data>
+  <data name="sbEffTitle" xml:space="preserve">
+    <value>Gebruik van diensttijd</value>
+  </data>
+  <data name="sbEffService" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="sbEffTravel" xml:space="preserve">
+    <value>Reistijd</value>
+  </data>
+  <data name="sbEffWaiting" xml:space="preserve">
+    <value>Wachttijd</value>
+  </data>
+  <data name="sbEffBreaks" xml:space="preserve">
+    <value>Pauzes</value>
+  </data>
+  <data name="sbEffUnused" xml:space="preserve">
+    <value>Ongebruikt</value>
+  </data>
+  <data name="sbEffPart" xml:space="preserve">
+    <value>{part}: {length} ({share})</value>
+  </data>
+  <data name="sbMarkConflict" xml:space="preserve">
+    <value>Niet toegestaan door je regels: {rule}</value>
+  </data>
+  <data name="sbMarkUnderWay" xml:space="preserve">
+    <value>Al bezig, blijft op zijn plek</value>
+  </data>
+  <data name="sbRuleMissingTag" xml:space="preserve">
+    <value>Vereist label ontbreekt</value>
+  </data>
+  <data name="sbRuleTravelTooLong" xml:space="preserve">
+    <value>Reistijd ernaartoe te lang</value>
+  </data>
+  <data name="sbRuleBreakOverlap" xml:space="preserve">
+    <value>Overlapt een pauze</value>
+  </data>
+  <data name="sbRuleBreakDelayed" xml:space="preserve">
+    <value>Stelt een pauze uit</value>
+  </data>
+  <data name="sbBreak" xml:space="preserve">
+    <value>Pauze</value>
+  </data>
+  <data name="sbBreakTimes" xml:space="preserve">
+    <value>{times} · {length}</value>
+  </data>
+  <data name="sbBreakAt" xml:space="preserve">
+    <value>Pauze {times}</value>
+  </data>
+  <data name="sbBreakCanMove" xml:space="preserve">
+    <value>Kan schuiven tussen {start} en {end}</value>
+  </data>
+  <data name="sbBreakNoRoom" xml:space="preserve">
+    <value>Geen ruimte voor de pauze van {length} tussen {start} en {end}. Verplaats werk uit deze tijd of start ‘Automatisch plannen’.</value>
+  </data>
+  <data name="sbBreakLateName" xml:space="preserve">
+    <value>Late pauze</value>
+  </data>
+  <data name="sbBreakLate" xml:space="preserve">
+    <value>Moet uiterlijk om {end} eindigen, maar vastgezet werk neemt die tijd in.</value>
+  </data>
+  <data name="sbBreakLateAt" xml:space="preserve">
+    <value>Late pauze, {times}. Moet uiterlijk om {end} eindigen, maar vastgezet werk neemt die tijd in.</value>
+  </data>
+  <data name="sbBreakSkippedName" xml:space="preserve">
+    <value>Pauze overgeslagen</value>
+  </data>
+  <data name="sbBreakSkipped" xml:space="preserve">
+    <value>{work} overlapte met de pauze.</value>
+  </data>
+  <data name="sbBreakSkippedAt" xml:space="preserve">
+    <value>Pauze overgeslagen, {times}. {work} overlapte met de pauze.</value>
+  </data>
+  <data name="sbDropNoBreakRoom" xml:space="preserve">
+    <value>Laat geen ruimte voor de pauze</value>
+  </data>
+  <data name="sbRunBreaksNoRoom" xml:space="preserve">
+    <value>Dagen zonder ruimte voor een pauze</value>
+  </data>
+  <data name="sbRunBreaksNoRoomDay" xml:space="preserve">
+    <value>{name}, {date}</value>
+  </data>
+  <data name="sbRulePinnedTime" xml:space="preserve">
+    <value>Niet op de vastgezette tijd</value>
+  </data>
+  <data name="sbRulePinnedResource" xml:space="preserve">
+    <value>Vastgezette toewijzing gewijzigd</value>
+  </data>
+  <data name="sbRunConflictsUnread" xml:space="preserve">
+    <value>Niet te tellen</value>
+  </data>
+  <data name="sbTravelNoFitShort" xml:space="preserve">
+    <value>{time} · past niet</value>
+  </data>
+  <data name="sbLegendUnderWay" xml:space="preserve">
+    <value>Al bezig</value>
+  </data>
+  <data name="sbPlanChecking" xml:space="preserve">
+    <value>Je abonnement wordt gecontroleerd…</value>
+  </data>
+  <data name="sbPlanFree" xml:space="preserve">
+    <value>Gratis abonnement: met deze run plant ‘Automatisch plannen’ deze maand {count} van {free} {table}.</value>
+  </data>
+  <data name="sbPlanOverFree" xml:space="preserve">
+    <value>Met deze run komt ‘Automatisch plannen’ deze maand op {count} {table}, en {free} zijn gratis. Start een gratis proefperiode of abonneer je, of plan minder {table} met ‘Welke {table}’.</value>
+  </data>
+  <data name="sbPlanOverFreeUsed" xml:space="preserve">
+    <value>Met deze run komt ‘Automatisch plannen’ deze maand op {count} {table}, en {free} zijn gratis. Abonneer je, of plan minder {table} met ‘Welke {table}’.</value>
+  </data>
+  <data name="sbPlanTrial" xml:space="preserve">
+    <value>Gratis proefperiode: geen limiet op {table} tot {date}.</value>
+  </data>
+  <data name="sbPlanTrialEnded" xml:space="preserve">
+    <value>Je gratis proefperiode is afgelopen.</value>
+  </data>
+  <data name="sbPlanPaid" xml:space="preserve">
+    <value>Geabonneerd. {Table} gepland deze maand met deze run: {count}.</value>
+  </data>
+  <data name="sbPlanPayment" xml:space="preserve">
+    <value>‘Automatisch plannen’ is gepauzeerd omdat de laatste betaling aan Chrona niet is gelukt.</value>
+  </data>
+  <data name="sbPlanCheckFailed" xml:space="preserve">
+    <value>Chrona kon je abonnement niet controleren, dus de run kan niet starten. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbPlanTimedOut" xml:space="preserve">
+    <value>Chrona antwoordde niet binnen {seconds} seconden, dus de run kan niet starten. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbPlanNoAccount" xml:space="preserve">
+    <value>‘Automatisch plannen’ heeft een Chrona-account nodig. Slepen werkt ook zonder.</value>
+  </data>
+  <data name="sbPlanConnectHere" xml:space="preserve">
+    <value>Verbind Chrona in de plannerinstellingen.</value>
+  </data>
+  <data name="sbPlanAskAdmin" xml:space="preserve">
+    <value>Vraag een beheerder om Chrona te verbinden in de plannerinstellingen.</value>
+  </data>
+  <data name="sbPlanOpenSettings" xml:space="preserve">
+    <value>Instellingen openen</value>
+  </data>
+  <data name="sbPlanPaused" xml:space="preserve">
+    <value>‘Automatisch plannen’ is gepauzeerd: het heeft deze maand {count} {table} gepland, en {free} zijn gratis.</value>
+  </data>
+  <data name="sbPlanPausedTrial" xml:space="preserve">
+    <value>Start een gratis proefperiode of abonneer je om meer te plannen.</value>
+  </data>
+  <data name="sbPlanPausedSubscribe" xml:space="preserve">
+    <value>Abonneer je om meer te plannen.</value>
+  </data>
+  <data name="sbPlanTrialEnds" xml:space="preserve">
+    <value>Je gratis proefperiode eindigt over {days} dagen, op {date}.</value>
+  </data>
+  <data name="sbPlanTrialEndsTomorrow" xml:space="preserve">
+    <value>Je gratis proefperiode eindigt morgen.</value>
+  </data>
+  <data name="sbPlanTrialEndsToday" xml:space="preserve">
+    <value>Je gratis proefperiode eindigt vandaag.</value>
+  </data>
+  <data name="sbPlanTrialKeep" xml:space="preserve">
+    <value>Abonneer je om ‘Automatisch plannen’ te houden voor meer dan {free} {table}.</value>
+  </data>
+  <data name="sbPlanStartTrial" xml:space="preserve">
+    <value>Gratis proberen</value>
+  </data>
+  <data name="sbPlanSubscribe" xml:space="preserve">
+    <value>Abonneren</value>
+  </data>
+  <data name="sbPlanBilling" xml:space="preserve">
+    <value>Abonnement en facturering</value>
+  </data>
+  <data name="sbPlanNoPortal" xml:space="preserve">
+    <value>‘Abonnement en facturering’ opent niet: het adres van de Chrona-portal kon niet worden gelezen.</value>
+  </data>
+  <data name="sbPlanNotOpened" xml:space="preserve">
+    <value>‘Abonnement en facturering’ is niet geopend. Probeer het opnieuw.</value>
+  </data>
+  <data name="sbMap" xml:space="preserve">
+    <value>Kaart</value>
+  </data>
+  <data name="sbMapClose" xml:space="preserve">
+    <value>Kaart sluiten</value>
+  </data>
+  <data name="sbMapFit" xml:space="preserve">
+    <value>Passend</value>
+  </data>
+  <data name="sbMapFitTip" xml:space="preserve">
+    <value>Getoonde routes passend maken</value>
+  </data>
+  <data name="sbMapExpand" xml:space="preserve">
+    <value>Kaart vergroten</value>
+  </data>
+  <data name="sbMapRestore" xml:space="preserve">
+    <value>Kaart verkleinen</value>
+  </data>
+  <data name="sbMapPrevDay" xml:space="preserve">
+    <value>Vorige dag</value>
+  </data>
+  <data name="sbMapNextDay" xml:space="preserve">
+    <value>Volgende dag</value>
+  </data>
+  <data name="sbMapDayPick" xml:space="preserve">
+    <value>Dag van de kaart kiezen</value>
+  </data>
+  <data name="sbMapDayShow" xml:space="preserve">
+    <value>{date} op de kaart tonen</value>
+  </data>
+  <data name="sbMapDayRange" xml:space="preserve">
+    <value>Het bord toont {from} tot en met {to}.</value>
+  </data>
+  <data name="sbMapDayHint" xml:space="preserve">
+    <value>De dag met de speld staat op de kaart. Klik op een dag om te wisselen.</value>
+  </data>
+  <data name="sbMapDayFirst" xml:space="preserve">
+    <value>Het bord begint op {date}</value>
+  </data>
+  <data name="sbMapDayLast" xml:space="preserve">
+    <value>Het bord eindigt op {date}</value>
+  </data>
+  <data name="sbMapWheelHint" xml:space="preserve">
+    <value>Klik op de kaart om met het wiel te zoomen.</value>
+  </data>
+  <data name="sbMapZoomIn" xml:space="preserve">
+    <value>Inzoomen</value>
+  </data>
+  <data name="sbMapZoomOut" xml:space="preserve">
+    <value>Uitzoomen</value>
+  </data>
+  <data name="sbMapResize" xml:space="preserve">
+    <value>Formaat van de kaart wijzigen</value>
+  </data>
+  <data name="sbMapTipStop" xml:space="preserve">
+    <value>Stop {number} van {count} · {work} · {times} · {resource}</value>
+  </data>
+  <data name="sbMapStopOf" xml:space="preserve">
+    <value>Stop {number} van {count} · {resource}</value>
+  </data>
+  <data name="sbMapTripFrom" xml:space="preserve">
+    <value>{travel} vanaf stop {number}</value>
+  </data>
+  <data name="sbMapTripFromStart" xml:space="preserve">
+    <value>{travel} vanaf de start</value>
+  </data>
+  <data name="sbMapTipStart" xml:space="preserve">
+    <value>{resource} · {stops}</value>
+  </data>
+  <data name="sbMapTipStartTravel" xml:space="preserve">
+    <value>{resource} · {stops} · {travel} reistijd</value>
+  </data>
+  <data name="sbMapStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="sbMapEnd" xml:space="preserve">
+    <value>Einde</value>
+  </data>
+  <data name="sbMapStartEnd" xml:space="preserve">
+    <value>Start en einde</value>
+  </data>
+  <data name="sbMapFootRoutes" xml:space="preserve">
+    <value>{count} routes</value>
+  </data>
+  <data name="sbMapFootRoute" xml:space="preserve">
+    <value>1 route</value>
+  </data>
+  <data name="sbMapFootStops" xml:space="preserve">
+    <value>{count} stops</value>
+  </data>
+  <data name="sbMapFootStop" xml:space="preserve">
+    <value>1 stop</value>
+  </data>
+  <data name="sbMapFootUnscheduled" xml:space="preserve">
+    <value>{count} te plannen</value>
+  </data>
+  <data name="sbMapFootNoLocation" xml:space="preserve">
+    <value>{count} zonder locatie</value>
+  </data>
+  <data name="sbMapNotOnMap" xml:space="preserve">
+    <value>{work} staat niet op de kaart, dus {count} ritten zijn niet getekend.</value>
+  </data>
+  <data name="sbMapNotOnMapOne" xml:space="preserve">
+    <value>{work} staat niet op de kaart, dus 1 rit is niet getekend.</value>
+  </data>
+  <data name="sbMapNotOnMapAlone" xml:space="preserve">
+    <value>{work} staat niet op de kaart.</value>
+  </data>
+  <data name="sbMapFootNoLine" xml:space="preserve">
+    <value>{count} ritten zonder lijn</value>
+  </data>
+  <data name="sbMapFootNoLineOne" xml:space="preserve">
+    <value>1 rit zonder lijn</value>
+  </data>
+  <data name="sbMapDrawing" xml:space="preserve">
+    <value>Routes tekenen…</value>
+  </data>
+  <data name="sbMapNoAccount" xml:space="preserve">
+    <value>Verbind deze planner met Chrona om routes over wegen te zien.</value>
+  </data>
+  <data name="sbMapNotConnected" xml:space="preserve">
+    <value>Niet verbonden met Chrona</value>
+  </data>
+  <data name="sbMapNotConnectedDetail" xml:space="preserve">
+    <value>Vraag een beheerder om deze planner in de plannerinstellingen met Chrona te verbinden. Het bord werkt ook zonder kaart.</value>
+  </data>
+  <data name="sbMapMixed" xml:space="preserve">
+    <value>De route van {resource} loopt door meerdere regio’s ({regions}) en is daarom niet getekend.</value>
+  </data>
+  <data name="sbMapNoRoad" xml:space="preserve">
+    <value>Geen weg verbindt de stops van {resource} in deze volgorde, dus de route is niet getekend.</value>
+  </data>
+  <data name="sbMapRoadsFailed" xml:space="preserve">
+    <value>De wegen voor {count} routes konden niet worden getekend. De stops zijn op volgorde genummerd.</value>
+  </data>
+  <data name="sbMapRoadsFailedOne" xml:space="preserve">
+    <value>De wegen voor 1 route konden niet worden getekend. De stops zijn op volgorde genummerd.</value>
+  </data>
+  <data name="sbMapRoadsBusy" xml:space="preserve">
+    <value>De kaart heeft het druk, dus sommige routes zijn nog niet getekend. Probeer het over een minuut opnieuw.</value>
+  </data>
+  <data name="sbMapRoadsStarting" xml:space="preserve">
+    <value>De reistijddienst van Chrona start nog, dus sommige routes zijn nog niet getekend. Probeer het zo opnieuw.</value>
+  </data>
+  <data name="sbMapRoadsLimit" xml:space="preserve">
+    <value>De reistijddienst van Chrona zit aan zijn limiet, dus sommige routes zijn niet getekend. Probeer het na {time} opnieuw.</value>
+  </data>
+  <data name="sbMapRoadsLimitSoon" xml:space="preserve">
+    <value>De reistijddienst van Chrona zit aan zijn limiet, dus sommige routes zijn niet getekend. Probeer het later opnieuw.</value>
+  </data>
+  <data name="sbMapRoadsUnreadable" xml:space="preserve">
+    <value>De wegen voor {count} routes waren onleesbaar en zijn daarom niet getekend.</value>
+  </data>
+  <data name="sbMapRoadsUnreadableOne" xml:space="preserve">
+    <value>De wegen voor 1 route waren onleesbaar en zijn daarom niet getekend.</value>
+  </data>
+  <data name="sbMapRoadsSlow" xml:space="preserve">
+    <value>De wegen voor {count} routes kwamen te laat aan. De stops zijn op volgorde genummerd.</value>
+  </data>
+  <data name="sbMapRoadsSlowOne" xml:space="preserve">
+    <value>De wegen voor 1 route kwamen te laat aan. De stops zijn op volgorde genummerd.</value>
+  </data>
+  <data name="sbMapTipLeg" xml:space="preserve">
+    <value>Stop {from} naar stop {to} · {resource}</value>
+  </data>
+  <data name="sbMapTipLegStart" xml:space="preserve">
+    <value>Start naar stop {to} · {resource}</value>
+  </data>
+  <data name="sbMapTipLegEnd" xml:space="preserve">
+    <value>Stop {from} naar einde · {resource}</value>
+  </data>
+  <data name="sbMapShowIt" xml:space="preserve">
+    <value>Tonen</value>
+  </data>
+  <data name="sbMapLoading" xml:space="preserve">
+    <value>Kaart laden…</value>
+  </data>
+  <data name="sbMapEmpty" xml:space="preserve">
+    <value>Niets te tonen op {date}</value>
+  </data>
+  <data name="sbMapEmptyDetail" xml:space="preserve">
+    <value>Op deze dag is niets met een locatie gepland of in afwachting.</value>
+  </data>
+  <data name="sbMapOutside" xml:space="preserve">
+    <value>Hier worden geen routes getekend: de plaatsen liggen buiten ondersteunde regio’s.</value>
+  </data>
+  <data name="sbMapUnreachable" xml:space="preserve">
+    <value>De kaart is niet bereikbaar</value>
+  </data>
+  <data name="sbMapUnreachableDetail" xml:space="preserve">
+    <value>Controleer je verbinding en probeer het opnieuw. Het bord werkt ook zonder kaart.</value>
+  </data>
+  <data name="sbMapBlocked" xml:space="preserve">
+    <value>Je organisatie blokkeert het adres van de kaart. Vraag een beheerder om {host} toe te staan in Power Platform.</value>
+  </data>
+  <data name="sbMapAttribution" xml:space="preserve">
+    <value>© {name}-bijdragers</value>
+  </data>
+  <data name="sbMapToSchedule" xml:space="preserve">
+    <value>Te plannen</value>
+  </data>
+  <data name="sbMapAllRoutes" xml:space="preserve">
+    <value>Alle routes</value>
+  </data>
+  <data name="sbMapRoutesPicker" xml:space="preserve">
+    <value>Getoonde routes</value>
+  </data>
+  <data name="sbMapRoutesFind" xml:space="preserve">
+    <value>Naam zoeken</value>
+  </data>
+  <data name="sbMapRoutesNoMatch" xml:space="preserve">
+    <value>Geen naam komt overeen.</value>
+  </data>
+  <data name="sbMapRoutesSeveral" xml:space="preserve">
+    <value>Ctrl+klik op een naam of route om er meerdere te houden.</value>
+  </data>
+  <data name="sbMapRoutesSeveralMac" xml:space="preserve">
+    <value>Cmd+klik op een naam of route om er meerdere te houden.</value>
+  </data>
+  <data name="sbMapClearFocus" xml:space="preserve">
+    <value>Alle routes tonen</value>
+  </data>
+  <data name="sbMapNoStopsOn" xml:space="preserve">
+    <value>Geen stops op {date}</value>
+  </data>
+  <data name="sbMapFocusEmpty" xml:space="preserve">
+    <value>{resource} heeft geen stops op {date}</value>
+  </data>
+  <data name="sbMapOnlyRoute" xml:space="preserve">
+    <value>Alleen deze route</value>
+  </data>
+  <data name="sbMapOnlyRoutes" xml:space="preserve">
+    <value>Alleen deze routes</value>
+  </data>
+  <data name="sbMapOnlyRouteNeeds" xml:space="preserve">
+    <value>Kies eerst een route.</value>
+  </data>
+  <data name="sbMapHidden" xml:space="preserve">
+    <value>{count} routes verborgen</value>
+  </data>
+  <data name="sbMapHiddenOne" xml:space="preserve">
+    <value>1 route verborgen</value>
+  </data>
+  <data name="sbMapMenuFocus" xml:space="preserve">
+    <value>Deze route uitlichten</value>
+  </data>
+  <data name="sbMapMenuFit" xml:space="preserve">
+    <value>Deze route passend maken</value>
+  </data>
+  <data name="sbMapFootOtherDays" xml:space="preserve">
+    <value>{count} op andere dagen</value>
+  </data>
+  <data name="sbMapOtherDaysTip" xml:space="preserve">
+    <value>Gedateerd op een andere dag: op de kaart van die dag.</value>
+  </data>
+  <data name="sbMapKeys" xml:space="preserve">
+    <value>Enter om de stops te doorlopen, Escape om ze te verlaten.</value>
+  </data>
+  <data name="sbMapOnMap" xml:space="preserve">
+    <value>Op de kaart</value>
+  </data>
+  <data name="sbMapBefore" xml:space="preserve">
+    <value>Was</value>
+  </data>
+  <data name="sbMapProposed" xml:space="preserve">
+    <value>Voorstel</value>
+  </data>
+  <data name="sbMapBoth" xml:space="preserve">
+    <value>Beide</value>
+  </data>
+  <data name="sbMapShowPicker" xml:space="preserve">
+    <value>Routes in de beoordeling</value>
+  </data>
+  <data name="sbMapMovedTo" xml:space="preserve">
+    <value>naar {resource}</value>
+  </data>
+  <data name="sbMapMovedToDay" xml:space="preserve">
+    <value>naar {resource}, {date}</value>
+  </data>
+  <data name="sbMapMovedFrom" xml:space="preserve">
+    <value>van {resource}</value>
+  </data>
+  <data name="sbMapMovedFromDay" xml:space="preserve">
+    <value>van {resource}, {date}</value>
+  </data>
+  <data name="sbMapBeforeTip" xml:space="preserve">
+    <value>Was · {what}</value>
+  </data>
+  <data name="sbMapCompare" xml:space="preserve">
+    <value>Reistijd vroeger en in het voorstel</value>
+  </data>
+  <data name="sbMapCompareSide" xml:space="preserve">
+    <value>{travel} · {stops}</value>
+  </data>
+  <data name="sbMapNotWorkedOut" xml:space="preserve">
+    <value>Niet bepaald</value>
+  </data>
+  <data name="sbMapBeforeUnknown" xml:space="preserve">
+    <value>Geen vergelijking: de reistijd vóór de run is niet bepaald. Werk de reistijd bij vóór de volgende run.</value>
+  </data>
+  <data name="sbMapProposedUnknown" xml:space="preserve">
+    <value>Geen vergelijking: de reistijd in het voorstel is niet helemaal bepaald.</value>
+  </data>
+  <data name="sbMapSameTravel" xml:space="preserve">
+    <value>Dezelfde reistijd</value>
+  </data>
+  <data name="sbMapLess" xml:space="preserve">
+    <value>{time} en {distance} minder onderweg</value>
+  </data>
+  <data name="sbMapMore" xml:space="preserve">
+    <value>{time} en {distance} meer onderweg</value>
+  </data>
+  <data name="sbMapLessTime" xml:space="preserve">
+    <value>{time} minder reistijd</value>
+  </data>
+  <data name="sbMapMoreTime" xml:space="preserve">
+    <value>{time} meer reistijd</value>
+  </data>
+  <data name="sbMapComparePick" xml:space="preserve">
+    <value>Kies een route om die vóór de run te zien.</value>
+  </data>
+  <data name="sbMapNoCompareTrip" xml:space="preserve">
+    <value>Geen vergelijking: de reis naar {work} is niet bepaald.</value>
+  </data>
+  <data name="sbMapNoCompareTrips" xml:space="preserve">
+    <value>Geen vergelijking: {count} reizen zijn niet bepaald.</value>
+  </data>
+  <data name="sbMapNewRoute" xml:space="preserve">
+    <value>Nieuwe route: {travel}</value>
+  </data>
+</root>

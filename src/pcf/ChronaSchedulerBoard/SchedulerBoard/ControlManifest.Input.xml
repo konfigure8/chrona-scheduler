@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="Chrona" constructor="SchedulerBoard" version="2.0.6156" display-name-key="Ctl_SchedulerBoard" description-key="Ctl_SchedulerBoard_Desc" control-type="virtual">
+    <!--
+      The scheduling board on a scheduler's form (chr_chronaschedulercalendar):
+      the scheduler's resources as rows and its work as bars, read through the
+      scheduler's active setup by the Custom API chr_AdapterRead on the
+      environment's own Web API. No view and no dataset. An Auto Schedule run
+      is counted and started by chr_AdapterStartRun, and followed on Chrona's
+      API with a solve session of chr_ChronaSolveSession, as the scheduler
+      control follows its runs. Like that control it declares no external
+      service usage and installs as a non-premium control.
+
+      A code component on a form is bound to a column. This one is bound to
+      the scheduler's name and never writes it. The form hides the cell's
+      label. The form's record comes from the control's context.
+    -->
+    <external-service-usage enabled="false">
+    </external-service-usage>
+    <property name="scheduler" display-name-key="Prop_Scheduler" description-key="Prop_Scheduler_Desc" of-type="SingleLine.Text" usage="bound" required="true" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <css path="css/SchedulerBoard.css" order="1" />
+      <css path="css/leaflet.css" order="2" />
+      <resx path="strings/SchedulerBoard.1033.resx" version="1.0.0" />
+      <resx path="strings/SchedulerBoard.1031.resx" version="1.0.0" />
+      <resx path="strings/SchedulerBoard.1036.resx" version="1.0.0" />
+      <resx path="strings/SchedulerBoard.3082.resx" version="1.0.0" />
+      <resx path="strings/SchedulerBoard.2070.resx" version="1.0.0" />
+      <resx path="strings/SchedulerBoard.1046.resx" version="1.0.0" />
+      <resx path="strings/SchedulerBoard.1043.resx" version="1.0.0" />
+      <resx path="strings/SchedulerBoard.1040.resx" version="1.0.0" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+      <uses-feature name="Utility" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

@@ -15,7 +15,9 @@ import {
   computeDragResult,
   dragResultChangesEvent,
   hoverCardKeeps,
+  itemOpensRecord,
   refusesChange,
+  shownKind,
 } from "../src/interactions";
 import type { SchedulerUiEvent, TimeWindow } from "../src/types";
 
@@ -52,6 +54,40 @@ function movePreservesDurationAndSnaps(): void {
   assertEqual(result.end.getHours(), 16);
   assertEqual(result.resourceId, "r-2");
   assertEqual(dragResultChangesEvent(event, result), true);
+}
+
+/*
+ * SchedulerUiEvent.moves (a host whose records decide what a drag may change). Absent, a drag is computed exactly as
+ * the tests around this one hold it. "row": a move and a drop from the side list change the row and keep the time;
+ * with either value an edge drag changes nothing.
+ */
+function movesLimitsWhatADragChanges(): void {
+  const at = { left: (9 + 7 / 60) * 60, resourceId: "r-2" };
+  const row: SchedulerUiEvent = { ...event, moves: "row" };
+  const moved = computeDragResult(beginMoveSession(row, 7 * 60, geometry), at, geometry);
+  assert.equal(moved?.start.getTime(), row.start.getTime(), "row: the start stays");
+  assert.equal(moved?.end.getTime(), row.end.getTime(), "row: the end stays");
+  assert.equal(moved?.resourceId, "r-2", "row: the row changes");
+  const assigned = computeDragResult(beginAssignSession(row), at, geometry);
+  assert.equal(assigned?.start.getTime(), row.start.getTime(), "row: a drop from the side list keeps the time");
+  assert.equal(assigned?.resourceId, "r-2");
+
+  const start: SchedulerUiEvent = { ...event, moves: "rowAndStart" };
+  const shifted = computeDragResult(beginMoveSession(start, 7 * 60, geometry), at, geometry);
+  assert.equal(shifted?.start.getHours(), 8, "rowAndStart: the start moves, as with no moves");
+  assert.equal(shifted?.end.getHours(), 16, "rowAndStart: the length stays");
+  assert.equal(shifted?.resourceId, "r-2");
+
+  for (const one of [row, start]) {
+    for (const edge of ["start", "end"] as const) {
+      const resized = computeDragResult(beginResizeSession(one, edge), { left: 10 * 60, resourceId: "r-2" }, geometry);
+      assert.equal(resized !== undefined && dragResultChangesEvent(one, resized), false, `${one.moves}: an edge drag changes nothing`);
+    }
+  }
+  // Absent: the same edge drag resizes, as before.
+  const resized = computeDragResult(beginResizeSession(event, "end"), { left: 10 * 60, resourceId: "r-2" }, geometry);
+  assert.equal(resized?.end.getHours(), 10, "absent: the end is dragged");
+  assert.equal(resized?.resourceId, "r-1", "absent: a resize keeps the row");
 }
 
 function moveWithoutTargetRowKeepsResource(): void {
@@ -342,6 +378,29 @@ function blockedChangesRefusedUnlessTheHostTakesThem(): void {
   assertEqual(refusesChange(outcome.blocked, undefined), true);
   assertEqual(refusesChange(outcome.blocked, true), false);
   assertEqual(outcome.changes.map((change) => change.verdict.kind).join(","), "block");
+  // What a host that takes blocked changes never takes (agent design, not ruled): a change the host says it refuses
+  // (ChangeVerdict.refused), a check it can't make yet (pending) and a check that failed (unchecked, AGENTS.md 0.1).
+  assertEqual(refusesChange({ ...block, refused: true }, true), true);
+  assertEqual(refusesChange({ kind: "block", pending: true }, true), true);
+  assertEqual(refusesChange({ ...block, unchecked: true }, true), true);
+  assertEqual(refusesChange({ kind: "warn", reason: "Short rest" }, true), false);
+  // In a set, one member the host never takes vetoes the whole set, also behind a member it would take.
+  const kinds = [block, { ...block, reason: "Pinned", refused: true as const }];
+  let asked = 0;
+  const mixed = buildReassignChanges([event, { ...event, id: "s-2" }], "r-9", () => kinds[asked++] ?? block);
+  assertEqual(mixed.blocked?.reason, "Pinned");
+  assertEqual(refusesChange(mixed.blocked, true), true);
+  // How the place a change is aimed at is drawn (shownKind; agent design, not ruled): a block the host's planner can
+  // take anyway is a warning on a host that takes blocked changes; every other block stays a block, and so does one
+  // such a host never takes. A host that does not set `anyway` (Workforce) is drawn as before.
+  assertEqual(shownKind({ ...block, anyway: true }, true), "warn");
+  assertEqual(shownKind(block, true), "block");
+  assertEqual(shownKind({ ...block, anyway: true }, undefined), "block");
+  assertEqual(shownKind({ ...block, anyway: true, refused: true }, true), "block");
+  assertEqual(shownKind({ ...block, anyway: true, unchecked: true }, true), "block");
+  assertEqual(shownKind({ kind: "block", anyway: true, pending: true }, true), "block");
+  assertEqual(shownKind({ kind: "warn", reason: "Short rest" }, true), "warn");
+  assertEqual(shownKind({ kind: "allow" }, true), "allow");
 }
 
 function reassignChangesMoveRowsAndDropNoOps(): void {
@@ -444,6 +503,7 @@ generatedShiftsDragFreely();
 aggregateVerdictOrdersBlocksFirstAndKeepsAllResults();
 aggregateVerdictAllowsEmptyAndWarnsWithoutBlocks();
 movePreservesDurationAndSnaps();
+movesLimitsWhatADragChanges();
 moveWithoutTargetRowKeepsResource();
 function laneAssignPreservesTimeWhateverThePointerDoes(): void {
   const open: SchedulerUiEvent = {
@@ -472,6 +532,18 @@ laneAssignPreservesTimeWhateverThePointerDoes();
 resizeEndSnapsAndEnforcesMinimum();
 resizeStartCannotPassEnd();
 createDragNormalizesDirection();
+// A double-click or Enter opens the board's own dialog for every host that does not ask for the record's form.
+function aDoubleClickOpensTheRecordOnlyForAHostThatAsks(): void {
+  const open = (): void => undefined;
+  // A host that passes neither, and one that only offers Open record in the menu (both shipped boards): as before.
+  assertEqual(itemOpensRecord({}), false);
+  assertEqual(itemOpensRecord({ onOpenRecord: open }), false);
+  assertEqual(itemOpensRecord({ onOpenRecord: open, openRecordOnDoubleClick: false }), false);
+  // Asking without a way to open records opens nothing new: the board's dialog stays.
+  assertEqual(itemOpensRecord({ openRecordOnDoubleClick: true }), false);
+  assertEqual(itemOpensRecord({ onOpenRecord: open, openRecordOnDoubleClick: true }), true);
+}
+
 assignKeepsDurationOnDropRow();
 groupChangesShiftPartnersByDeltaOnTheirOwnRows();
 groupChangesBlockWhenAnyMemberBlocks();
@@ -482,5 +554,6 @@ reassignChangesMoveRowsAndDropNoOps();
 aHoverCardKeepsOnlyForAMarkWithAnAction();
 blockedChangesRefusedUnlessTheHostTakesThem();
 aLockedBoardSaysWhyAndIsNoReview();
+aDoubleClickOpensTheRecordOnlyForAHostThatAsks();
 
 console.log("interactions tests passed");

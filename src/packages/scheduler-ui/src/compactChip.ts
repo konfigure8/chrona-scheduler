@@ -17,6 +17,19 @@ const letterOrDigit = /[\p{L}\p{N}]/u;
 export function chipCode(
   event: Pick<SchedulerUiEvent, "code" | "title">,
 ): string {
+  // An item is read-only: its code is worked out once per item, not again on each draw of the grid.
+  const known = chipCodes.get(event);
+  if (known !== undefined) {
+    return known;
+  }
+  const made = codeOf(event);
+  chipCodes.set(event, made);
+  return made;
+}
+
+const chipCodes = new WeakMap<object, string>();
+
+function codeOf(event: Pick<SchedulerUiEvent, "code" | "title">): string {
   const code = event.code?.trim();
   if (code) {
     return code;
@@ -38,7 +51,7 @@ export function chipCode(
  * out on the hour so the chip keeps it whole: "07" and "07:30", or "7am"
  * and "7:30am".
  */
-export function chipStartTime(start: Date, format: HourFormat = "24"): string {
+export function chipStartTime(start: Date, format: HourFormat): string {
   const hours = start.getHours();
   const minutes = start.getMinutes().toString().padStart(2, "0");
   if (format === "24") {
@@ -56,5 +69,20 @@ export function chipStartTime(start: Date, format: HourFormat = "24"): string {
  */
 export function formatHours(minutes: number, locale?: string): string {
   const hours = Math.round((minutes / 60) * 10) / 10;
-  return hours.toLocaleString(locale, { maximumFractionDigits: 1 });
+  return hoursFormat(locale).format(hours);
+}
+
+/**
+ * One number format per locale (absent: the browser's), as `toLocaleString(locale, options)` makes on each call: the
+ * grid writes hours on every row and day cell. A board has one or two locales, so the map stays that small.
+ */
+const hoursFormats = new Map<string | undefined, Intl.NumberFormat>();
+
+function hoursFormat(locale: string | undefined): Intl.NumberFormat {
+  let format = hoursFormats.get(locale);
+  if (!format) {
+    format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+    hoursFormats.set(locale, format);
+  }
+  return format;
 }

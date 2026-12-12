@@ -6,11 +6,9 @@
     ]
   },
   "exclude": [
-    "e2e",
+    "harness",
     "node_modules",
     "out",
-    "playwright.config.ts",
-    "scripts",
     "unit",
     "out-unit"
   ]

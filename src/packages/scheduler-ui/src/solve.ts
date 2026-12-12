@@ -14,6 +14,7 @@ import type { RulePolicy } from "./scheduleRules";
 import {
   extensionRowCount,
   isMustRule,
+  mustBreachTotal,
   type MustBreachCounts,
   type MustRuleName,
   type ScheduleRuleMatch,
@@ -624,6 +625,42 @@ export interface MustReport {
   readonly proposedMatches?: readonly ScheduleRuleMatch[];
   /** "board": counted on the board after a hold-back. */
   readonly source: "board" | "solver";
+  /**
+   * The solver calls the proposal broken, yet the counts name no broken rule: a counting gap. The review then says
+   * broken and that the rule is not listed, never 0 or kept (AGENTS.md 0.1). Read from the counts before an approved
+   * match leaves them. Absent once a change is dropped or held back: the solver's verdict no longer stands.
+   */
+  readonly uncounted?: true;
+}
+
+/**
+ * The review's Must word: from the counts when there are counts, else the solver's verdict. Counts that total 0 under
+ * a broken verdict (MustReport.uncounted) say broken.
+ */
+export function reviewMustWord(report: MustReport | undefined, solver: "broken" | "kept" | undefined): "broken" | "kept" | undefined {
+  if (!report?.proposed) {
+    return solver;
+  }
+  return report.uncounted || mustBreachTotal(report.proposed) > 0 ? "broken" : "kept";
+}
+
+/**
+ * Logs the cause of MustReport.uncounted once per proposal (AGENTS.md 0.1), with the run when the board has it.
+ * `logged` holds the runs already logged; the caller keeps it for the board's life.
+ */
+export function logUncountedMustBreak(
+  proposal: ScheduleProposal,
+  report: MustReport | undefined,
+  logged: Set<string>,
+  log: (line: string) => void = (line) => console.error(line),
+): void {
+  if (!report?.uncounted || logged.has(proposal.runId)) {
+    return;
+  }
+  logged.add(proposal.runId);
+  log(
+    `[chrona] Auto Schedule${proposal.runId ? ` run ${proposal.runId}` : ""}: the solver scored the proposal infeasible, but the Must counts (${report.source}) total 0. A broken Must rule is not counted; the review shows Must rules as broken.`,
+  );
 }
 
 /**
@@ -681,7 +718,12 @@ export function proposalMustReport(
   recountNow?: () => { readonly matches: readonly ScheduleRuleMatch[]; readonly mustBreaches: MustBreachCounts },
   approved?: (match: ScheduleRuleMatch) => boolean,
 ): MustReport {
-  const report = countedMustReport(proposal, options, recount, recountNow);
+  const counted = countedMustReport(proposal, options, recount, recountNow);
+  // The Must guard: read before an approved match leaves the counts, so an approved break is not taken for a gap.
+  const report: MustReport =
+    proposalMustRules(proposal, options) === "broken" && counted.proposed && mustBreachTotal(counted.proposed) === 0
+      ? { ...counted, uncounted: true }
+      : counted;
   if (!approved) {
     return report;
   }

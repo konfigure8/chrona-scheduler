@@ -1,0 +1,1821 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
+  <data name="Ctl_SchedulerBoard" xml:space="preserve">
+    <value>Chrona Scheduler board</value>
+  </data>
+  <data name="Ctl_SchedulerBoard_Desc" xml:space="preserve">
+    <value>Shows a scheduler’s resources and work on the scheduling board.</value>
+  </data>
+  <data name="Prop_Scheduler" xml:space="preserve">
+    <value>Scheduler (required)</value>
+  </data>
+  <data name="Prop_Scheduler_Desc" xml:space="preserve">
+    <value>The scheduler’s name column. The control reads the record it is on and never changes this column.</value>
+  </data>
+  <data name="sbCardAnywhere" xml:space="preserve">
+    <value>Anywhere</value>
+  </data>
+  <data name="sbCardDayUnread" xml:space="preserve">
+    <value>Can’t be read</value>
+  </data>
+  <data name="sbCardDoesntWorkIn" xml:space="preserve">
+    <value>Doesn’t work in</value>
+  </data>
+  <data name="sbCardExcluded" xml:space="preserve">
+    <value>Excluded</value>
+  </data>
+  <data name="sbCardFailed" xml:space="preserve">
+    <value>Couldn’t load the details.</value>
+  </data>
+  <data name="sbCardHours" xml:space="preserve">
+    <value>Availability</value>
+  </data>
+  <data name="sbCardLinkName" xml:space="preserve">
+    <value>{section}: {link}, opens in a new tab</value>
+  </data>
+  <data name="sbCardLoading" xml:space="preserve">
+    <value>Loading details…</value>
+  </data>
+  <data name="sbCardLocation" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="sbCardMoreDay" xml:space="preserve">
+    <value>and 1 more day</value>
+  </data>
+  <data name="sbCardMoreDays" xml:space="preserve">
+    <value>and {count} more days</value>
+  </data>
+  <data name="sbCardNoHours" xml:space="preserve">
+    <value>Not available</value>
+  </data>
+  <data name="sbCardNoRequired" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="sbCardNoSkills" xml:space="preserve">
+    <value>No skills</value>
+  </data>
+  <data name="sbCardNoTerritoryWork" xml:space="preserve">
+    <value>No work with a territory</value>
+  </data>
+  <data name="sbCardOpenMap" xml:space="preserve">
+    <value>Open in Google Maps</value>
+  </data>
+  <data name="sbCardPreferred" xml:space="preserve">
+    <value>Preferred</value>
+  </data>
+  <data name="sbCardPrefers" xml:space="preserve">
+    <value>Prefers</value>
+  </data>
+  <data name="sbCardSkillFrom" xml:space="preserve">
+    <value>{skill} (from {date})</value>
+  </data>
+  <data name="sbCardSkillTo" xml:space="preserve">
+    <value>{skill} (to {date})</value>
+  </data>
+  <data name="sbCardStartLocation" xml:space="preserve">
+    <value>Start location</value>
+  </data>
+  <data name="sbCardTimeWindow" xml:space="preserve">
+    <value>Time window</value>
+  </data>
+  <data name="sbCardWhyHoursLeftOut" xml:space="preserve">
+    <value>Usual hours left out</value>
+  </data>
+  <data name="sbCardWhyNoRow" xml:space="preserve">
+    <value>No Available row</value>
+  </data>
+  <data name="sbCardWhyNotWorking" xml:space="preserve">
+    <value>Not a usual working day</value>
+  </data>
+  <data name="sbCardWorksIn" xml:space="preserve">
+    <value>Works in</value>
+  </data>
+  <data name="sbColorNotHex" xml:space="preserve">
+    <value>Not a hex colour like #0078d4</value>
+  </data>
+  <data name="sbDropDoesntWorkInNamed" xml:space="preserve">
+    <value>Doesn’t work in {territory}</value>
+  </data>
+  <data name="sbDropMissingSkill" xml:space="preserve">
+    <value>Missing skill: {skills}</value>
+  </data>
+  <data name="sbDropMissingSkills" xml:space="preserve">
+    <value>Missing skills: {skills}</value>
+  </data>
+  <data name="sbDropTerritoryNamed" xml:space="preserve">
+    <value>{territory} is outside the {resource}’s territory</value>
+  </data>
+  <data name="sbDropWindowFrom" xml:space="preserve">
+    <value>Can’t start before {time}</value>
+  </data>
+  <data name="sbDropWindowTo" xml:space="preserve">
+    <value>Must end by {time}</value>
+  </data>
+  <data name="sbGridTimeTry" xml:space="preserve">
+    <value>Try another day or another {resource}.</value>
+  </data>
+  <data name="sbLabelUnread" xml:space="preserve">
+    <value>Label couldn’t be read</value>
+  </data>
+  <data name="sbLeftOut" xml:space="preserve">
+    <value>Its {resource} isn’t on this board</value>
+  </data>
+  <data name="sbLeftOutResource" xml:space="preserve">
+    <value>Its resource isn’t on this board</value>
+  </data>
+  <data name="sbLegendSkipped" xml:space="preserve">
+    <value>Auto Schedule skips these</value>
+  </data>
+  <data name="sbMapNotOpened" xml:space="preserve">
+    <value>The map couldn’t be opened.</value>
+  </data>
+  <data name="sbMarkFix" xml:space="preserve">
+    <value>Open the {record} to fix it.</value>
+  </data>
+  <data name="sbMarkFixRecord" xml:space="preserve">
+    <value>Open the record to fix it.</value>
+  </data>
+  <data name="sbMarkMore" xml:space="preserve">
+    <value>+{count} more</value>
+  </data>
+  <data name="sbMarkNotShown" xml:space="preserve">
+    <value>Can’t be shown on the board</value>
+  </data>
+  <data name="sbMarkSkipped" xml:space="preserve">
+    <value>Auto Schedule skips this</value>
+  </data>
+  <data name="sbMinutes" xml:space="preserve">
+    <value>{minutes} min</value>
+  </data>
+  <data name="sbNameUnread" xml:space="preserve">
+    <value>Name couldn’t be read</value>
+  </data>
+  <data name="sbNotAssigned" xml:space="preserve">
+    <value>Not assigned</value>
+  </data>
+  <data name="sbOpenRecord" xml:space="preserve">
+    <value>Open {record}</value>
+  </data>
+  <data name="sbReading" xml:space="preserve">
+    <value>Loading the board…</value>
+  </data>
+  <data name="sbRecordNotOpened" xml:space="preserve">
+    <value>This record couldn’t be opened.</value>
+  </data>
+  <data name="sbRunResource" xml:space="preserve">
+    <value>Resource</value>
+  </data>
+  <data name="sbSettingsNotOpened" xml:space="preserve">
+    <value>Scheduler settings couldn’t be opened.</value>
+  </data>
+  <data name="sbSideDated" xml:space="preserve">
+    <value>With a date</value>
+  </data>
+  <data name="sbSideUndated" xml:space="preserve">
+    <value>Not scheduled</value>
+  </data>
+  <data name="sbSideEmpty" xml:space="preserve">
+    <value>Nothing to schedule.</value>
+  </data>
+  <data name="sbSideTitle" xml:space="preserve">
+    <value>{Table} to schedule</value>
+  </data>
+  <data name="sbStateDraft" xml:space="preserve">
+    <value>Finish and activate the setup in Scheduler settings.</value>
+  </data>
+  <data name="sbStateFailedConnection" xml:space="preserve">
+    <value>Couldn’t reach the server. Check your connection, then try again.</value>
+  </data>
+  <data name="sbStateFailedScheduler" xml:space="preserve">
+    <value>Couldn’t read this scheduler’s setup or records. Try again in a moment.</value>
+  </data>
+  <data name="sbStateFailedTable" xml:space="preserve">
+    <value>Couldn’t read your {table}. Try again in a moment.</value>
+  </data>
+  <data name="sbStateNoAccess" xml:space="preserve">
+    <value>You don’t have access to the records this scheduler reads. Ask your administrator for Read access.</value>
+  </data>
+  <data name="sbStateNoAccessTable" xml:space="preserve">
+    <value>You don’t have access to the table {table}. Ask your administrator for Read access.</value>
+  </data>
+  <data name="sbStateNoSettings" xml:space="preserve">
+    <value>This scheduler’s board settings aren’t set. Set them in Scheduler settings.</value>
+  </data>
+  <data name="sbStateNoSetup" xml:space="preserve">
+    <value>This scheduler isn’t set up yet. Set it up in Scheduler settings.</value>
+  </data>
+  <data name="sbStateNoSetupStart" xml:space="preserve">
+    <value>This scheduler isn’t set up yet. Start setup to pick the tables it plans.</value>
+  </data>
+  <data name="sbStateNoZone" xml:space="preserve">
+    <value>This scheduler has no time zone. Set its time zone in Scheduler settings.</value>
+  </data>
+  <data name="sbStateNotSaved" xml:space="preserve">
+    <value>Save this scheduler to see its board.</value>
+  </data>
+  <data name="sbStateRepair" xml:space="preserve">
+    <value>This scheduler’s setup needs repair. Fix it in Scheduler settings.</value>
+  </data>
+  <data name="sbStateZoneUnknown" xml:space="preserve">
+    <value>This browser doesn’t know this scheduler’s time zone, {zone}. Set another time zone in Scheduler settings.</value>
+  </data>
+  <data name="sbc_availability" xml:space="preserve">
+    <value>Availability</value>
+  </data>
+  <data name="sbc_endLocation" xml:space="preserve">
+    <value>End location</value>
+  </data>
+  <data name="sbc_f_assignment" xml:space="preserve">
+    <value>Assignment</value>
+  </data>
+  <data name="sbc_f_color" xml:space="preserve">
+    <value>Colour</value>
+  </data>
+  <data name="sbc_f_duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="sbc_f_end" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="sbc_f_endLatitude" xml:space="preserve">
+    <value>End latitude</value>
+  </data>
+  <data name="sbc_f_endLongitude" xml:space="preserve">
+    <value>End longitude</value>
+  </data>
+  <data name="sbc_f_group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="sbc_f_label" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="sbc_f_latitude" xml:space="preserve">
+    <value>Latitude</value>
+  </data>
+  <data name="sbc_f_longitude" xml:space="preserve">
+    <value>Longitude</value>
+  </data>
+  <data name="sbc_f_name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="sbc_f_overhead" xml:space="preserve">
+    <value>Overhead on arrival</value>
+  </data>
+  <data name="sbc_f_pinned" xml:space="preserve">
+    <value>Pinned</value>
+  </data>
+  <data name="sbc_f_priority" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="sbc_f_start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="sbc_f_startLatitude" xml:space="preserve">
+    <value>Start latitude</value>
+  </data>
+  <data name="sbc_f_startLongitude" xml:space="preserve">
+    <value>Start longitude</value>
+  </data>
+  <data name="sbc_f_subgroup" xml:space="preserve">
+    <value>Subgroup</value>
+  </data>
+  <data name="sbc_f_timeZone" xml:space="preserve">
+    <value>Time zone</value>
+  </data>
+  <data name="sbc_f_windowEnd" xml:space="preserve">
+    <value>Time window ends</value>
+  </data>
+  <data name="sbc_f_windowStart" xml:space="preserve">
+    <value>Time window starts</value>
+  </data>
+  <data name="sbc_requiredSkills" xml:space="preserve">
+    <value>Required skills</value>
+  </data>
+  <data name="sbc_skills" xml:space="preserve">
+    <value>Skills</value>
+  </data>
+  <data name="sbc_territories" xml:space="preserve">
+    <value>Territories</value>
+  </data>
+  <data name="sbc_territory" xml:space="preserve">
+    <value>Territory</value>
+  </data>
+  <data name="sbs_availabilityColumnEmpty" xml:space="preserve">
+    <value>Availability: {columnName} is empty</value>
+  </data>
+  <data name="sbs_availabilityEndsBeforeStart" xml:space="preserve">
+    <value>Availability: ends before it starts</value>
+  </data>
+  <data name="sbs_availabilityNoEnd" xml:space="preserve">
+    <value>Availability: no end</value>
+  </data>
+  <data name="sbs_availabilityNoStart" xml:space="preserve">
+    <value>Availability: no start</value>
+  </data>
+  <data name="sbs_belowZero" xml:space="preserve">
+    <value>{Field} below zero</value>
+  </data>
+  <data name="sbs_cantRead" xml:space="preserve">
+    <value>{Field} can’t be read</value>
+  </data>
+  <data name="sbs_endsBeforeStart" xml:space="preserve">
+    <value>Ends before it starts</value>
+  </data>
+  <data name="sbs_hoursSkipped" xml:space="preserve">
+    <value>Clock change: no {time} on {date}</value>
+  </data>
+  <data name="sbs_hoursTwice" xml:space="preserve">
+    <value>Clock change: {time} twice on {date}</value>
+  </data>
+  <data name="sbs_longerThanWindow" xml:space="preserve">
+    <value>Longer than its time window</value>
+  </data>
+  <data name="sbs_no" xml:space="preserve">
+    <value>No {field}</value>
+  </data>
+  <data name="sbs_noMatch" xml:space="preserve">
+    <value>{Field} has no match</value>
+  </data>
+  <data name="sbs_noTerritory" xml:space="preserve">
+    <value>No territory</value>
+  </data>
+  <data name="sbs_noWindowEnd" xml:space="preserve">
+    <value>No time window end</value>
+  </data>
+  <data name="sbs_noWindowStart" xml:space="preserve">
+    <value>No time window start</value>
+  </data>
+  <data name="sbs_notHex" xml:space="preserve">
+    <value>{Field} isn’t a hex colour</value>
+  </data>
+  <data name="sbs_outOfRange" xml:space="preserve">
+    <value>{Field} out of range</value>
+  </data>
+  <data name="sbs_outsideRegions" xml:space="preserve">
+    <value>Outside the regions Chrona covers</value>
+  </data>
+  <data name="sbs_pinnedLeftOut" xml:space="preserve">
+    <value>Pinned, but its {resource} isn’t on this board</value>
+  </data>
+  <data name="sbs_pinnedLeftOutNoName" xml:space="preserve">
+    <value>Pinned, but its resource isn’t on this board</value>
+  </data>
+  <data name="sbs_requiredSkillCantRead" xml:space="preserve">
+    <value>Required skill: can’t be read</value>
+  </data>
+  <data name="sbs_skillCantRead" xml:space="preserve">
+    <value>Skill: can’t be read</value>
+  </data>
+  <data name="sbs_skillValidity" xml:space="preserve">
+    <value>Skill: validity not known</value>
+  </data>
+  <data name="sbs_timeSkipped" xml:space="preserve">
+    <value>{Field} is a time the clocks skip</value>
+  </data>
+  <data name="sbs_timeTwice" xml:space="preserve">
+    <value>{Field} is a time the clocks show twice</value>
+  </data>
+  <data name="sbs_tooLong" xml:space="preserve">
+    <value>{Field} too long</value>
+  </data>
+  <data name="sbs_windowEndsBeforeStart" xml:space="preserve">
+    <value>Time window ends before it starts</value>
+  </data>
+  <data name="sbs_zoneCantRead" xml:space="preserve">
+    <value>Time zone can’t be read</value>
+  </data>
+  <data name="sbs_zoneUnknown" xml:space="preserve">
+    <value>Unknown time zone</value>
+  </data>
+  <data name="sbRunTitle" xml:space="preserve">
+    <value>Run Auto Schedule?</value>
+  </data>
+  <data name="sbRunSubtitle" xml:space="preserve">
+    <value>Plans your work for the dates below.</value>
+  </data>
+  <data name="sbRunCantRun" xml:space="preserve">
+    <value>Auto Schedule can’t run yet.</value>
+  </data>
+  <data name="sbRunDates" xml:space="preserve">
+    <value>Dates</value>
+  </data>
+  <data name="sbRunDaysLabel" xml:space="preserve">
+    <value>Days to plan</value>
+  </data>
+  <data name="sbRunDaysHint" xml:space="preserve">
+    <value>1 to {most}, for this run only</value>
+  </data>
+  <data name="sbRunDaysInvalid" xml:space="preserve">
+    <value>Enter a whole number from 1 to {most}.</value>
+  </data>
+  <data name="sbRunDaysHintOpen" xml:space="preserve">
+    <value>For this run only</value>
+  </data>
+  <data name="sbRunDaysInvalidOpen" xml:space="preserve">
+    <value>Enter a whole number of days.</value>
+  </data>
+  <data name="sbRunSummary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="sbRunWorkItems" xml:space="preserve">
+    <value>Work items</value>
+  </data>
+  <data name="sbRunWorkItem" xml:space="preserve">
+    <value>Work item</value>
+  </data>
+  <data name="sbRunResources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="sbRunLeftOutRow" xml:space="preserve">
+    <value>Left out</value>
+  </data>
+  <data name="sbRunLeftOutMany" xml:space="preserve">
+    <value>{count} {table} will be left out</value>
+  </data>
+  <data name="sbRunLeftOutOne" xml:space="preserve">
+    <value>1 {record} will be left out</value>
+  </data>
+  <data name="sbRunWhyNotReady" xml:space="preserve">
+    <value>{count} not ready</value>
+  </data>
+  <data name="sbRunWhyOutsideRegions" xml:space="preserve">
+    <value>{count} outside the regions Chrona covers</value>
+  </data>
+  <data name="sbRunWhyHeld" xml:space="preserve">
+    <value>{count} held in place</value>
+  </data>
+  <data name="sbRunWhyOutside" xml:space="preserve">
+    <value>{count} outside these dates</value>
+  </data>
+  <data name="sbRunGo" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="sbRunNoteCounting" xml:space="preserve">
+    <value>Still counting…</value>
+  </data>
+  <data name="sbRunNoteDays" xml:space="preserve">
+    <value>Enter the days to plan.</value>
+  </data>
+  <data name="sbRunNoteNothing" xml:space="preserve">
+    <value>Nothing is ready to schedule.</value>
+  </data>
+  <data name="sbRunNoteRefused" xml:space="preserve">
+    <value>Auto Schedule can’t run right now.</value>
+  </data>
+  <data name="sbRunNoteSettings" xml:space="preserve">
+    <value>Fix the setup in Scheduler settings to run.</value>
+  </data>
+  <data name="sbRunNoteFewerDays" xml:space="preserve">
+    <value>Plan fewer days to run.</value>
+  </data>
+  <data name="sbRunCountFailed" xml:space="preserve">
+    <value>Couldn’t count what this run will schedule. Try again in a moment.</value>
+  </data>
+  <data name="sbRunStartFailed" xml:space="preserve">
+    <value>Auto Schedule couldn’t start. Try again in a moment.</value>
+  </data>
+  <data name="sbRunChronaRefused" xml:space="preserve">
+    <value>Chrona didn’t start the run.</value>
+  </data>
+  <data name="sbRunDayUsed" xml:space="preserve">
+    <value>Today’s {minutes} minutes of Auto Schedule time are used. Run Auto Schedule again after {time}.</value>
+  </data>
+  <data name="sbRunDayUsedUnclaimed" xml:space="preserve">
+    <value>Auto Schedule has {minutes} minutes a day until someone from your organization signs in to the Chrona Portal, and today’s are used. Sign in to the Chrona Portal for more.</value>
+  </data>
+  <data name="sbRunInFlight" xml:space="preserve">
+    <value>Auto Schedule is already running for this scheduler.</value>
+  </data>
+  <data name="sbRunFreePlaces" xml:space="preserve">
+    <value>Every place for a free Auto Schedule run is in use right now. Try again in a minute.</value>
+  </data>
+  <data name="sbRunFollow" xml:space="preserve">
+    <value>Show progress</value>
+  </data>
+  <data name="sbRunTooOften" xml:space="preserve">
+    <value>Auto Schedule was started too many times in a minute. Try again in a minute.</value>
+  </data>
+  <data name="sbRunWindowNotSet" xml:space="preserve">
+    <value>This scheduler’s planning window isn’t set. Set it in Scheduler settings.</value>
+  </data>
+  <data name="sbRunNotConnected" xml:space="preserve">
+    <value>Chrona isn’t connected in this environment. Ask an administrator to connect it in Scheduler settings.</value>
+  </data>
+  <data name="sbRunNoWork" xml:space="preserve">
+    <value>No {table} are ready to schedule in these dates. Fix the marked ones on the board, then run again.</value>
+  </data>
+  <data name="sbRunNoResources" xml:space="preserve">
+    <value>No {table} are ready with available time in these dates. Fix the marked ones on the board, then run again.</value>
+  </data>
+  <data name="sbRunByHand" xml:space="preserve">
+    <value>This scheduler is planned by hand, so Auto Schedule doesn’t run. Change the planning mode in Scheduler settings to use it.</value>
+  </data>
+  <data name="sbRunTooMany" xml:space="preserve">
+    <value>This run would schedule {count} {table}, and one run takes up to {most}. Plan fewer days.</value>
+  </data>
+  <data name="sbRunTooSlow" xml:space="preserve">
+    <value>Reading your records took too long. Plan fewer days, then try again.</value>
+  </data>
+  <data name="sbRunUnreachable" xml:space="preserve">
+    <value>Couldn’t reach Chrona, so no run started. Try again in a moment.</value>
+  </data>
+  <data name="sbRunStartUnknown" xml:space="preserve">
+    <value>Chrona didn’t answer in time. Try again: it won’t start a second run.</value>
+  </data>
+  <data name="sbRunKeepWorking" xml:space="preserve">
+    <value>You can keep working while this runs.</value>
+  </data>
+  <data name="sbRunStepReading" xml:space="preserve">
+    <value>Reading your data</value>
+  </data>
+  <data name="sbRunStepChecking" xml:space="preserve">
+    <value>Checking</value>
+  </data>
+  <data name="sbRunStepSending" xml:space="preserve">
+    <value>Sending</value>
+  </data>
+  <data name="sbRunStepScheduling" xml:space="preserve">
+    <value>Scheduling</value>
+  </data>
+  <data name="sbRunStepDone" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="sbRunStepActive" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="sbRunStepWaiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="sbRunStepFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="sbRunStepStopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="sbRunMinutes" xml:space="preserve">
+    <value>{minutes} min</value>
+  </data>
+  <data name="sbRunSeconds" xml:space="preserve">
+    <value>{seconds} s</value>
+  </data>
+  <data name="sbRunMinutesSeconds" xml:space="preserve">
+    <value>{minutes} min {seconds} s</value>
+  </data>
+  <data name="sbRunScenarios" xml:space="preserve">
+    <value>Scenarios evaluated</value>
+  </data>
+  <data name="sbRunScenariosNone" xml:space="preserve">
+    <value>No scenarios counted yet</value>
+  </data>
+  <data name="sbRunTimeLimit" xml:space="preserve">
+    <value>Up to {limit}</value>
+  </data>
+  <data name="sbRunStatusUnreadable" xml:space="preserve">
+    <value>Chrona’s answer about this run can’t be read. Try again.</value>
+  </data>
+  <data name="sbRunStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="sbRunBackground" xml:space="preserve">
+    <value>Run in background</value>
+  </data>
+  <data name="sbRunStopFailed" xml:space="preserve">
+    <value>Couldn’t stop the run. It carries on.</value>
+  </data>
+  <data name="sbRunNoteStarting" xml:space="preserve">
+    <value>You can stop the run once it has started.</value>
+  </data>
+  <data name="sbRunStarting" xml:space="preserve">
+    <value>Starting Auto Schedule…</value>
+  </data>
+  <data name="sbRunFailed" xml:space="preserve">
+    <value>Auto Schedule failed, so nothing was scheduled. Try again in a moment.</value>
+  </data>
+  <data name="sbRunDataInvalid" xml:space="preserve">
+    <value>Auto Schedule couldn’t use this scheduler’s data, so nothing was scheduled. Check the setup in Scheduler settings, then run again.</value>
+  </data>
+  <data name="sbRunOverdue" xml:space="preserve">
+    <value>The run didn’t finish in the time it has, so the board stopped waiting. Try again in a moment.</value>
+  </data>
+  <data name="sbRunLost" xml:space="preserve">
+    <value>Lost the connection to the run. It may still be working. Check your connection, then try again.</value>
+  </data>
+  <data name="sbRunNoPlan" xml:space="preserve">
+    <value>The run finished, but its plan couldn’t be read. Try again in a moment.</value>
+  </data>
+  <data name="sbRunFinished" xml:space="preserve">
+    <value>Finished.</value>
+  </data>
+  <data name="sbRunStopped" xml:space="preserve">
+    <value>Stopped. This is the best plan found so far.</value>
+  </data>
+  <data name="sbRunStoppedNothing" xml:space="preserve">
+    <value>Stopped before a plan was found. Nothing changed.</value>
+  </data>
+  <data name="sbRunPlaced" xml:space="preserve">
+    <value>In the plan</value>
+  </data>
+  <data name="sbRunUnassigned" xml:space="preserve">
+    <value>Left unassigned</value>
+  </data>
+  <data name="sbRunBoardUnchanged" xml:space="preserve">
+    <value>Nothing on the board changes until you apply the plan.</value>
+  </data>
+  <data name="sbRunIndicatorDone" xml:space="preserve">
+    <value>Auto Schedule result</value>
+  </data>
+  <data name="sbRunIndicatorFailed" xml:space="preserve">
+    <value>Auto Schedule failed</value>
+  </data>
+  <data name="sbRunNotStarted" xml:space="preserve">
+    <value>The run didn’t start.</value>
+  </data>
+  <data name="sbRunLostTitle" xml:space="preserve">
+    <value>Connection lost</value>
+  </data>
+  <data name="sbRunFailedSubtitle" xml:space="preserve">
+    <value>The run failed.</value>
+  </data>
+  <data name="sbRunLostSubtitle" xml:space="preserve">
+    <value>Lost the connection.</value>
+  </data>
+  <data name="sbRunReview" xml:space="preserve">
+    <value>Review changes</value>
+  </data>
+  <data name="sbProposalReading" xml:space="preserve">
+    <value>Reading the plan…</value>
+  </data>
+  <data name="sbProposalFailed" xml:space="preserve">
+    <value>Couldn’t read the plan</value>
+  </data>
+  <data name="sbProposalTakenOff" xml:space="preserve">
+    <value>{count} taken off</value>
+  </data>
+  <data name="sbProposalLeftUnassigned" xml:space="preserve">
+    <value>{count} left unassigned</value>
+  </data>
+  <data name="sbProposalCantSave" xml:space="preserve">
+    <value>{count} can’t be saved</value>
+  </data>
+  <data name="sbProposalEmpty" xml:space="preserve">
+    <value>The plan matches your records. There’s nothing to change.</value>
+  </data>
+  <data name="sbProposalDrop" xml:space="preserve">
+    <value>Drop</value>
+  </data>
+  <data name="sbProposalKeep" xml:space="preserve">
+    <value>Keep</value>
+  </data>
+  <data name="sbProposalDropHint" xml:space="preserve">
+    <value>Select a change on the board to drop it.</value>
+  </data>
+  <data name="sbProposalDropCant" xml:space="preserve">
+    <value>Drop all that can’t be saved</value>
+  </data>
+  <data name="sbProposalDiscard" xml:space="preserve">
+    <value>Discard proposal</value>
+  </data>
+  <data name="sbProposalDiscardOther" xml:space="preserve">
+    <value>Discard the other {count}</value>
+  </data>
+  <data name="sbProposalNothingToSave" xml:space="preserve">
+    <value>No changes left to apply.</value>
+  </data>
+  <data name="sbMarkProposed" xml:space="preserve">
+    <value>Proposed change</value>
+  </data>
+  <data name="sbMarkFrom" xml:space="preserve">
+    <value>Before: {name}</value>
+  </data>
+  <data name="sbMarkNewlyAssigned" xml:space="preserve">
+    <value>Before: not assigned</value>
+  </data>
+  <data name="sbMarkTimeMoved" xml:space="preserve">
+    <value>Its time changes</value>
+  </data>
+  <data name="sbMarkTakenOff" xml:space="preserve">
+    <value>Taken off {name}</value>
+  </data>
+  <data name="sbMarkTakenOffLegend" xml:space="preserve">
+    <value>Assignment removed</value>
+  </data>
+  <data name="sbMarkDropped" xml:space="preserve">
+    <value>Change dropped</value>
+  </data>
+  <data name="sbMarkCantSave" xml:space="preserve">
+    <value>Can’t be saved</value>
+  </data>
+  <data name="sbCantTimeChanged" xml:space="preserve">
+    <value>Its time differs from the record</value>
+  </data>
+  <data name="sbCantClosing" xml:space="preserve">
+    <value>Drop it, or run Auto Schedule again.</value>
+  </data>
+  <data name="sbSaveUnassignedNoPlace" xml:space="preserve">
+    <value>{count} had no place in the plan</value>
+  </data>
+  <data name="sbSaveUnassignedTakenOff" xml:space="preserve">
+    <value>{count} with the assignment removed</value>
+  </data>
+  <data name="sbSaveUnassignedDropped" xml:space="preserve">
+    <value>{count} in changes you dropped, which stay as they are</value>
+  </data>
+  <data name="sbSaveUnassignedCant" xml:space="preserve">
+    <value>{count} in changes that can’t be saved, which stay as they are</value>
+  </data>
+  <data name="sbSaveChangedMany" xml:space="preserve">
+    <value>Nothing was applied: {count} {table} changed since you reviewed them</value>
+  </data>
+  <data name="sbSaveChangedOne" xml:space="preserve">
+    <value>Nothing was applied: 1 {record} changed since you reviewed it</value>
+  </data>
+  <data name="sbSaveNameReason" xml:space="preserve">
+    <value>{name}: {reason}</value>
+  </data>
+  <data name="sbChangedNotRead" xml:space="preserve">
+    <value>no longer on the board</value>
+  </data>
+  <data name="sbChangedPinned" xml:space="preserve">
+    <value>pinned now</value>
+  </data>
+  <data name="sbChangedResource" xml:space="preserve">
+    <value>its {resource} is no longer ready</value>
+  </data>
+  <data name="sbChangedTime" xml:space="preserve">
+    <value>its time changed</value>
+  </data>
+  <data name="sbChangedOther" xml:space="preserve">
+    <value>was changed by someone else</value>
+  </data>
+  <data name="sbSaveReviewAgain" xml:space="preserve">
+    <value>Review again</value>
+  </data>
+  <data name="sbSaveTryMoment" xml:space="preserve">
+    <value>Try again in a moment.</value>
+  </data>
+  <data name="sbSaveBusy" xml:space="preserve">
+    <value>Chrona is busy right now. Try again in a moment.</value>
+  </data>
+  <data name="sbSaveRunGone" xml:space="preserve">
+    <value>This plan has expired</value>
+  </data>
+  <data name="sbSaveRunAgain" xml:space="preserve">
+    <value>Run Auto Schedule again.</value>
+  </data>
+  <data name="sbSaveNotPrepared" xml:space="preserve">
+    <value>These changes are no longer ready to apply. Apply them again.</value>
+  </data>
+  <data name="sbSaveNoWrite" xml:space="preserve">
+    <value>You need Write access to {table}</value>
+  </data>
+  <data name="sbSaveNoWriteRecord" xml:space="preserve">
+    <value>You don’t have Write access to {name}</value>
+  </data>
+  <data name="sbSaveNoWriteOne" xml:space="preserve">
+    <value>You don’t have Write access to a {record}</value>
+  </data>
+  <data name="sbSaveAskAdmin" xml:space="preserve">
+    <value>Ask your administrator.</value>
+  </data>
+  <data name="sbSaveByHand" xml:space="preserve">
+    <value>This scheduler is now planned by hand, so there’s no Auto Schedule plan to apply. Discard the proposal.</value>
+  </data>
+  <data name="sbSaveTooMany" xml:space="preserve">
+    <value>This plan is too large to apply. Run Auto Schedule for fewer days.</value>
+  </data>
+  <data name="sbSaveTooSlow" xml:space="preserve">
+    <value>Reading your records took too long to apply this plan. Run Auto Schedule for fewer days.</value>
+  </data>
+  <data name="sbSaveDataInvalid" xml:space="preserve">
+    <value>Chrona couldn’t use this scheduler’s data to apply the plan. Check the setup in Scheduler settings, then run Auto Schedule again.</value>
+  </data>
+  <data name="sbSaveExpired" xml:space="preserve">
+    <value>These changes were prepared more than 15 minutes ago. Apply them again.</value>
+  </data>
+  <data name="sbSaveOtherSave" xml:space="preserve">
+    <value>Another save is under way for the same {resource}. Try again in a moment.</value>
+  </data>
+  <data name="sbSaveChangedSince" xml:space="preserve">
+    <value>Records changed in the meantime. Review the changes again.</value>
+  </data>
+  <data name="sbSaveConflict" xml:space="preserve">
+    <value>These changes can’t be applied as they are. Apply them again.</value>
+  </data>
+  <data name="sbSaveWriteFailed" xml:space="preserve">
+    <value>Dataverse refused the save of {name}</value>
+  </data>
+  <data name="sbSaveWriteFailedOne" xml:space="preserve">
+    <value>Dataverse refused the save of a {record}</value>
+  </data>
+  <data name="sbSaveUnreachable" xml:space="preserve">
+    <value>Couldn’t reach Chrona. Try again in a moment.</value>
+  </data>
+  <data name="sbSaveDetails" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="sbSaveNotWritten" xml:space="preserve">
+    <value>The server didn’t answer, and nothing was applied. You can apply again.</value>
+  </data>
+  <data name="sbSaveUnknown" xml:space="preserve">
+    <value>The server didn’t answer, so the result isn’t known yet. Check the result before you apply again.</value>
+  </data>
+  <data name="sbSaveCheckResult" xml:space="preserve">
+    <value>Check the result</value>
+  </data>
+  <data name="sbRuleMissingSkill" xml:space="preserve">
+    <value>Missing a required skill</value>
+  </data>
+  <data name="sbRuleTerritory" xml:space="preserve">
+    <value>Outside the {resource}’s territory</value>
+  </data>
+  <data name="sbRuleExcluded" xml:space="preserve">
+    <value>On an excluded {resource}</value>
+  </data>
+  <data name="sbDropOverlap" xml:space="preserve">
+    <value>Overlaps other work</value>
+  </data>
+  <data name="sbDropOverlapWith" xml:space="preserve">
+    <value>Overlaps {name}, {time}</value>
+  </data>
+  <data name="sbDropOutsideHours" xml:space="preserve">
+    <value>Outside working hours</value>
+  </data>
+  <data name="sbDropOvertime" xml:space="preserve">
+    <value>{amount} overtime</value>
+  </data>
+  <data name="sbDropPastOvertime" xml:space="preserve">
+    <value>Runs past {amount} overtime</value>
+  </data>
+  <data name="sbDropBeforeHours" xml:space="preserve">
+    <value>Starts before working hours</value>
+  </data>
+  <data name="sbDropNotAvailable" xml:space="preserve">
+    <value>Not available then</value>
+  </data>
+  <data name="sbDropDoesntWorkIn" xml:space="preserve">
+    <value>Doesn’t work in this territory</value>
+  </data>
+  <data name="sbDropOutsideWindow" xml:space="preserve">
+    <value>Outside its time window</value>
+  </data>
+  <data name="sbDropPinned" xml:space="preserve">
+    <value>Pinned. Unpin it to move it.</value>
+  </data>
+  <data name="sbDropNotReady" xml:space="preserve">
+    <value>The {record} or the {resource} has something to fix</value>
+  </data>
+  <data name="sbDropKeepsTime" xml:space="preserve">
+    <value>Keeps its time. Drop it on another {resource}.</value>
+  </data>
+  <data name="sbDropKeepsLength" xml:space="preserve">
+    <value>Keeps its length. Open it to change how long it is.</value>
+  </data>
+  <data name="sbDropNoTime" xml:space="preserve">
+    <value>No start and end. Open it to set them.</value>
+  </data>
+  <data name="sbDropUnreadWork" xml:space="preserve">
+    <value>Can’t be checked: part of this {record} can’t be read</value>
+  </data>
+  <data name="sbDropUnreadResource" xml:space="preserve">
+    <value>Can’t be checked: part of this {resource} can’t be read</value>
+  </data>
+  <data name="sbDropSaving" xml:space="preserve">
+    <value>Saving…</value>
+  </data>
+  <data name="sbEditOffRules" xml:space="preserve">
+    <value>Drag and drop is off: this scheduler’s rules couldn’t be read.</value>
+  </data>
+  <data name="sbMarkSavedWarning" xml:space="preserve">
+    <value>Saved with a warning</value>
+  </data>
+  <data name="sbAnywayDrop" xml:space="preserve">
+    <value>Drop to assign anyway</value>
+  </data>
+  <data name="sbAnywayTitle" xml:space="preserve">
+    <value>Assign anyway</value>
+  </data>
+  <data name="sbAnywayLead" xml:space="preserve">
+    <value>Your rules don’t allow this:</value>
+  </data>
+  <data name="sbAnywayPins" xml:space="preserve">
+    <value>Assigning pins it, so Auto Schedule keeps it here.</value>
+  </data>
+  <data name="sbAnywayPinsMany" xml:space="preserve">
+    <value>Assigning pins them, so Auto Schedule keeps them here.</value>
+  </data>
+  <data name="sbAnywayMayMove" xml:space="preserve">
+    <value>The next Auto Schedule may move it.</value>
+  </data>
+  <data name="sbAnywayMayMoveMany" xml:space="preserve">
+    <value>The next Auto Schedule may move them.</value>
+  </data>
+  <data name="sbWarnPinned" xml:space="preserve">
+    <value>Pinned, so Auto Schedule keeps it here.</value>
+  </data>
+  <data name="sbManualNotSaved" xml:space="preserve">
+    <value>{name} wasn’t saved</value>
+  </data>
+  <data name="sbManualNotSavedOne" xml:space="preserve">
+    <value>A {record} wasn’t saved</value>
+  </data>
+  <data name="sbManualNotSavedMany" xml:space="preserve">
+    <value>{count} changes weren’t saved</value>
+  </data>
+  <data name="sbManualChanged" xml:space="preserve">
+    <value>It changed after the board read it. The board now shows it as it is.</value>
+  </data>
+  <data name="sbManualResourceGone" xml:space="preserve">
+    <value>That {resource} is no longer on this board. The board now shows the records as they are.</value>
+  </data>
+  <data name="sbManualNoPinned" xml:space="preserve">
+    <value>This scheduler’s setup has no Pinned field, so work can’t be pinned here.</value>
+  </data>
+  <data name="sbManualRulesNotSet" xml:space="preserve">
+    <value>This scheduler’s rules aren’t set. Set them in Scheduler settings.</value>
+  </data>
+  <data name="sbManualWait" xml:space="preserve">
+    <value>Wait until {name} is saved.</value>
+  </data>
+  <data name="sbRunIndicatorFound" xml:space="preserve">
+    <value>Latest Auto Schedule run</value>
+  </data>
+  <data name="sbManualTooMany" xml:space="preserve">
+    <value>That’s more than {most} at once. Select fewer, then try again.</value>
+  </data>
+  <data name="sbManualElsewhere" xml:space="preserve">
+    <value>Drop it somewhere else.</value>
+  </data>
+  <data name="sbManualElsewhereOrRule" xml:space="preserve">
+    <value>Drop it somewhere else, or change this rule in Scheduler settings.</value>
+  </data>
+  <data name="sbManualMaybe" xml:space="preserve">
+    <value>{name} may not be saved</value>
+  </data>
+  <data name="sbManualMaybeOne" xml:space="preserve">
+    <value>A {record} may not be saved</value>
+  </data>
+  <data name="sbManualMaybeMany" xml:space="preserve">
+    <value>{count} changes may not be saved</value>
+  </data>
+  <data name="sbDropToFix" xml:space="preserve">
+    <value>To fix: {what}</value>
+  </data>
+  <data name="sbDropReasons" xml:space="preserve">
+    <value>{reasons} · {reason}</value>
+  </data>
+  <data name="sbResultSavedTo" xml:space="preserve">
+    <value>{name} saved to {resource}, {when}</value>
+  </data>
+  <data name="sbResultUnscheduled" xml:space="preserve">
+    <value>{name} unscheduled</value>
+  </data>
+  <data name="sbResultPinned" xml:space="preserve">
+    <value>{name} pinned</value>
+  </data>
+  <data name="sbResultUnpinned" xml:space="preserve">
+    <value>{name} unpinned</value>
+  </data>
+  <data name="sbResultSavedMany" xml:space="preserve">
+    <value>{count} changes saved</value>
+  </data>
+  <data name="sbResultAt" xml:space="preserve">
+    <value>{result} · {when}</value>
+  </data>
+  <data name="sbMenuShowDetails" xml:space="preserve">
+    <value>Show details</value>
+  </data>
+  <data name="sbMenuReassign" xml:space="preserve">
+    <value>Reassign to…</value>
+  </data>
+  <data name="sbUnscheduleTitle" xml:space="preserve">
+    <value>Unschedule {title}?</value>
+  </data>
+  <data name="sbUnscheduleMessage" xml:space="preserve">
+    <value>It keeps its time and goes back to {table} to schedule.</value>
+  </data>
+  <data name="sbUnscheduleMessageMany" xml:space="preserve">
+    <value>They keep their times and go back to {table} to schedule.</value>
+  </data>
+  <data name="sbLegendCantTake" xml:space="preserve">
+    <value>Can’t take this work</value>
+  </data>
+  <data name="sbProposalHandsOff" xml:space="preserve">
+    <value>Apply or discard the proposal to move work by hand.</value>
+  </data>
+  <data name="sbApply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="sbApplying" xml:space="preserve">
+    <value>Applying…</value>
+  </data>
+  <data name="sbApplyingOf" xml:space="preserve">
+    <value>Applying… {done} of {total}</value>
+  </data>
+  <data name="sbApplyFailed" xml:space="preserve">
+    <value>The changes weren’t applied</value>
+  </data>
+  <data name="sbApplyAgain" xml:space="preserve">
+    <value>Apply again</value>
+  </data>
+  <data name="sbAppliedPart" xml:space="preserve">
+    <value>Applied in part</value>
+  </data>
+  <data name="sbAppliedOf" xml:space="preserve">
+    <value>{done} of {total} applied</value>
+  </data>
+  <data name="sbApplyNotApplied" xml:space="preserve">
+    <value>Not applied: {names}</value>
+  </data>
+  <data name="sbApplyRest" xml:space="preserve">
+    <value>Apply the rest</value>
+  </data>
+  <data name="sbApplyDropOne" xml:space="preserve">
+    <value>Drop {name} and apply the rest</value>
+  </data>
+  <data name="sbApplyDropIt" xml:space="preserve">
+    <value>Drop it and apply the rest</value>
+  </data>
+  <data name="sbAppliedMany" xml:space="preserve">
+    <value>{count} changes applied</value>
+  </data>
+  <data name="sbAppliedOne" xml:space="preserve">
+    <value>1 change applied</value>
+  </data>
+  <data name="sbAppliedUnassignedMany" xml:space="preserve">
+    <value>{count} {table} still unassigned</value>
+  </data>
+  <data name="sbAppliedUnassignedOne" xml:space="preserve">
+    <value>1 {record} still unassigned</value>
+  </data>
+  <data name="sbApplyAsking" xml:space="preserve">
+    <value>Checking the result…</value>
+  </data>
+  <data name="sbApplyUnknownTitle" xml:space="preserve">
+    <value>The result isn’t known</value>
+  </data>
+  <data name="sbMarkWarning" xml:space="preserve">
+    <value>With a warning</value>
+  </data>
+  <data name="sbMarkNotAllowed" xml:space="preserve">
+    <value>Not allowed by your rules</value>
+  </data>
+  <data name="sbMarkAgainstRules" xml:space="preserve">
+    <value>Against your rules</value>
+  </data>
+  <data name="sbRunStepTravel" xml:space="preserve">
+    <value>Travel times</value>
+  </data>
+  <data name="sbRunStepStarting" xml:space="preserve">
+    <value>Starting the solver</value>
+  </data>
+  <data name="sbRunTravelNote" xml:space="preserve">
+    <value>Working out the travel between locations. The first run can take a few minutes.</value>
+  </data>
+  <data name="sbRunTravelFillIncomplete" xml:space="preserve">
+    <value>Travel times for some locations are still being worked out. Run Auto Schedule again to continue.</value>
+  </data>
+  <data name="sbRunTravelAllowanceAt" xml:space="preserve">
+    <value>Chrona’s travel service is at its limit, so nothing was scheduled. Try again after {time}.</value>
+  </data>
+  <data name="sbRunTravelAllowance" xml:space="preserve">
+    <value>Chrona’s travel service is at its limit, so nothing was scheduled. Try again later.</value>
+  </data>
+  <data name="sbRunTravelTooMany" xml:space="preserve">
+    <value>This run has {count} different locations, and Auto Schedule plans travel for at most {most}. Plan fewer days.</value>
+  </data>
+  <data name="sbRunTravelServiceDown" xml:space="preserve">
+    <value>Chrona’s travel service didn’t answer, so nothing was scheduled. Try again in a minute.</value>
+  </data>
+  <data name="sbRunTravelStoreDown" xml:space="preserve">
+    <value>Chrona couldn’t read its stored travel times, so nothing was scheduled. Try again in a few minutes.</value>
+  </data>
+  <data name="sbRunTravelFailed" xml:space="preserve">
+    <value>Chrona couldn’t work out travel times, so nothing was scheduled. Contact Chrona support if this keeps happening.</value>
+  </data>
+  <data name="sbRunAgain" xml:space="preserve">
+    <value>Run again</value>
+  </data>
+  <data name="sbRunTravelRow" xml:space="preserve">
+    <value>Travel in this plan</value>
+  </data>
+  <data name="sbRunTravelFromStart" xml:space="preserve">
+    <value>From the start location</value>
+  </data>
+  <data name="sbRunTravelBetween" xml:space="preserve">
+    <value>Between stops</value>
+  </data>
+  <data name="sbRunTravelHome" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="sbRunKilometres" xml:space="preserve">
+    <value>{distance} km</value>
+  </data>
+  <data name="sbRunTimeDistance" xml:space="preserve">
+    <value>{time}, {distance}</value>
+  </data>
+  <data name="sbRunNoRoad" xml:space="preserve">
+    <value>Unreachable by road</value>
+  </data>
+  <data name="sbMarkNoRoad" xml:space="preserve">
+    <value>No road reaches this location</value>
+  </data>
+  <data name="sbMarkNoRoadResource" xml:space="preserve">
+    <value>No road reaches where this {resource} starts or ends the day</value>
+  </data>
+  <data name="sbCardTravelFrom" xml:space="preserve">
+    <value>Travel from the previous stop</value>
+  </data>
+  <data name="sbRunNoRoadOfThese" xml:space="preserve">
+    <value>Of these, unreachable by road</value>
+  </data>
+  <data name="sbRunStepNotFinished" xml:space="preserve">
+    <value>Not finished</value>
+  </data>
+  <data name="sbTravelLabel" xml:space="preserve">
+    <value>{time} · {distance}</value>
+  </data>
+  <data name="sbTravelTrip" xml:space="preserve">
+    <value>Travel: {travel}, {times}</value>
+  </data>
+  <data name="sbTravelHome" xml:space="preserve">
+    <value>Travel home: {travel}, {times}</value>
+  </data>
+  <data name="sbTravelFirst" xml:space="preserve">
+    <value>Travel from the start location: {travel}, {times}</value>
+  </data>
+  <data name="sbTravelWait" xml:space="preserve">
+    <value>Waiting: {length}, {times}</value>
+  </data>
+  <data name="sbTravelNoFit" xml:space="preserve">
+    <value>Travel doesn’t fit: {needed} needed, {free} free</value>
+  </data>
+  <data name="sbTravelNotWorkedOut" xml:space="preserve">
+    <value>Travel not worked out yet</value>
+  </data>
+  <data name="sbTravelNoRoad" xml:space="preserve">
+    <value>No road between these places</value>
+  </data>
+  <data name="sbTravelNotOnMap" xml:space="preserve">
+    <value>This place isn’t on the map</value>
+  </data>
+  <data name="sbTravelUnreadable" xml:space="preserve">
+    <value>Saved travel can’t be read</value>
+  </data>
+  <data name="sbTravelUnreadableTip" xml:space="preserve">
+    <value>Update travel to save it again.</value>
+  </data>
+  <data name="sbTravelFromPlan" xml:space="preserve">
+    <value>By car, from Auto Schedule, {date}</value>
+  </data>
+  <data name="sbTravelFromMove" xml:space="preserve">
+    <value>By car, from a move, {date}</value>
+  </data>
+  <data name="sbTravelStale" xml:space="preserve">
+    <value>Saved before a change. Update travel to work it out again.</value>
+  </data>
+  <data name="sbTravelStaleLegend" xml:space="preserve">
+    <value>Travel out of date</value>
+  </data>
+  <data name="sbTravelSomeOld" xml:space="preserve">
+    <value>Some travel here is out of date or not worked out.</value>
+  </data>
+  <data name="sbTravelEffSome" xml:space="preserve">
+    <value>Some travel isn’t worked out or is out of date</value>
+  </data>
+  <data name="sbTravelUpdate" xml:space="preserve">
+    <value>Update travel</value>
+  </data>
+  <data name="sbTravelUpdating" xml:space="preserve">
+    <value>Updating travel…</value>
+  </data>
+  <data name="sbTravelUpdateNoAccount" xml:space="preserve">
+    <value>Connect this scheduler to Chrona to update travel.</value>
+  </data>
+  <data name="sbTravelWorkingOut" xml:space="preserve">
+    <value>Working out travel…</value>
+  </data>
+  <data name="sbTravelOutLimitAt" xml:space="preserve">
+    <value>Chrona’s travel service is at its limit, so travel for this move isn’t worked out. Try again after {time}.</value>
+  </data>
+  <data name="sbTravelOutLimit" xml:space="preserve">
+    <value>Chrona’s travel service is at its limit, so travel for this move isn’t worked out. Try again later.</value>
+  </data>
+  <data name="sbTravelOutProvider" xml:space="preserve">
+    <value>Chrona’s travel service didn’t answer, so travel for this move isn’t worked out.</value>
+  </data>
+  <data name="sbTravelOutRun" xml:space="preserve">
+    <value>Chrona is working out travel for a run now. Update travel when it ends.</value>
+  </data>
+  <data name="sbTravelOutUnreachable" xml:space="preserve">
+    <value>Chrona couldn’t be reached, so travel for this move isn’t worked out.</value>
+  </data>
+  <data name="sbTravelOutNotSetUp" xml:space="preserve">
+    <value>Chrona couldn’t work out travel for this move.</value>
+  </data>
+  <data name="sbTravelOutNoAccount" xml:space="preserve">
+    <value>Connect this scheduler to Chrona to work out travel when you move work.</value>
+  </data>
+  <data name="sbTravelOutFree" xml:space="preserve">
+    <value>Travel for this move isn’t worked out: Auto Schedule’s {free} free {table} this month are used.</value>
+  </data>
+  <data name="sbTravelOutPlans" xml:space="preserve">
+    <value>Chrona couldn’t check your plan, so travel for this move isn’t worked out. Try again in a moment.</value>
+  </data>
+  <data name="sbTravelUpLimitAt" xml:space="preserve">
+    <value>Chrona’s travel service is at its limit, so travel isn’t updated. Try again after {time}.</value>
+  </data>
+  <data name="sbTravelUpLimit" xml:space="preserve">
+    <value>Chrona’s travel service is at its limit, so travel isn’t updated. Try again later.</value>
+  </data>
+  <data name="sbTravelUpProvider" xml:space="preserve">
+    <value>Chrona’s travel service didn’t answer, so travel isn’t updated.</value>
+  </data>
+  <data name="sbTravelUpUnreachable" xml:space="preserve">
+    <value>Chrona couldn’t be reached, so travel isn’t updated.</value>
+  </data>
+  <data name="sbTravelUpNotSetUp" xml:space="preserve">
+    <value>Chrona couldn’t update travel.</value>
+  </data>
+  <data name="sbTravelUpFree" xml:space="preserve">
+    <value>Travel isn’t updated: Auto Schedule’s {free} free {table} this month are used.</value>
+  </data>
+  <data name="sbTravelUpPlans" xml:space="preserve">
+    <value>Chrona couldn’t check your plan, so travel isn’t updated. Try again in a moment.</value>
+  </data>
+  <data name="sbTravelStarting" xml:space="preserve">
+    <value>Chrona’s travel service is still starting. Try again in a minute.</value>
+  </data>
+  <data name="sbRunTravelOutside" xml:space="preserve">
+    <value>Chrona can’t work out travel for {count} places: they’re outside the regions it covers. Nothing was scheduled. To plan without travel, turn Plan travel off in Scheduler settings.</value>
+  </data>
+  <data name="sbRunTravelOutsideOne" xml:space="preserve">
+    <value>Chrona can’t work out travel for 1 place: it’s outside the regions it covers. Nothing was scheduled. To plan without travel, turn Plan travel off in Scheduler settings.</value>
+  </data>
+  <data name="sbRunTravelRegions" xml:space="preserve">
+    <value>These places are in more than one region ({regions}). Chrona works out travel inside one region at a time, so nothing was scheduled. Choose fewer {resources} or dates.</value>
+  </data>
+  <data name="sbTravelOutsideNames" xml:space="preserve">
+    <value>Outside the regions: {names}</value>
+  </data>
+  <data name="sbRegionNa" xml:space="preserve">
+    <value>USA and Canada</value>
+  </data>
+  <data name="sbRegionEu" xml:space="preserve">
+    <value>Europe</value>
+  </data>
+  <data name="sbRegionAu" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="sbRegionNz" xml:space="preserve">
+    <value>New Zealand</value>
+  </data>
+  <data name="sbTravelOutOutside" xml:space="preserve">
+    <value>Chrona can’t work out travel for this move: a place is outside the regions it covers. To plan without travel, turn Plan travel off in Scheduler settings.</value>
+  </data>
+  <data name="sbTravelOutRegions" xml:space="preserve">
+    <value>Chrona can’t work out travel for this move: its places are in more than one region ({regions}). Check the places’ coordinates.</value>
+  </data>
+  <data name="sbTravelUpOutside" xml:space="preserve">
+    <value>Travel isn’t updated: some places are outside the regions Chrona covers. To plan without travel, turn Plan travel off in Scheduler settings.</value>
+  </data>
+  <data name="sbTravelUpRegions" xml:space="preserve">
+    <value>Travel isn’t updated: the places are in more than one region ({regions}). Check the places’ coordinates.</value>
+  </data>
+  <data name="sbTravelReadOutside" xml:space="preserve">
+    <value>Chrona can’t work out travel here: some places are outside the regions it covers. To plan without travel, turn Plan travel off in Scheduler settings.</value>
+  </data>
+  <data name="sbLeftOutOutsideMany" xml:space="preserve">
+    <value>Auto Schedule and travel leave out {count} {table}: their places are outside the regions Chrona covers.</value>
+  </data>
+  <data name="sbLeftOutOutsideOne" xml:space="preserve">
+    <value>Auto Schedule and travel leave out 1 {record}: its place is outside the regions Chrona covers.</value>
+  </data>
+  <data name="sbTravelReadRegions" xml:space="preserve">
+    <value>Chrona can’t work out travel here: places are in more than one region ({regions}). Check the places’ coordinates.</value>
+  </data>
+  <data name="sbTravelAttribution" xml:space="preserve">
+    <value>Travel times © {name} contributors</value>
+  </data>
+  <data name="sbManualTravelNoFit" xml:space="preserve">
+    <value>The travel before or after it doesn’t fit.</value>
+  </data>
+  <data name="sbTravelReadFailed" xml:space="preserve">
+    <value>Travel for moves can’t be shown while you drag right now. Moves still work it out.</value>
+  </data>
+  <data name="sbEffTitle" xml:space="preserve">
+    <value>Shift time use</value>
+  </data>
+  <data name="sbEffService" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="sbEffTravel" xml:space="preserve">
+    <value>Travel</value>
+  </data>
+  <data name="sbEffWaiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="sbEffBreaks" xml:space="preserve">
+    <value>Breaks</value>
+  </data>
+  <data name="sbEffUnused" xml:space="preserve">
+    <value>Unused</value>
+  </data>
+  <data name="sbEffPart" xml:space="preserve">
+    <value>{part}: {length} ({share})</value>
+  </data>
+  <data name="sbMarkConflict" xml:space="preserve">
+    <value>Not allowed by your rules: {rule}</value>
+  </data>
+  <data name="sbMarkUnderWay" xml:space="preserve">
+    <value>Under way, kept in place</value>
+  </data>
+  <data name="sbRuleMissingTag" xml:space="preserve">
+    <value>Missing a required tag</value>
+  </data>
+  <data name="sbRuleTravelTooLong" xml:space="preserve">
+    <value>Travel to it is too long</value>
+  </data>
+  <data name="sbRuleBreakOverlap" xml:space="preserve">
+    <value>Overlaps a break</value>
+  </data>
+  <data name="sbRuleBreakDelayed" xml:space="preserve">
+    <value>Delays a break</value>
+  </data>
+  <data name="sbBreak" xml:space="preserve">
+    <value>Break</value>
+  </data>
+  <data name="sbBreakTimes" xml:space="preserve">
+    <value>{times} · {length}</value>
+  </data>
+  <data name="sbBreakAt" xml:space="preserve">
+    <value>Break {times}</value>
+  </data>
+  <data name="sbBreakCanMove" xml:space="preserve">
+    <value>Can move between {start} and {end}</value>
+  </data>
+  <data name="sbBreakNoRoom" xml:space="preserve">
+    <value>No room for the {length} break between {start} and {end}. Move work out of this time, or run Auto Schedule.</value>
+  </data>
+  <data name="sbBreakLateName" xml:space="preserve">
+    <value>Late break</value>
+  </data>
+  <data name="sbBreakLate" xml:space="preserve">
+    <value>It should end by {end}, but pinned work fills that time.</value>
+  </data>
+  <data name="sbBreakLateAt" xml:space="preserve">
+    <value>Late break, {times}. It should end by {end}, but pinned work fills that time.</value>
+  </data>
+  <data name="sbBreakSkippedName" xml:space="preserve">
+    <value>Break skipped</value>
+  </data>
+  <data name="sbBreakSkipped" xml:space="preserve">
+    <value>{work} ran into it.</value>
+  </data>
+  <data name="sbBreakSkippedAt" xml:space="preserve">
+    <value>Break skipped, {times}. {work} ran into it.</value>
+  </data>
+  <data name="sbDropNoBreakRoom" xml:space="preserve">
+    <value>Leaves no room for the break</value>
+  </data>
+  <data name="sbRunBreaksNoRoom" xml:space="preserve">
+    <value>Days with no room for a break</value>
+  </data>
+  <data name="sbRunBreaksNoRoomDay" xml:space="preserve">
+    <value>{name}, {date}</value>
+  </data>
+  <data name="sbRulePinnedTime" xml:space="preserve">
+    <value>Moved off its pinned time</value>
+  </data>
+  <data name="sbRulePinnedResource" xml:space="preserve">
+    <value>Pinned assignment changed</value>
+  </data>
+  <data name="sbRunConflictsUnread" xml:space="preserve">
+    <value>Couldn’t be counted</value>
+  </data>
+  <data name="sbTravelNoFitShort" xml:space="preserve">
+    <value>{time} · doesn’t fit</value>
+  </data>
+  <data name="sbLegendUnderWay" xml:space="preserve">
+    <value>Under way</value>
+  </data>
+  <data name="sbPlanChecking" xml:space="preserve">
+    <value>Checking your plan…</value>
+  </data>
+  <data name="sbPlanFree" xml:space="preserve">
+    <value>Free plan: this run brings Auto Schedule to {count} of {free} {table} this month.</value>
+  </data>
+  <data name="sbPlanOverFree" xml:space="preserve">
+    <value>This run would bring Auto Schedule to {count} {table} this month, and {free} are free. Start a free trial or subscribe, or plan fewer {table} with Which {table}.</value>
+  </data>
+  <data name="sbPlanOverFreeUsed" xml:space="preserve">
+    <value>This run would bring Auto Schedule to {count} {table} this month, and {free} are free. Subscribe, or plan fewer {table} with Which {table}.</value>
+  </data>
+  <data name="sbPlanTrial" xml:space="preserve">
+    <value>Free trial: no limit on {table} until {date}.</value>
+  </data>
+  <data name="sbPlanTrialEnded" xml:space="preserve">
+    <value>Your free trial has ended.</value>
+  </data>
+  <data name="sbPlanPaid" xml:space="preserve">
+    <value>Subscribed. {Table} scheduled this month with this run: {count}.</value>
+  </data>
+  <data name="sbPlanPayment" xml:space="preserve">
+    <value>Auto Schedule is paused because Chrona’s last payment didn’t go through.</value>
+  </data>
+  <data name="sbPlanCheckFailed" xml:space="preserve">
+    <value>Chrona couldn’t check your plan, so the run can’t start. Try again in a moment.</value>
+  </data>
+  <data name="sbPlanTimedOut" xml:space="preserve">
+    <value>Chrona didn’t answer in {seconds} seconds, so the run can’t start. Try again in a moment.</value>
+  </data>
+  <data name="sbPlanNoAccount" xml:space="preserve">
+    <value>Auto Schedule needs a Chrona account. Drag and drop works without one.</value>
+  </data>
+  <data name="sbPlanConnectHere" xml:space="preserve">
+    <value>Connect Chrona in Scheduler settings.</value>
+  </data>
+  <data name="sbPlanAskAdmin" xml:space="preserve">
+    <value>Ask an administrator to connect Chrona in Scheduler settings.</value>
+  </data>
+  <data name="sbPlanOpenSettings" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="sbPlanPaused" xml:space="preserve">
+    <value>Auto Schedule is paused: it has scheduled {count} {table} this month, and {free} are free.</value>
+  </data>
+  <data name="sbPlanPausedTrial" xml:space="preserve">
+    <value>Start a free trial or subscribe to plan more.</value>
+  </data>
+  <data name="sbPlanPausedSubscribe" xml:space="preserve">
+    <value>Subscribe to plan more.</value>
+  </data>
+  <data name="sbPlanTrialEnds" xml:space="preserve">
+    <value>Your free trial ends in {days} days, on {date}.</value>
+  </data>
+  <data name="sbPlanTrialEndsTomorrow" xml:space="preserve">
+    <value>Your free trial ends tomorrow.</value>
+  </data>
+  <data name="sbPlanTrialEndsToday" xml:space="preserve">
+    <value>Your free trial ends today.</value>
+  </data>
+  <data name="sbPlanTrialKeep" xml:space="preserve">
+    <value>Subscribe to keep Auto Schedule for more than {free} {table}.</value>
+  </data>
+  <data name="sbPlanStartTrial" xml:space="preserve">
+    <value>Start free trial</value>
+  </data>
+  <data name="sbPlanSubscribe" xml:space="preserve">
+    <value>Subscribe</value>
+  </data>
+  <data name="sbPlanBilling" xml:space="preserve">
+    <value>Plan and billing</value>
+  </data>
+  <data name="sbPlanNoPortal" xml:space="preserve">
+    <value>Plan and billing can’t open: the Chrona Portal’s address couldn’t be read.</value>
+  </data>
+  <data name="sbPlanNotOpened" xml:space="preserve">
+    <value>Plan and billing didn’t open. Try again.</value>
+  </data>
+  <data name="sbMap" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="sbMapClose" xml:space="preserve">
+    <value>Close map</value>
+  </data>
+  <data name="sbMapFit" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="sbMapFitTip" xml:space="preserve">
+    <value>Fit the routes shown</value>
+  </data>
+  <data name="sbMapExpand" xml:space="preserve">
+    <value>Expand map</value>
+  </data>
+  <data name="sbMapRestore" xml:space="preserve">
+    <value>Restore map</value>
+  </data>
+  <data name="sbMapPrevDay" xml:space="preserve">
+    <value>Previous day</value>
+  </data>
+  <data name="sbMapNextDay" xml:space="preserve">
+    <value>Next day</value>
+  </data>
+  <data name="sbMapDayPick" xml:space="preserve">
+    <value>Choose the map’s day</value>
+  </data>
+  <data name="sbMapDayShow" xml:space="preserve">
+    <value>Show {date} on the map</value>
+  </data>
+  <data name="sbMapDayRange" xml:space="preserve">
+    <value>The board shows {from} to {to}.</value>
+  </data>
+  <data name="sbMapDayHint" xml:space="preserve">
+    <value>The day with the pin is on the map. Click a day to change it.</value>
+  </data>
+  <data name="sbMapDayFirst" xml:space="preserve">
+    <value>The board starts on {date}</value>
+  </data>
+  <data name="sbMapDayLast" xml:space="preserve">
+    <value>The board ends on {date}</value>
+  </data>
+  <data name="sbMapWheelHint" xml:space="preserve">
+    <value>Click the map to zoom with the wheel.</value>
+  </data>
+  <data name="sbMapZoomIn" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="sbMapZoomOut" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="sbMapResize" xml:space="preserve">
+    <value>Resize the map</value>
+  </data>
+  <data name="sbMapTipStop" xml:space="preserve">
+    <value>Stop {number} of {count} · {work} · {times} · {resource}</value>
+  </data>
+  <data name="sbMapStopOf" xml:space="preserve">
+    <value>Stop {number} of {count} · {resource}</value>
+  </data>
+  <data name="sbMapTripFrom" xml:space="preserve">
+    <value>{travel} from stop {number}</value>
+  </data>
+  <data name="sbMapTripFromStart" xml:space="preserve">
+    <value>{travel} from the start</value>
+  </data>
+  <data name="sbMapTipStart" xml:space="preserve">
+    <value>{resource} · {stops}</value>
+  </data>
+  <data name="sbMapTipStartTravel" xml:space="preserve">
+    <value>{resource} · {stops} · {travel} travel</value>
+  </data>
+  <data name="sbMapStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="sbMapEnd" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="sbMapStartEnd" xml:space="preserve">
+    <value>Start and end</value>
+  </data>
+  <data name="sbMapFootRoutes" xml:space="preserve">
+    <value>{count} routes</value>
+  </data>
+  <data name="sbMapFootRoute" xml:space="preserve">
+    <value>1 route</value>
+  </data>
+  <data name="sbMapFootStops" xml:space="preserve">
+    <value>{count} stops</value>
+  </data>
+  <data name="sbMapFootStop" xml:space="preserve">
+    <value>1 stop</value>
+  </data>
+  <data name="sbMapFootUnscheduled" xml:space="preserve">
+    <value>{count} to schedule</value>
+  </data>
+  <data name="sbMapFootNoLocation" xml:space="preserve">
+    <value>{count} without a location</value>
+  </data>
+  <data name="sbMapNotOnMap" xml:space="preserve">
+    <value>{work} isn’t on the map, so {count} trips aren’t drawn.</value>
+  </data>
+  <data name="sbMapNotOnMapOne" xml:space="preserve">
+    <value>{work} isn’t on the map, so 1 trip isn’t drawn.</value>
+  </data>
+  <data name="sbMapNotOnMapAlone" xml:space="preserve">
+    <value>{work} isn’t on the map.</value>
+  </data>
+  <data name="sbMapFootNoLine" xml:space="preserve">
+    <value>{count} trips without a line</value>
+  </data>
+  <data name="sbMapFootNoLineOne" xml:space="preserve">
+    <value>1 trip without a line</value>
+  </data>
+  <data name="sbMapDrawing" xml:space="preserve">
+    <value>Drawing routes…</value>
+  </data>
+  <data name="sbMapNoAccount" xml:space="preserve">
+    <value>Connect this scheduler to Chrona to see routes on roads.</value>
+  </data>
+  <data name="sbMapNotConnected" xml:space="preserve">
+    <value>Not connected to Chrona</value>
+  </data>
+  <data name="sbMapNotConnectedDetail" xml:space="preserve">
+    <value>Ask an administrator to connect this scheduler to Chrona in Scheduler settings. The board works without the map.</value>
+  </data>
+  <data name="sbMapMixed" xml:space="preserve">
+    <value>{resource}’s route crosses regions ({regions}), so it isn’t drawn.</value>
+  </data>
+  <data name="sbMapNoRoad" xml:space="preserve">
+    <value>No road joins {resource}’s stops in this order, so the route isn’t drawn.</value>
+  </data>
+  <data name="sbMapRoadsFailed" xml:space="preserve">
+    <value>Roads for {count} routes couldn’t be drawn. The stops are numbered in order.</value>
+  </data>
+  <data name="sbMapRoadsFailedOne" xml:space="preserve">
+    <value>Roads for 1 route couldn’t be drawn. The stops are numbered in order.</value>
+  </data>
+  <data name="sbMapRoadsBusy" xml:space="preserve">
+    <value>The map is busy, so some routes aren’t drawn yet. Try again in a minute.</value>
+  </data>
+  <data name="sbMapRoadsStarting" xml:space="preserve">
+    <value>Chrona’s travel service is still starting, so some routes aren’t drawn yet. Try again in a moment.</value>
+  </data>
+  <data name="sbMapRoadsLimit" xml:space="preserve">
+    <value>Chrona’s travel service is at its limit, so some routes aren’t drawn. Try again after {time}.</value>
+  </data>
+  <data name="sbMapRoadsLimitSoon" xml:space="preserve">
+    <value>Chrona’s travel service is at its limit, so some routes aren’t drawn. Try again later.</value>
+  </data>
+  <data name="sbMapRoadsUnreadable" xml:space="preserve">
+    <value>The roads for {count} routes came back unreadable, so they aren’t drawn.</value>
+  </data>
+  <data name="sbMapRoadsUnreadableOne" xml:space="preserve">
+    <value>The roads for 1 route came back unreadable, so it isn’t drawn.</value>
+  </data>
+  <data name="sbMapRoadsSlow" xml:space="preserve">
+    <value>The roads for {count} routes took too long to arrive. The stops are numbered in order.</value>
+  </data>
+  <data name="sbMapRoadsSlowOne" xml:space="preserve">
+    <value>The roads for 1 route took too long to arrive. The stops are numbered in order.</value>
+  </data>
+  <data name="sbMapTipLeg" xml:space="preserve">
+    <value>Stop {from} to stop {to} · {resource}</value>
+  </data>
+  <data name="sbMapTipLegStart" xml:space="preserve">
+    <value>Start to stop {to} · {resource}</value>
+  </data>
+  <data name="sbMapTipLegEnd" xml:space="preserve">
+    <value>Stop {from} to end · {resource}</value>
+  </data>
+  <data name="sbMapShowIt" xml:space="preserve">
+    <value>Show it</value>
+  </data>
+  <data name="sbMapLoading" xml:space="preserve">
+    <value>Loading the map…</value>
+  </data>
+  <data name="sbMapEmpty" xml:space="preserve">
+    <value>Nothing to show on {date}</value>
+  </data>
+  <data name="sbMapEmptyDetail" xml:space="preserve">
+    <value>Nothing with a location is scheduled or waiting on this day.</value>
+  </data>
+  <data name="sbMapOutside" xml:space="preserve">
+    <value>Routes aren’t drawn here: the places are outside the regions Chrona covers.</value>
+  </data>
+  <data name="sbMapUnreachable" xml:space="preserve">
+    <value>The map can’t be reached</value>
+  </data>
+  <data name="sbMapUnreachableDetail" xml:space="preserve">
+    <value>Check your connection, then try again. The board works without the map.</value>
+  </data>
+  <data name="sbMapBlocked" xml:space="preserve">
+    <value>Your organization blocks the map’s address. Ask an administrator to allow {host} in Power Platform.</value>
+  </data>
+  <data name="sbMapAttribution" xml:space="preserve">
+    <value>© {name} contributors</value>
+  </data>
+  <data name="sbMapToSchedule" xml:space="preserve">
+    <value>To schedule</value>
+  </data>
+  <data name="sbMapAllRoutes" xml:space="preserve">
+    <value>All routes</value>
+  </data>
+  <data name="sbMapRoutesPicker" xml:space="preserve">
+    <value>Routes shown</value>
+  </data>
+  <data name="sbMapRoutesFind" xml:space="preserve">
+    <value>Find a name</value>
+  </data>
+  <data name="sbMapRoutesNoMatch" xml:space="preserve">
+    <value>No name matches.</value>
+  </data>
+  <data name="sbMapRoutesSeveral" xml:space="preserve">
+    <value>Ctrl+click a name or a route to keep several.</value>
+  </data>
+  <data name="sbMapRoutesSeveralMac" xml:space="preserve">
+    <value>Cmd+click a name or a route to keep several.</value>
+  </data>
+  <data name="sbMapClearFocus" xml:space="preserve">
+    <value>Show all routes</value>
+  </data>
+  <data name="sbMapNoStopsOn" xml:space="preserve">
+    <value>No stops on {date}</value>
+  </data>
+  <data name="sbMapFocusEmpty" xml:space="preserve">
+    <value>{resource} has no stops on {date}</value>
+  </data>
+  <data name="sbMapOnlyRoute" xml:space="preserve">
+    <value>Only this route</value>
+  </data>
+  <data name="sbMapOnlyRoutes" xml:space="preserve">
+    <value>Only these routes</value>
+  </data>
+  <data name="sbMapOnlyRouteNeeds" xml:space="preserve">
+    <value>Pick a route first.</value>
+  </data>
+  <data name="sbMapHidden" xml:space="preserve">
+    <value>{count} routes hidden</value>
+  </data>
+  <data name="sbMapHiddenOne" xml:space="preserve">
+    <value>1 route hidden</value>
+  </data>
+  <data name="sbMapMenuFocus" xml:space="preserve">
+    <value>Focus on this route</value>
+  </data>
+  <data name="sbMapMenuFit" xml:space="preserve">
+    <value>Fit this route</value>
+  </data>
+  <data name="sbMapFootOtherDays" xml:space="preserve">
+    <value>{count} on other days</value>
+  </data>
+  <data name="sbMapOtherDaysTip" xml:space="preserve">
+    <value>Dated to another day: on that day’s map.</value>
+  </data>
+  <data name="sbMapKeys" xml:space="preserve">
+    <value>Press Enter to step through the stops, Escape to leave them.</value>
+  </data>
+  <data name="sbMapOnMap" xml:space="preserve">
+    <value>On the map</value>
+  </data>
+  <data name="sbMapBefore" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="sbMapProposed" xml:space="preserve">
+    <value>Proposed</value>
+  </data>
+  <data name="sbMapBoth" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="sbMapShowPicker" xml:space="preserve">
+    <value>Routes in review</value>
+  </data>
+  <data name="sbMapMovedTo" xml:space="preserve">
+    <value>to {resource}</value>
+  </data>
+  <data name="sbMapMovedToDay" xml:space="preserve">
+    <value>to {resource}, {date}</value>
+  </data>
+  <data name="sbMapMovedFrom" xml:space="preserve">
+    <value>from {resource}</value>
+  </data>
+  <data name="sbMapMovedFromDay" xml:space="preserve">
+    <value>from {resource}, {date}</value>
+  </data>
+  <data name="sbMapBeforeTip" xml:space="preserve">
+    <value>Before · {what}</value>
+  </data>
+  <data name="sbMapCompare" xml:space="preserve">
+    <value>Travel before and proposed</value>
+  </data>
+  <data name="sbMapCompareSide" xml:space="preserve">
+    <value>{travel} · {stops}</value>
+  </data>
+  <data name="sbMapNotWorkedOut" xml:space="preserve">
+    <value>Not worked out</value>
+  </data>
+  <data name="sbMapBeforeUnknown" xml:space="preserve">
+    <value>No comparison: travel before the run wasn’t worked out. Update travel before the next run.</value>
+  </data>
+  <data name="sbMapProposedUnknown" xml:space="preserve">
+    <value>No comparison: the proposed travel isn’t all worked out.</value>
+  </data>
+  <data name="sbMapSameTravel" xml:space="preserve">
+    <value>The same travel time</value>
+  </data>
+  <data name="sbMapLess" xml:space="preserve">
+    <value>{time} and {distance} less travel</value>
+  </data>
+  <data name="sbMapMore" xml:space="preserve">
+    <value>{time} and {distance} more travel</value>
+  </data>
+  <data name="sbMapLessTime" xml:space="preserve">
+    <value>{time} less travel</value>
+  </data>
+  <data name="sbMapMoreTime" xml:space="preserve">
+    <value>{time} more travel</value>
+  </data>
+  <data name="sbMapComparePick" xml:space="preserve">
+    <value>Pick a route to see it before the run.</value>
+  </data>
+  <data name="sbMapNoCompareTrip" xml:space="preserve">
+    <value>No comparison: the trip to {work} isn’t worked out.</value>
+  </data>
+  <data name="sbMapNoCompareTrips" xml:space="preserve">
+    <value>No comparison: {count} trips aren’t worked out.</value>
+  </data>
+  <data name="sbMapNewRoute" xml:space="preserve">
+    <value>New route: {travel}</value>
+  </data>
+</root>

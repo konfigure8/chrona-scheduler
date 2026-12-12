@@ -12,7 +12,10 @@ import { openShiftClass, openShiftNote } from "./solve";
 import { formatString, useSchedulerStrings } from "./strings";
 import {
   allowVerdict,
+  createRestingCheck,
+  dragTargetKey,
   refusesChange,
+  shownKind,
   computeCellDropResult,
   type ChangeVerdict,
   type ValidateChange,
@@ -74,9 +77,12 @@ export function MonthView(props: MonthViewProps): JSX.Element {
   );
   const headers = weeks[0] ?? [];
   const effectiveToday = today ?? new Date();
+  // The verdict is absent until the pointer has rested on the cell and the check has run (interactions.ts, RestingCheck).
   const [hover, setHover] = React.useState<
-    { readonly dayIndex: number; readonly verdict: ChangeVerdict } | undefined
+    { readonly dayIndex: number; readonly verdict?: ChangeVerdict } | undefined
   >();
+  const restingCheck = React.useMemo(() => createRestingCheck(), []);
+  React.useEffect(() => () => restingCheck.cancel(), [restingCheck]);
 
   /*
    * Month cells have no resource axis; the drop keeps the event's resource
@@ -100,6 +106,7 @@ export function MonthView(props: MonthViewProps): JSX.Element {
     },
     onHover: (drag, cell) => {
       if (!cell) {
+        restingCheck.cancel();
         setHover(undefined);
         return;
       }
@@ -107,8 +114,14 @@ export function MonthView(props: MonthViewProps): JSX.Element {
         drag.event,
         cell.dayIndex - drag.originDayIndex,
       );
-      const verdict = validateChange?.(drag.event, result) ?? allowVerdict;
-      setHover({ dayIndex: cell.dayIndex, verdict });
+      // The day is checked once the pointer has rested on it; until then its cell shows the neutral outline. The drop
+      // checks its own day (onDrop).
+      const verdict = restingCheck.aim(
+        dragTargetKey(result, `${drag.event.id}|${cell.dayIndex}`),
+        () => validateChange?.(drag.event, result) ?? allowVerdict,
+        (checked) => setHover((held) => (held && held.dayIndex === cell.dayIndex ? { dayIndex: cell.dayIndex, verdict: checked } : held)),
+      );
+      setHover((held) => (held && held.dayIndex === cell.dayIndex && held.verdict === verdict ? held : { dayIndex: cell.dayIndex, ...(verdict ? { verdict } : {}) }));
     },
   });
 
@@ -140,7 +153,7 @@ export function MonthView(props: MonthViewProps): JSX.Element {
                       cell.inMonth ? "" : "chrona-sched__month-cell--outside",
                       isToday ? "chrona-sched__month-cell--today" : "",
                       isHovered
-                        ? `chrona-sched__cell-drop chrona-sched__cell-drop--${hover.verdict.kind}`
+                        ? `chrona-sched__cell-drop chrona-sched__cell-drop--${hover.verdict ? shownKind(hover.verdict, takesBlockedChanges) : "pending"}`
                         : "",
                     ]
                       .filter(Boolean)
@@ -148,7 +161,7 @@ export function MonthView(props: MonthViewProps): JSX.Element {
                     data-cell-day-index={cellDayNumber}
                     data-cell-resource-id="-"
                     key={cell.date.getTime()}
-                    title={isHovered ? hover.verdict.reason : undefined}
+                    title={isHovered ? hover.verdict?.reason : undefined}
                   >
                     <div
                       className={
@@ -197,6 +210,7 @@ export function MonthView(props: MonthViewProps): JSX.Element {
                             : undefined
                         }
                         data-on-color={eventFill(event, statusColorRules).color !== undefined ? "" : undefined}
+                        data-tint={eventFill(event, statusColorRules).borderLeftColor !== undefined ? "" : undefined}
                         style={eventFill(event, statusColorRules)}
                         type="button"
                       >

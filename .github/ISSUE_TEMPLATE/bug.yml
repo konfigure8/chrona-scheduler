@@ -7,7 +7,7 @@ body:
     attributes:
       label: Chrona Scheduler version
       description: From the Solutions page in the maker portal, Managed filter.
-      placeholder: 0.1.0
+      placeholder: 0.2.0
     validations:
       required: true
   - type: textarea
@@ -20,17 +20,17 @@ body:
   - type: input
     id: table
     attributes:
-      label: Table and view
-      description: The table the scheduler is bound to and the view, so the bindings can be reasoned about.
-      placeholder: Bookings, Active Bookings
+      label: Resource and work tables
+      description: The scheduler's resource table and work table in Chrona Data Wrangler, and its planning mode.
+      placeholder: Technicians, Work orders, Fixed date
   - type: dropdown
     id: where
     attributes:
       label: Where
       options:
         - In the app (using the scheduler)
-        - In the view designer (setting it up)
+        - In Scheduler settings or Chrona Data Wrangler (setting it up)
         - Importing the solution
-        - Optimize or Connect
+        - Auto Schedule or Connect
     validations:
       required: true

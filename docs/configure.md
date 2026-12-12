@@ -1,43 +1,38 @@
 # Where things are set up
 
-Chrona Scheduler is a Power Apps component framework (PCF) control on a view. Its settings live in three places, and a fourth arrives with Chrona Workforce Scheduler.
+A Chrona Scheduler board is on each scheduler's record, on the **Board** tab. You set a scheduler up in **Scheduler settings**, which the board's gear opens: Chrona Data Wrangler maps your resource and work tables, and the other sections set the board, the planning window and the rules. This page lists the columns behind those settings. With Chrona Workforce Scheduler, the board is its own control on its own view, and sections 3 to 5 say what it reads.
 
-## 1. The property pane on the view
+## 1. Scheduler settings, on the scheduler's record
 
-The pane maps your columns: title, start, end, the person or asset, status, group, pin and the rest. It is edited in the view designer under **Components**. Every binding is explained in [bindings.md](bindings.md).
+Every setting of a Chrona Scheduler board is in **Scheduler settings**: see [Scheduler settings](https://chrona365.com/docs/scheduler/settings) and [Set up on your own tables](https://chrona365.com/docs/scheduler/data-wrangler). Chrona Data Wrangler saves the setup on the scheduler row; you don't edit it by hand.
 
 ## 2. The scheduler calendar row, one per scheduler
 
-Table **Chrona Scheduler Calendar** (`chr_chronaschedulercalendar`). The first sample run creates one named after your table and links your view to it. Without a row, the scheduler still works: the lanes come from the resource lookup, with no grouping, capacity or policies.
+Table **Chrona Scheduler Calendar** (`chr_chronaschedulercalendar`), shown in your app as **Chrona Scheduler**. One row is one scheduler: you create it with its name and time zone, and Scheduler settings edits it.
 
 | Setting | Column | What it does | Without it |
 | --- | --- | --- | --- |
-| Time zone | `chr_timezone` | The site's time zone, picked from a list, such as `Australia/Perth`. The board shows every time in it, unless a view sets its own Display time zone. A scheduler needs one to be created. The first sample run sets it from your device's time zone. Your device must be at the same time as your Power Apps time zone. If it is not, the run says so and creates no scheduler. In Chrona Workforce Scheduler, the calendar's site sets it. | A new scheduler is not saved. An existing scheduler shows each user's own Power Apps time zone, unless the view sets its own Display time zone. While the board shows each user's own zone, it shows a warning until you set a zone. |
-| Resource table | `chr_resourcetable` | The people or asset table, picked from a list, for example `contact` or your own. | The table behind the Resource lookup. |
-| Resource name column | `chr_resourcenamecolumn` | The column shown as the lane's name, picked from the table's columns. | The table's primary name. |
-| Group column | `chr_resourcegroupcolumn` | Lanes grouped under this column's value, for example a team or a site; picked from the table's columns. | No groups. |
-| Subgroup column | `chr_resourcesubgroupcolumn` | A second grouping level, picked from the table's columns. | None. |
-| Time zone column | `chr_resourcetimezonecolumn` | A column with a person's IANA time zone, picked from the table's columns. | None. |
-| Capacity column | `chr_resourcecapacitycolumn` | Weekly hours per person, picked from the table's number columns; shows hours against capacity and lets Auto Schedule respect them. In Chrona Workforce Scheduler, each worker's contracts set the hours instead (see **Contracts**). | No hours. |
-| Cost column | `chr_resourcecostcolumn` | Employer cost per hour, in cents, for Auto Schedule. In Chrona Workforce Scheduler, the **Hourly rate** on each worker's contract applies instead, else the **Standard hourly rate** of the shift's role. | No cost. |
-| Resource filter | `chr_resourcefilter` | An OData `$filter` fragment for the lanes, for example active people only. | Every row. |
-| Overlap policy | `chr_overlappolicy` | Two rows on the same person at the same time: off, warn or block. | Warn. |
-| Skill mismatch policy | `chr_skillmismatchpolicy` | A row on a person without the role it requires: off, warn or block. | Block. |
-| Working hours policy | `chr_workinghourspolicy` | A row outside the view's working hours: off, warn or block. | Off; the shading is the guidance. |
-| Availability policy | `chr_availabilitypolicy` | A row over booked leave or another unavailable span: off, warn or block. | Block. |
-| Run for | `chr_defaultsolverseconds` | How long Auto Schedule works on a run, in seconds. The service caps it per plan. | 30 seconds. |
+| Time zone | `chr_timezone` | The scheduler's time zone, picked from a list, such as `Australia/Perth`. The board shows every time in it, and the planning window starts in it. In Chrona Workforce Scheduler, the calendar's site sets it. | Required: Chrona refuses a scheduler without one. |
+| Time format | `chr_timeformat` | How the board shows times, everywhere it shows one: the time axis, work items, hover cards, dialogs and messages. **Each user's Power Apps format** follows each person's own Power Apps time format (**Settings** > **Personal settings**). **12-hour (1pm)** or **24-hour (13:00)** sets one format for everyone. A time range reads 9am-11:30am, or 09:00-11:30. If a Chrona Scheduler board can't read the format, it shows 24-hour times. | Each user's Power Apps format. |
+| Skill mismatch policy | `chr_skillmismatchpolicy` | **Missing skill**: work on a resource without a skill it requires, or in Chrona Workforce Scheduler a shift on a worker without its role: off, warn or block. | Block. |
+| Working hours policy | `chr_workinghourspolicy` | **Outside working hours**: work outside the resource's working hours or in its break: off, warn or block. On a Chrona Scheduler board, warn saves a drop by hand that leaves no room for the break with a warning and, where your setup has a Pinned field, pins it. | Off. |
+| Overtime up to | `chr_overtimelimitminutes` | With Working hours policy at warn on a Chrona Scheduler board: how many minutes work may run past the end of the working day as overtime, 15 to 720. A drop that runs further is refused, and Auto Schedule plans no further. Required at warn. | 240, shown in Scheduler settings as an unsaved change until you save. |
+| Auto Schedule uses overtime | `chr_autoscheduleovertime` | With Working hours policy at warn on a Chrona Scheduler board that runs Auto Schedule: when a run may plan overtime. **Only when work would otherwise stay unassigned** (1): overtime is the last resort, for must-do work. **Also when it gives a better plan** (2): a run can also use overtime to shorten travel, to give work to a preferred resource or to place work that can wait. | A new scheduler starts at 1. Required at warn: Auto Schedule doesn't start until it is set. |
+| Work that can wait | `chr_autoschedulecanwait` | On a Chrona Scheduler board that runs Auto Schedule: what a run does with work whose time window ends after the dates it plans. **Plan it where there's room** (1): the run places it when that costs the plan less than leaving it. **Plan it like must-do work** (2): every run tries to place all of it in the dates it plans. | A new scheduler starts at 1. Required: Auto Schedule doesn't start until it is set. |
+| Availability policy | `chr_availabilitypolicy` | **Not available**: work when the resource isn't available, such as booked leave: off, warn or block. On a Chrona Scheduler board, warn saves a drop by hand with a warning and, where your setup has a Pinned field, pins it; Auto Schedule never plans work in that time at warn or block. | Block. |
 | Product | `chr_product` | The product this calendar uses: Chrona Scheduler, or Chrona Workforce Scheduler for roles and availability. | Chrona Scheduler. |
 
-Warn lands the row with a note. Block snaps it back with the reason; on a Chrona Workforce Scheduler board, Block asks for a reason instead (**Assign anyway**). These rules check the changes you make by hand. Auto Schedule checks its proposal as a whole; if you drop one of its changes, your overlap setting checks the shifts that stay.
+Warn saves the change with a warning on the work item. Block doesn't offer the drop; on a Chrona Workforce Scheduler board, Block asks for a reason instead (**Assign anyway**). These rules check the changes you make by hand; Auto Schedule follows them as each rule's ⓘ in Scheduler settings says. Two items on one resource at the same time are never allowed, and there is no setting for it.
 
 ## 3. The scheduler view row, one per view
 
-Table **Chrona Scheduler View** (`chr_chronaschedulerview`), keyed by the view's id. The first sample run creates or links it. These are the maker's defaults; each person's own toolbar choices take precedence for them.
+Chrona Workforce Scheduler only. Table **Chrona Scheduler View** (`chr_chronaschedulerview`), keyed by the view's id: it links the view that shows Chrona Workforce Scheduler's board to its scheduler. A Chrona Workforce Scheduler board takes its display from its scheduler, in [Scheduler settings](https://chrona365.com/docs/workforce/scheduler-settings); the display columns below are the defaults only for a board on a view with no Workforce scheduler. Each person's own toolbar choices take precedence for them.
 
 | Setting | Column | What it does | Without it |
 | --- | --- | --- | --- |
-| Bound view | `chr_viewid` | The view this row configures, picked from the public views; Connect sets it. | The row is not found. |
-| Layout | `chr_layout` | The board's layout: timeline lanes, the roster grid, top-down columns or the agenda list. | Timeline. In Chrona Workforce Scheduler, the roster grid. |
+| Bound view | `chr_viewid` | The view this row configures. | The row is not found. |
+| Calendar | `chr_calendar` | The scheduler the view's board shows. | The board has no scheduler. |
+| Layout | `chr_layout` | The board's layout: timeline lanes, the roster grid, top-down columns or the agenda list. | The roster grid. |
 | Color by | `chr_colorby` | What colors the rows: the role's color, one color per lane group, or the warning tint for rows needing cover. | Nothing; the bars stay neutral. |
 | Display time zone | `chr_displaytimezone` | Another IANA zone for this view, or `user` for each user's own. | The calendar's time zone. |
 | Slot length | `chr_slotminutes` | The time scale bars snap to, picked as a duration. | 30 minutes. |
@@ -47,17 +42,16 @@ Table **Chrona Scheduler View** (`chr_chronaschedulerview`), keyed by the view's
 | Show weekends | `chr_showweekends` | Whether weekends are shown by default. | Shown. |
 | Show Open record in the shift menu | `chr_showopenform` | Whether a shift's right-click menu has **Open record**, which opens the record's form. | Shown. |
 | Show app commands in the shift menu | `chr_showappcommands` | Whether a shift's right-click menu lists your app's own commands for the record, such as **Assign**. When the app cannot hand them over, the menu says so in a grayed-out line. | Shown. |
-| Create new bookings on the board | `chr_showcreate` | Whether people can create bookings on the board. Off, **+ New** is gone and a click or drag in an empty slot creates nothing, in every layout; dragging, resizing and editing the bookings already there work as before. Turn it off when bookings are created somewhere else, such as a canvas app. | On. |
-| Period | `chr_periodunit` | The roster period: week, fortnight or month. The Roster grid shows a whole period at a time. In Chrona Workforce Scheduler, each scheduler sets its own in **Scheduler settings**. | The Roster grid shows the week. |
-| Period starts on | `chr_periodanchor` | The first day of the first roster period; periods repeat from here. In Chrona Workforce Scheduler, each scheduler sets its own in **Scheduler settings**. | Needed with Period. |
+| Period | `chr_periodunit` | The roster period: week, fortnight or month. The Roster grid shows a whole period at a time. Each Workforce scheduler sets its own in **Scheduler settings**. | The Roster grid shows the week. |
+| Period starts on | `chr_periodanchor` | The first day of the first roster period; periods repeat from here. Each Workforce scheduler sets its own in **Scheduler settings**. | Needed with Period. |
 
-With Chrona Workforce Scheduler, a scheduler's board takes the two shift menu switches from the scheduler, not from a view row: the board's gear, [Scheduler settings](https://chrona365.com/docs/workforce/scheduler-settings), **General**, **Shift menu** (**Show Open in form**, **Show app commands**), or the **Display** section of the scheduler's form. There the menu item is **Open in form**. **Create new bookings on the board** applies to Chrona Scheduler only. A Chrona Workforce Scheduler board does not read it.
+A Chrona Workforce Scheduler board takes the two shift menu switches from the scheduler, not from a view row: the board's gear, [Scheduler settings](https://chrona365.com/docs/workforce/scheduler-settings), **General**, **Shift menu** (**Show Open in form**, **Show app commands**), or the **Display** section of the scheduler's form. There the menu item is **Open in form**.
 
 ## 4. The toolbar, per person
 
-Each person's choices are remembered for them, per view: the zoom in each interval, the time scale, weekends, the unscheduled panel (its width, All or In view) and the width of the resource column. With Chrona Workforce Scheduler, the toolbar's Stats menu also picks the stats beside the Roster grid. They override the view row's defaults for that person only.
+On a Chrona Workforce Scheduler board, each person's choices are remembered for them, per view: the zoom in each interval, the time scale, weekends, the unscheduled panel (its width, All or In view) and the width of the resource column. The toolbar's Stats menu also picks the stats beside the Roster grid. They override the scheduler's display for that person only.
 
-The week starts on the first day of the week in each person's Power Apps regional settings. In Chrona Workforce Scheduler, it starts on the site's **Week starts on** day. A roster **Period** starts on its **Period starts on** date.
+The week starts on the site's **Week starts on** day. A roster **Period** starts on its **Period starts on** date.
 
 The last button on the toolbar shows the board on the whole screen. Select it again or press Esc to go back. The board leaves full screen before it opens a record, the settings or a command of the app.
 
@@ -220,7 +214,7 @@ How the rules apply:
 - **Rotation** counts from a worker's first shift of one shift type to their last before a shift of another type, on the site's clock. Days off inside it count, so 4 weeks allows 28 days. A shift with no shift type is not counted. A worker who must not rotate, such as a permanent night worker, works under an agreement without a Rotation rule.
 - The order of shifts comes from **Minimum rest**: there is no rule for it. With 11 hours' rest, a Late that ends at 21:30 cannot be followed by an Early at 06:30 the next day (9 hours). With these times, Early then Late and Late then Night are fine, so shifts can rotate forward, Early to Late to Night, and Early, Late, Early costs more than Early, Early, Early.
 - An **On call from home** duty is not working time: the rest, days, hours, night and weekend rules leave it out, except a **Days off** or **Days off a week, monthly average** rule with **Count days on call from home as days worked** On. Its approved call-ins count as worked time, as **Count remote call-ins** sets. **On call at the workplace** is working time and counts in full. **Duties in a period** counts both.
-- A duty of either type can be a night shift: set **Night shift** on its shift type, or let the site's night time decide. A night duty shows the night marker on the board, and night shift preferences and **Spread night shifts** count it.
+- A duty of either type can be a night shift: set **Night shift** on its shift type, or let the site's night time decide. A night duty shows the night marker on the board, and night shift preferences and the **Night shifts** fair share count it.
 - The five night rules count only night shifts (see **Sites**). A run of night shifts ends at a day off or at a shift that is not a night shift. **Night shifts in a period** counts each night shift in the period it starts in.
 - The four weekend rules count the agreement's weekend days. The **Weekend** button in the **Weekends** group sets them: one to three days in a row, such as Friday and Saturday. If you set none, the weekend is Saturday and Sunday. A shift belongs to the weekend of the day it starts, on the site's clock.
 - **Auto Schedule** weighs wages in every run: each worker's hours at the **Hourly rate** on their contract, the contract in force on the day. With no rate on the contract, each shift costs at the **Standard hourly rate** of its role. It picks the cheaper of two workers who fit equally well. It does not leave a shift open to save money.
@@ -329,9 +323,9 @@ Set **Duty type** on a shift type on the **Shift types** page: **Work** (the def
 - A required duty left open needs cover: the board shows it as **Needs cover**, and Admin Home and the review count it. Auto Schedule fills it unless a Must rule blocks it. When you mark its worker absent, it opens and needs cover. Fill it with **Find cover**. A shift that needs cover and is longer than 30 minutes comes before a duty: when nobody else fits, Find cover moves the worker on call onto the absent worker's shift, and the duty then needs cover.
 - An optional duty left open is backup: the board shows it dashed, not as a shift that needs cover. Auto Schedule staffs it when workers are free, and a repair can move its worker onto a shift that the absence opens.
 - Call-out, offers, picks, the open shifts list and the open shift notices leave a duty out.
-- A duty is not demand: staffing standards add no shift of a duty shift type and do not count the hours of a duty.
+- A duty is not demand: a whole-day minimum adds no shift of a duty shift type and does not count the hours of a duty.
 - Generate has no public holiday rule: for a duty on a public holiday, add a coverage row for that day or make the shift by hand.
-- A site's **Share work fairly** can include **Spread duties**: Auto Schedule gives each worker about the same number of duties, both types together. **Hours** counts a duty at its agreement's credit. The working-time rules count a duty as **Agreements** describes. The board's hover card shows the duty. The Roster hours count each duty at its agreement's credit (see **Agreements**), and their tip shows the hours worked and each duty's credit.
+- A scheduler's fair share can include **On-call duties**: Auto Schedule gives each worker about the same number of duties, both types together. See [Fair share](https://chrona365.com/docs/workforce/goals#fair-share). **Hours** counts a duty at its agreement's credit. The working-time rules count a duty as **Agreements** describes. The board's hover card shows the duty. The Roster hours count each duty at its agreement's credit (see **Agreements**), and their tip shows the hours worked and each duty's credit.
 
 To tell a worker what they need to know for a shift, write **Shift instructions** in the shift's dialog on the board, or on the Shift form. Once you publish, they see them in the shift's details in Chrona Workforce Mobile. A change to them is a change to publish.
 
@@ -348,4 +342,4 @@ Chrona saves a roster's counts at each import and each **Apply**, in your enviro
 
 ## Editing the rows without an app
 
-Makers open the view row from the gear on the board, shown to users who can edit it. The two configuration tables are managed, org-owned and plain. In the maker portal, select **Tables**, search for **Chrona Scheduler**, open the table, and edit the rows in its data grid, or add the two tables to any model-driven app as pages. The row for your view is the one whose view id matches; the calendar row is named after your table.
+The configuration tables are managed, org-owned and plain. Scheduler settings edits a scheduler's row. To see the rows themselves, in the maker portal select **Tables**, search for **Chrona Scheduler**, open the table, and read or edit the rows in its data grid. With Chrona Workforce Scheduler, the view row for a view is the one whose view id matches.

@@ -1,10 +1,15 @@
+import { readFileSync } from "fs";
+import { join } from "path";
+
 import {
   buildEventsByResource,
   compareShifts,
   defaultRulesConfig,
   evaluateScheduleRules,
   findBreakViolation,
+  findOverlap,
   findRestShortfall,
+  OVERLAP_NEVER_ALLOWED,
   restShortfall,
   scheduleRuleOrder,
   shiftsOverlap,
@@ -57,7 +62,7 @@ const config: SchedulerRulesConfig = {
 function extraRulesTakeTheirPlaceInTheOrder(): void {
   // Outside working hours (warn) and an extra rule ordered first (warn):
   // the extra rule's finding heads the list.
-  const results = evaluateScheduleRules({
+  const results = evaluateScheduleRules({ hourFormat: "24",
     config,
     event: undefined,
     events: [],
@@ -78,7 +83,7 @@ function extraRulesTakeTheirPlaceInTheOrder(): void {
 }
 
 function breakUnderMinimumWarnsWithTheGap(): void {
-  const results = evaluateScheduleRules({
+  const results = evaluateScheduleRules({ hourFormat: "24",
     config,
     event: undefined,
     events,
@@ -120,7 +125,7 @@ function backToBackCountsAsZeroGapAndOverlapIsNotABreak(): void {
 }
 
 function minimumBreakZeroMeansOff(): void {
-  const results = evaluateScheduleRules({
+  const results = evaluateScheduleRules({ hourFormat: "24",
     config: { ...config, minimumBreakMinutes: 0 },
     event: undefined,
     events,
@@ -157,7 +162,7 @@ function indexedEvaluationHandlesCandidateLoopsAtStressScale(): void {
   };
   const started = Date.now();
   for (const person of people) {
-    evaluateScheduleRules({
+    evaluateScheduleRules({ hourFormat: "24",
         config: { ...config, minimumBreakMinutes: 60 },
       event: probe,
       events: bulk,
@@ -268,7 +273,7 @@ function theFreeBoardsSingleValueBehavesAsToday(): void {
   // One minimum for everyone, every neighbour, the break wording: unchanged (R11(b)).
   const roster = [shift("e-1", "r-1", 6, 14), shift("e-2", "r-2", 6, 14)];
   for (const resourceId of ["r-1", "r-2"]) {
-    const results = evaluateScheduleRules({
+    const results = evaluateScheduleRules({ hourFormat: "24",
       config,
       event: undefined,
       events: roster,
@@ -281,7 +286,7 @@ function theFreeBoardsSingleValueBehavesAsToday(): void {
 
 function extraRulesSeeEveryEvent(): void {
   let seen = 0;
-  evaluateScheduleRules({
+  evaluateScheduleRules({ hourFormat: "24",
     config,
     event: undefined,
     events,
@@ -304,7 +309,7 @@ indexedEvaluationHandlesCandidateLoopsAtStressScale();
 function overnightWorkingHoursHoldShiftsAcrossMidnight(): void {
   const overnight: SchedulerRulesConfig = { ...config, minimumBreakMinutes: 0, workingEndHour: 29, workingStartHour: 9 };
   const reasons = (start: Date, end: Date): string =>
-    evaluateScheduleRules({ config: overnight, event: undefined, events: [], proposed: { end, resourceId: "r-1", start }, resources })
+    evaluateScheduleRules({ hourFormat: "24", config: overnight, event: undefined, events: [], proposed: { end, resourceId: "r-1", start }, resources })
       .map((result) => result.reason)
       .join(" | ");
   // 22:00 to 03:00 the next day and 01:00 to 04:00 (the previous day's window) fit.
@@ -314,7 +319,7 @@ function overnightWorkingHoursHoldShiftsAcrossMidnight(): void {
   assertEqual(reasons(day(6), day(8)), "Outside working hours (09:00‑05:00)");
   // A same-day window keeps today's behaviour.
   assertEqual(
-    evaluateScheduleRules({ config, event: undefined, events: [], proposed: { end: day(23), resourceId: "r-1", start: day(21) }, resources })
+    evaluateScheduleRules({ hourFormat: "24", config, event: undefined, events: [], proposed: { end: day(23), resourceId: "r-1", start: day(21) }, resources })
       .map((result) => result.reason)
       .join(" | "),
     "Outside working hours (06:00‑22:00)",
@@ -328,6 +333,45 @@ function overnightWorkingHoursHoldShiftsAcrossMidnight(): void {
   assertEqual(twelve({ ...config, workingEndHour: 24, workingStartHour: 9.5 }), "Outside working hours (9:30am‑12am)");
 }
 
+/** The one overlap rule, held to the cases every copy of it is held to (packages/chrona-contracts/cases/overlap). */
+function theOneOverlapRuleHoldsTheSharedCases(): void {
+  const file = join(__dirname, "..", "..", "..", "..", "chrona-contracts", "cases", "overlap", "cases.json");
+  type Time = { readonly end: string; readonly start: string };
+  const held = JSON.parse(readFileSync(file, "utf8")) as { cases: { first: Time; name: string; overlaps: boolean; second: Time }[] };
+  assertEqual(held.cases.length > 0, true);
+  const time = (one: Time): { end: Date; start: Date } => ({ end: new Date(one.end), start: new Date(one.start) });
+  for (const one of held.cases) {
+    assertEqual(`${one.name}: ${String(shiftsOverlap(time(one.first), time(one.second)))}`, `${one.name}: ${String(one.overlaps)}`);
+    assertEqual(`${one.name}: ${String(findOverlap([time(one.second)], time(one.first)) !== undefined)}`, `${one.name}: ${String(one.overlaps)}`);
+  }
+  // A skipped time is not looked at; the first that overlaps is answered.
+  const others = [shift("a", "r-1", 9, 11), shift("b", "r-1", 10, 12)];
+  assertEqual(findOverlap(others, { end: day(11), start: day(10) })?.id, "a");
+  assertEqual(findOverlap(others, { end: day(11), start: day(10) }, (other) => other.id === "a")?.id, "b");
+  assertEqual(findOverlap(others, { end: day(13), start: day(12) }), undefined);
+  assertEqual(OVERLAP_NEVER_ALLOWED, "block");
+}
+
+/** Chrona Scheduler keeps its overlap setting: each of its three policies behaves as before the shared rule. */
+function chronaSchedulersThreeOverlapPoliciesAreUnchanged(): void {
+  const events = [shift("held", "r-1", 9, 11), { ...shift("open", "r-1", 9, 11), status: "needsCover" as const }];
+  const moved = shift("moved", "r-1", 13, 14);
+  const at = (overlapPolicy: SchedulerRulesConfig["overlapPolicy"], start: number, end: number, event: SchedulerUiEvent | undefined = moved): string =>
+    evaluateScheduleRules({ config: { ...defaultRulesConfig, overlapPolicy }, event, events: [...events, moved], hourFormat: "24", proposed: { end: day(end), resourceId: "r-1", start: day(start) }, resources })
+      .map((result) => `${result.kind} ${result.reason} ${result.scope}`)
+      .join(" | ");
+  assertEqual(defaultRulesConfig.overlapPolicy, "warn");
+  assertEqual(at("off", 10, 12), "");
+  assertEqual(at("warn", 10, 12), "warn Overlaps an existing shift person");
+  assertEqual(at("block", 10, 12), "block Overlaps an existing shift person");
+  // Touching is no overlap; the shift itself and open work are not looked at.
+  assertEqual(at("block", 11, 12), "");
+  assertEqual(at("block", 13, 14), "");
+  assertEqual(at("block", 10, 12, events[1]), "block Overlaps an existing shift person");
+}
+
+theOneOverlapRuleHoldsTheSharedCases();
+chronaSchedulersThreeOverlapPoliciesAreUnchanged();
 breakUnderMinimumWarnsWithTheGap();
 overnightWorkingHoursHoldShiftsAcrossMidnight();
 extraRulesTakeTheirPlaceInTheOrder();

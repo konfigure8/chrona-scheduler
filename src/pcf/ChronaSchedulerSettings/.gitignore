@@ -1,0 +1,6 @@
+SchedulerSettings/generated/
+out-unit/
+Microsoft/
+# The resx files are made at build time from the words and manifestLabels.json (scripts/strings.mjs).
+SchedulerSettings/strings/*.resx
+SchedulerSettings/strings/*.tmp

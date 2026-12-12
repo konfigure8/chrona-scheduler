@@ -219,7 +219,7 @@ export function rosterVersionOf(events: readonly SchedulerUiEvent[]): string {
 }
 
 /** "Night · Tue 3 Nov 22:00-06:00": a shift as the answer names it, in the user's hour format. */
-export function whyNotShiftLabel(event: SchedulerUiEvent, names: DateNames, hourFormat?: HourFormat): string {
+export function whyNotShiftLabel(event: SchedulerUiEvent, names: DateNames, hourFormat: HourFormat): string {
   // A non-breaking hyphen keeps the range on one line when the caption wraps (W2-P18).
   const when = `${formatDayLabel(event.start, names)} ${formatClockRange(event.start, event.end, hourFormat, "‑")}`;
   // A shift with no name is named by its time alone (AGENTS.md 0.1).
@@ -262,8 +262,8 @@ export interface WhyNotActionInput {
   readonly events: readonly SchedulerUiEvent[];
   /** The user's number locale for the fix lines' hours; absent = the browser's. */
   readonly locale?: string;
-  /** The user's hour format for the shifts it names; absent = 24-hour. */
-  readonly hourFormat?: HourFormat;
+  /** The board's hour format for the shifts it names. */
+  readonly hourFormat: HourFormat;
   readonly names: DateNames;
   readonly nameOf: (resourceId: string) => string;
   readonly picked: SchedulerResource;

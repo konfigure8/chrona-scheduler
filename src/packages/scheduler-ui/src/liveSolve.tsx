@@ -144,7 +144,16 @@ export class ChipMotion extends React.Component<ChipMotionProps> {
   private readonly flying = new Set<HTMLElement>();
 
   componentDidMount(): void {
-    this.fitToGrid();
+    if (this.draws(null)) this.fitToGrid();
+  }
+
+  /**
+   * Whether the layer shows anything after this render: a sweep, a trail this redraw lays (a run's redraw measured
+   * before it landed) or one still fading. An empty layer draws nothing and takes no clicks, so it is fitted only
+   * then: measuring the grid makes the browser lay the page out at once, on every render of the board.
+   */
+  private draws(before: Map<string, ChipBox> | null): boolean {
+    return Boolean(this.props.sweep) || before !== null || this.trails.size > 0;
   }
 
   /** The layer covers the board's grid only, so the sweeps and trails never cross the panel, the toolbar or the legend. */
@@ -187,7 +196,7 @@ export class ChipMotion extends React.Component<ChipMotionProps> {
 
   componentDidUpdate(previous: ChipMotionProps, _state: unknown, before: Map<string, ChipBox> | null): void {
     const root = this.props.scope.current;
-    this.fitToGrid();
+    if (this.draws(before)) this.fitToGrid();
     if (!this.props.active || this.props.handover) {
       this.clearTrails();
     }

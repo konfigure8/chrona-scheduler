@@ -19,7 +19,7 @@ console.error = (...args: unknown[]): void => {
 const window = { end: new Date(2026, 10, 9), start: new Date(2026, 10, 2) };
 const strings = { ...defaultSchedulerStrings, emptyResources: "Settings did not load." };
 const html = renderToStaticMarkup(
-  React.createElement(SchedulerStringsProvider, { strings }, React.createElement(ChronaRoster, { events: [], resources: [], window })),
+  React.createElement(SchedulerStringsProvider, { strings }, React.createElement(ChronaRoster, { events: [], hourFormat: "24", resources: [], window })),
 );
 assert.match(html, /Settings did not load\./, "the empty message shows");
 const headers = html.match(/<th[ >]/g) ?? [];

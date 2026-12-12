@@ -15,6 +15,7 @@
   "include": [
     "../src/compactChip.ts",
     "../src/decorations.ts",
+    "../src/gridTime.ts",
     "../src/interactions.ts",
     "../src/monthLayout.ts",
     "../src/rosterLayout.ts",

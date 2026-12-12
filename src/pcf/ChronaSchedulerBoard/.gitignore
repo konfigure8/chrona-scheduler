@@ -1,0 +1,7 @@
+# Made at build time (scripts/prepare.mjs): the board's stylesheet, and each language's resx merged from the
+# scheduler control's and this control's own (strings/).
+SchedulerBoard/css/
+SchedulerBoard/strings/
+SchedulerBoard/generated/
+out-unit/
+Microsoft/

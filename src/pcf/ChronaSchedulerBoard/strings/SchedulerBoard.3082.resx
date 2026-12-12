@@ -1,0 +1,1821 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter</value>
+  </resheader>
+  <data name="Ctl_SchedulerBoard" xml:space="preserve">
+    <value>Tablero de Chrona Scheduler</value>
+  </data>
+  <data name="Ctl_SchedulerBoard_Desc" xml:space="preserve">
+    <value>Muestra los recursos y el trabajo de un planificador en el tablero.</value>
+  </data>
+  <data name="Prop_Scheduler" xml:space="preserve">
+    <value>Planificador (obligatorio)</value>
+  </data>
+  <data name="Prop_Scheduler_Desc" xml:space="preserve">
+    <value>La columna del nombre del planificador. El control lee el registro en el que está y nunca cambia esta columna.</value>
+  </data>
+  <data name="sbCardAnywhere" xml:space="preserve">
+    <value>Cualquier lugar</value>
+  </data>
+  <data name="sbCardDayUnread" xml:space="preserve">
+    <value>No se puede leer</value>
+  </data>
+  <data name="sbCardDoesntWorkIn" xml:space="preserve">
+    <value>No opera en</value>
+  </data>
+  <data name="sbCardExcluded" xml:space="preserve">
+    <value>Excluido</value>
+  </data>
+  <data name="sbCardFailed" xml:space="preserve">
+    <value>No se pudieron cargar los detalles.</value>
+  </data>
+  <data name="sbCardHours" xml:space="preserve">
+    <value>Disponibilidad</value>
+  </data>
+  <data name="sbCardLinkName" xml:space="preserve">
+    <value>{section}: {link}, se abre en una pestaña nueva</value>
+  </data>
+  <data name="sbCardLoading" xml:space="preserve">
+    <value>Cargando detalles…</value>
+  </data>
+  <data name="sbCardLocation" xml:space="preserve">
+    <value>Lugar</value>
+  </data>
+  <data name="sbCardMoreDay" xml:space="preserve">
+    <value>y 1 día más</value>
+  </data>
+  <data name="sbCardMoreDays" xml:space="preserve">
+    <value>y {count} días más</value>
+  </data>
+  <data name="sbCardNoHours" xml:space="preserve">
+    <value>No disponible</value>
+  </data>
+  <data name="sbCardNoRequired" xml:space="preserve">
+    <value>Ninguna</value>
+  </data>
+  <data name="sbCardNoSkills" xml:space="preserve">
+    <value>Ninguna habilidad</value>
+  </data>
+  <data name="sbCardNoTerritoryWork" xml:space="preserve">
+    <value>Ningún trabajo con territorio</value>
+  </data>
+  <data name="sbCardOpenMap" xml:space="preserve">
+    <value>Abrir en Google Maps</value>
+  </data>
+  <data name="sbCardPreferred" xml:space="preserve">
+    <value>Preferido</value>
+  </data>
+  <data name="sbCardPrefers" xml:space="preserve">
+    <value>Prefiere</value>
+  </data>
+  <data name="sbCardSkillFrom" xml:space="preserve">
+    <value>{skill} (desde el {date})</value>
+  </data>
+  <data name="sbCardSkillTo" xml:space="preserve">
+    <value>{skill} (hasta el {date})</value>
+  </data>
+  <data name="sbCardStartLocation" xml:space="preserve">
+    <value>Lugar inicial</value>
+  </data>
+  <data name="sbCardTimeWindow" xml:space="preserve">
+    <value>Ventana horaria</value>
+  </data>
+  <data name="sbCardWhyHoursLeftOut" xml:space="preserve">
+    <value>Horario habitual dejado fuera</value>
+  </data>
+  <data name="sbCardWhyNoRow" xml:space="preserve">
+    <value>Ninguna fila Disponible</value>
+  </data>
+  <data name="sbCardWhyNotWorking" xml:space="preserve">
+    <value>No es un día laborable habitual</value>
+  </data>
+  <data name="sbCardWorksIn" xml:space="preserve">
+    <value>Opera en</value>
+  </data>
+  <data name="sbColorNotHex" xml:space="preserve">
+    <value>No es un color hexadecimal como #0078d4</value>
+  </data>
+  <data name="sbDropDoesntWorkInNamed" xml:space="preserve">
+    <value>No trabaja en el territorio {territory}</value>
+  </data>
+  <data name="sbDropMissingSkill" xml:space="preserve">
+    <value>Falta la habilidad: {skills}</value>
+  </data>
+  <data name="sbDropMissingSkills" xml:space="preserve">
+    <value>Faltan habilidades: {skills}</value>
+  </data>
+  <data name="sbDropTerritoryNamed" xml:space="preserve">
+    <value>{territory}: fuera de territorio ({resource})</value>
+  </data>
+  <data name="sbDropWindowFrom" xml:space="preserve">
+    <value>Inicio no antes de {time}</value>
+  </data>
+  <data name="sbDropWindowTo" xml:space="preserve">
+    <value>Fin no después de {time}</value>
+  </data>
+  <data name="sbGridTimeTry" xml:space="preserve">
+    <value>Prueba otro día o cambia de {resource}.</value>
+  </data>
+  <data name="sbLabelUnread" xml:space="preserve">
+    <value>Etiqueta no legible</value>
+  </data>
+  <data name="sbLeftOut" xml:space="preserve">
+    <value>{Resource}: no está en este tablero</value>
+  </data>
+  <data name="sbLeftOutResource" xml:space="preserve">
+    <value>El recurso no está en este tablero</value>
+  </data>
+  <data name="sbLegendSkipped" xml:space="preserve">
+    <value>La programación automática los omite</value>
+  </data>
+  <data name="sbMapNotOpened" xml:space="preserve">
+    <value>No se pudo abrir el mapa.</value>
+  </data>
+  <data name="sbMarkFix" xml:space="preserve">
+    <value>Abre el registro de {record} para corregirlo.</value>
+  </data>
+  <data name="sbMarkFixRecord" xml:space="preserve">
+    <value>Abre el registro para corregirlo.</value>
+  </data>
+  <data name="sbMarkMore" xml:space="preserve">
+    <value>+{count} más</value>
+  </data>
+  <data name="sbMarkNotShown" xml:space="preserve">
+    <value>No se puede mostrar en el tablero</value>
+  </data>
+  <data name="sbMarkSkipped" xml:space="preserve">
+    <value>La programación automática omite esto</value>
+  </data>
+  <data name="sbMinutes" xml:space="preserve">
+    <value>{minutes} min</value>
+  </data>
+  <data name="sbNameUnread" xml:space="preserve">
+    <value>Nombre no legible</value>
+  </data>
+  <data name="sbNotAssigned" xml:space="preserve">
+    <value>Sin asignar</value>
+  </data>
+  <data name="sbOpenRecord" xml:space="preserve">
+    <value>Abrir {record}</value>
+  </data>
+  <data name="sbReading" xml:space="preserve">
+    <value>Cargando el tablero…</value>
+  </data>
+  <data name="sbRecordNotOpened" xml:space="preserve">
+    <value>No se pudo abrir este registro.</value>
+  </data>
+  <data name="sbRunResource" xml:space="preserve">
+    <value>Recurso</value>
+  </data>
+  <data name="sbSettingsNotOpened" xml:space="preserve">
+    <value>No se pudo abrir la configuración del planificador.</value>
+  </data>
+  <data name="sbSideDated" xml:space="preserve">
+    <value>Con fecha</value>
+  </data>
+  <data name="sbSideUndated" xml:space="preserve">
+    <value>Sin planificar</value>
+  </data>
+  <data name="sbSideEmpty" xml:space="preserve">
+    <value>Nada por planificar.</value>
+  </data>
+  <data name="sbSideTitle" xml:space="preserve">
+    <value>{Table} por planificar</value>
+  </data>
+  <data name="sbStateDraft" xml:space="preserve">
+    <value>Termina y activa la configuración en la configuración del planificador.</value>
+  </data>
+  <data name="sbStateFailedConnection" xml:space="preserve">
+    <value>No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.</value>
+  </data>
+  <data name="sbStateFailedScheduler" xml:space="preserve">
+    <value>No se pudo leer la configuración ni los registros de este planificador. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbStateFailedTable" xml:space="preserve">
+    <value>{Table}: no se pudo leer. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbStateNoAccess" xml:space="preserve">
+    <value>No tienes acceso a los registros que lee este planificador. Pide acceso de lectura a tu administrador.</value>
+  </data>
+  <data name="sbStateNoAccessTable" xml:space="preserve">
+    <value>No tienes acceso a la tabla {table}. Pide acceso de lectura a tu administrador.</value>
+  </data>
+  <data name="sbStateNoSettings" xml:space="preserve">
+    <value>La configuración del tablero de este planificador no está definida. Defínela en la configuración del planificador.</value>
+  </data>
+  <data name="sbStateNoSetup" xml:space="preserve">
+    <value>Este planificador aún no está configurado. Hazlo en la configuración del planificador.</value>
+  </data>
+  <data name="sbStateNoSetupStart" xml:space="preserve">
+    <value>Este planificador aún no está configurado. Inicia la configuración para elegir las tablas que planifica.</value>
+  </data>
+  <data name="sbStateNoZone" xml:space="preserve">
+    <value>Este planificador no tiene zona horaria. Defínela en la configuración del planificador.</value>
+  </data>
+  <data name="sbStateNotSaved" xml:space="preserve">
+    <value>Guarda este planificador para ver su tablero.</value>
+  </data>
+  <data name="sbStateRepair" xml:space="preserve">
+    <value>La configuración de este planificador necesita reparación. Corrígela en la configuración del planificador.</value>
+  </data>
+  <data name="sbStateZoneUnknown" xml:space="preserve">
+    <value>Este navegador no conoce la zona horaria de este planificador, {zone}. Define otra en la configuración del planificador.</value>
+  </data>
+  <data name="sbc_availability" xml:space="preserve">
+    <value>Disponibilidad</value>
+  </data>
+  <data name="sbc_endLocation" xml:space="preserve">
+    <value>Lugar final</value>
+  </data>
+  <data name="sbc_f_assignment" xml:space="preserve">
+    <value>Asignación</value>
+  </data>
+  <data name="sbc_f_color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="sbc_f_duration" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="sbc_f_end" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="sbc_f_endLatitude" xml:space="preserve">
+    <value>Latitud final</value>
+  </data>
+  <data name="sbc_f_endLongitude" xml:space="preserve">
+    <value>Longitud final</value>
+  </data>
+  <data name="sbc_f_group" xml:space="preserve">
+    <value>Grupo</value>
+  </data>
+  <data name="sbc_f_label" xml:space="preserve">
+    <value>Etiqueta</value>
+  </data>
+  <data name="sbc_f_latitude" xml:space="preserve">
+    <value>Latitud</value>
+  </data>
+  <data name="sbc_f_longitude" xml:space="preserve">
+    <value>Longitud</value>
+  </data>
+  <data name="sbc_f_name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="sbc_f_overhead" xml:space="preserve">
+    <value>Tiempo extra al llegar</value>
+  </data>
+  <data name="sbc_f_pinned" xml:space="preserve">
+    <value>Fijado</value>
+  </data>
+  <data name="sbc_f_priority" xml:space="preserve">
+    <value>Prioridad</value>
+  </data>
+  <data name="sbc_f_start" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="sbc_f_startLatitude" xml:space="preserve">
+    <value>Latitud de inicio</value>
+  </data>
+  <data name="sbc_f_startLongitude" xml:space="preserve">
+    <value>Longitud de inicio</value>
+  </data>
+  <data name="sbc_f_subgroup" xml:space="preserve">
+    <value>Subgrupo</value>
+  </data>
+  <data name="sbc_f_timeZone" xml:space="preserve">
+    <value>Zona horaria</value>
+  </data>
+  <data name="sbc_f_windowEnd" xml:space="preserve">
+    <value>Fin de la ventana horaria</value>
+  </data>
+  <data name="sbc_f_windowStart" xml:space="preserve">
+    <value>Inicio de la ventana horaria</value>
+  </data>
+  <data name="sbc_requiredSkills" xml:space="preserve">
+    <value>Habilidades necesarias</value>
+  </data>
+  <data name="sbc_skills" xml:space="preserve">
+    <value>Habilidades</value>
+  </data>
+  <data name="sbc_territories" xml:space="preserve">
+    <value>Territorios</value>
+  </data>
+  <data name="sbc_territory" xml:space="preserve">
+    <value>Territorio</value>
+  </data>
+  <data name="sbs_availabilityColumnEmpty" xml:space="preserve">
+    <value>Disponibilidad: {columnName}, sin valor</value>
+  </data>
+  <data name="sbs_availabilityEndsBeforeStart" xml:space="preserve">
+    <value>Disponibilidad: termina antes de empezar</value>
+  </data>
+  <data name="sbs_availabilityNoEnd" xml:space="preserve">
+    <value>Disponibilidad: sin fin</value>
+  </data>
+  <data name="sbs_availabilityNoStart" xml:space="preserve">
+    <value>Disponibilidad: sin inicio</value>
+  </data>
+  <data name="sbs_belowZero" xml:space="preserve">
+    <value>{Field}: valor negativo</value>
+  </data>
+  <data name="sbs_cantRead" xml:space="preserve">
+    <value>{Field}: no se pudo leer</value>
+  </data>
+  <data name="sbs_endsBeforeStart" xml:space="preserve">
+    <value>Termina antes de empezar</value>
+  </data>
+  <data name="sbs_hoursSkipped" xml:space="preserve">
+    <value>Cambio de hora: {time} no existe el {date}</value>
+  </data>
+  <data name="sbs_hoursTwice" xml:space="preserve">
+    <value>Cambio de hora: {time} se repite el {date}</value>
+  </data>
+  <data name="sbs_longerThanWindow" xml:space="preserve">
+    <value>Más largo que la ventana horaria</value>
+  </data>
+  <data name="sbs_no" xml:space="preserve">
+    <value>{Field}: sin valor</value>
+  </data>
+  <data name="sbs_noMatch" xml:space="preserve">
+    <value>{Field}: sin coincidencia</value>
+  </data>
+  <data name="sbs_noTerritory" xml:space="preserve">
+    <value>Sin territorio</value>
+  </data>
+  <data name="sbs_noWindowEnd" xml:space="preserve">
+    <value>Fin de la ventana horaria: sin valor</value>
+  </data>
+  <data name="sbs_noWindowStart" xml:space="preserve">
+    <value>Inicio de la ventana horaria: sin valor</value>
+  </data>
+  <data name="sbs_notHex" xml:space="preserve">
+    <value>{Field}: no es un color hexadecimal</value>
+  </data>
+  <data name="sbs_outOfRange" xml:space="preserve">
+    <value>{Field}: fuera de rango</value>
+  </data>
+  <data name="sbs_outsideRegions" xml:space="preserve">
+    <value>Fuera de las regiones cubiertas</value>
+  </data>
+  <data name="sbs_pinnedLeftOut" xml:space="preserve">
+    <value>Fijado, pero {Resource} no está en este tablero</value>
+  </data>
+  <data name="sbs_pinnedLeftOutNoName" xml:space="preserve">
+    <value>Fijado, pero el recurso no está en este tablero</value>
+  </data>
+  <data name="sbs_requiredSkillCantRead" xml:space="preserve">
+    <value>Habilidad necesaria: no se puede leer</value>
+  </data>
+  <data name="sbs_skillCantRead" xml:space="preserve">
+    <value>Habilidad: no se puede leer</value>
+  </data>
+  <data name="sbs_skillValidity" xml:space="preserve">
+    <value>Habilidad: validez desconocida</value>
+  </data>
+  <data name="sbs_timeSkipped" xml:space="preserve">
+    <value>{Field}: hora que el reloj se salta</value>
+  </data>
+  <data name="sbs_timeTwice" xml:space="preserve">
+    <value>{Field}: hora que el reloj muestra dos veces</value>
+  </data>
+  <data name="sbs_tooLong" xml:space="preserve">
+    <value>{Field}: valor demasiado largo</value>
+  </data>
+  <data name="sbs_windowEndsBeforeStart" xml:space="preserve">
+    <value>La ventana horaria termina antes de empezar</value>
+  </data>
+  <data name="sbs_zoneCantRead" xml:space="preserve">
+    <value>Zona horaria no legible</value>
+  </data>
+  <data name="sbs_zoneUnknown" xml:space="preserve">
+    <value>Zona horaria desconocida</value>
+  </data>
+  <data name="sbRunTitle" xml:space="preserve">
+    <value>¿Iniciar la programación automática?</value>
+  </data>
+  <data name="sbRunSubtitle" xml:space="preserve">
+    <value>Planifica tu trabajo para las fechas de abajo.</value>
+  </data>
+  <data name="sbRunCantRun" xml:space="preserve">
+    <value>La programación automática aún no puede iniciarse.</value>
+  </data>
+  <data name="sbRunDates" xml:space="preserve">
+    <value>Fechas</value>
+  </data>
+  <data name="sbRunDaysLabel" xml:space="preserve">
+    <value>Días a planificar</value>
+  </data>
+  <data name="sbRunDaysHint" xml:space="preserve">
+    <value>De 1 a {most}, solo para esta ejecución</value>
+  </data>
+  <data name="sbRunDaysInvalid" xml:space="preserve">
+    <value>Introduce un número entero de 1 a {most}.</value>
+  </data>
+  <data name="sbRunDaysHintOpen" xml:space="preserve">
+    <value>Solo para esta ejecución</value>
+  </data>
+  <data name="sbRunDaysInvalidOpen" xml:space="preserve">
+    <value>Introduce un número entero de días.</value>
+  </data>
+  <data name="sbRunSummary" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="sbRunWorkItems" xml:space="preserve">
+    <value>Elementos de trabajo</value>
+  </data>
+  <data name="sbRunWorkItem" xml:space="preserve">
+    <value>Elemento de trabajo</value>
+  </data>
+  <data name="sbRunResources" xml:space="preserve">
+    <value>Recursos</value>
+  </data>
+  <data name="sbRunLeftOutRow" xml:space="preserve">
+    <value>Sin incluir</value>
+  </data>
+  <data name="sbRunLeftOutMany" xml:space="preserve">
+    <value>Esta ejecución deja fuera {count} {table}</value>
+  </data>
+  <data name="sbRunLeftOutOne" xml:space="preserve">
+    <value>Esta ejecución deja fuera 1 {record}</value>
+  </data>
+  <data name="sbRunWhyNotReady" xml:space="preserve">
+    <value>{count} por revisar</value>
+  </data>
+  <data name="sbRunWhyOutsideRegions" xml:space="preserve">
+    <value>{count} fuera de las regiones cubiertas</value>
+  </data>
+  <data name="sbRunWhyHeld" xml:space="preserve">
+    <value>{count} con hora fijada</value>
+  </data>
+  <data name="sbRunWhyOutside" xml:space="preserve">
+    <value>{count} fuera de estas fechas</value>
+  </data>
+  <data name="sbRunGo" xml:space="preserve">
+    <value>Iniciar</value>
+  </data>
+  <data name="sbRunNoteCounting" xml:space="preserve">
+    <value>Aún contando…</value>
+  </data>
+  <data name="sbRunNoteDays" xml:space="preserve">
+    <value>Introduce los días a planificar.</value>
+  </data>
+  <data name="sbRunNoteNothing" xml:space="preserve">
+    <value>No hay nada listo para planificar.</value>
+  </data>
+  <data name="sbRunNoteRefused" xml:space="preserve">
+    <value>La programación automática no puede iniciarse ahora.</value>
+  </data>
+  <data name="sbRunNoteSettings" xml:space="preserve">
+    <value>Corrige la configuración del planificador para iniciar.</value>
+  </data>
+  <data name="sbRunNoteFewerDays" xml:space="preserve">
+    <value>Planifica menos días para iniciar.</value>
+  </data>
+  <data name="sbRunCountFailed" xml:space="preserve">
+    <value>No se pudo contar lo que planificará esta ejecución. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbRunStartFailed" xml:space="preserve">
+    <value>No se pudo iniciar la programación automática. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbRunChronaRefused" xml:space="preserve">
+    <value>Chrona no inició la ejecución.</value>
+  </data>
+  <data name="sbRunDayUsed" xml:space="preserve">
+    <value>Los {minutes} minutos de programación automática de hoy se han usado. Vuelve a ejecutarla después de: {time}.</value>
+  </data>
+  <data name="sbRunDayUsedUnclaimed" xml:space="preserve">
+    <value>Hasta que alguien de tu organización inicie sesión en el portal Chrona, la programación automática tiene {minutes} minutos al día, y los de hoy se han usado. Inicia sesión en el portal Chrona para tener más.</value>
+  </data>
+  <data name="sbRunInFlight" xml:space="preserve">
+    <value>La programación automática ya está en curso para este planificador.</value>
+  </data>
+  <data name="sbRunFreePlaces" xml:space="preserve">
+    <value>Todas las plazas para una programación automática gratuita están ocupadas ahora mismo. Inténtalo de nuevo en un minuto.</value>
+  </data>
+  <data name="sbRunFollow" xml:space="preserve">
+    <value>Ver progreso</value>
+  </data>
+  <data name="sbRunTooOften" xml:space="preserve">
+    <value>La programación automática se inició demasiadas veces en un minuto. Inténtalo de nuevo en un minuto.</value>
+  </data>
+  <data name="sbRunWindowNotSet" xml:space="preserve">
+    <value>La ventana de planificación de este planificador no está definida. Defínela en la configuración del planificador.</value>
+  </data>
+  <data name="sbRunNotConnected" xml:space="preserve">
+    <value>Chrona no está conectado en este entorno. Pide a un administrador que lo conecte en la configuración del planificador.</value>
+  </data>
+  <data name="sbRunNoWork" xml:space="preserve">
+    <value>{Table}: nada está listo para planificar en estas fechas. Corrige los elementos marcados en el tablero y vuelve a iniciar.</value>
+  </data>
+  <data name="sbRunNoResources" xml:space="preserve">
+    <value>{Table}: nada está listo y disponible en estas fechas. Corrige los elementos marcados en el tablero y vuelve a iniciar.</value>
+  </data>
+  <data name="sbRunByHand" xml:space="preserve">
+    <value>Este planificador se planifica manualmente, así que la programación automática no se ejecuta. Cambia el modo de planificación en la configuración del planificador para usarla.</value>
+  </data>
+  <data name="sbRunTooMany" xml:space="preserve">
+    <value>Esta ejecución planificaría {count} {table}, y una ejecución admite {most} como máximo. Planifica menos días.</value>
+  </data>
+  <data name="sbRunTooSlow" xml:space="preserve">
+    <value>La lectura de tus registros tardó demasiado. Planifica menos días e inténtalo de nuevo.</value>
+  </data>
+  <data name="sbRunUnreachable" xml:space="preserve">
+    <value>No se pudo conectar con Chrona, así que no se inició ninguna ejecución. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbRunStartUnknown" xml:space="preserve">
+    <value>Chrona no respondió a tiempo. Inténtalo de nuevo: no se iniciará una segunda ejecución.</value>
+  </data>
+  <data name="sbRunKeepWorking" xml:space="preserve">
+    <value>Puedes seguir trabajando mientras tanto.</value>
+  </data>
+  <data name="sbRunStepReading" xml:space="preserve">
+    <value>Leyendo tus datos</value>
+  </data>
+  <data name="sbRunStepChecking" xml:space="preserve">
+    <value>Comprobando</value>
+  </data>
+  <data name="sbRunStepSending" xml:space="preserve">
+    <value>Enviando</value>
+  </data>
+  <data name="sbRunStepScheduling" xml:space="preserve">
+    <value>Planificando</value>
+  </data>
+  <data name="sbRunStepDone" xml:space="preserve">
+    <value>Hecho</value>
+  </data>
+  <data name="sbRunStepActive" xml:space="preserve">
+    <value>En curso</value>
+  </data>
+  <data name="sbRunStepWaiting" xml:space="preserve">
+    <value>En espera</value>
+  </data>
+  <data name="sbRunStepFailed" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="sbRunStepStopped" xml:space="preserve">
+    <value>Detenido</value>
+  </data>
+  <data name="sbRunMinutes" xml:space="preserve">
+    <value>{minutes} min</value>
+  </data>
+  <data name="sbRunSeconds" xml:space="preserve">
+    <value>{seconds} s</value>
+  </data>
+  <data name="sbRunMinutesSeconds" xml:space="preserve">
+    <value>{minutes} min {seconds} s</value>
+  </data>
+  <data name="sbRunScenarios" xml:space="preserve">
+    <value>Escenarios evaluados</value>
+  </data>
+  <data name="sbRunScenariosNone" xml:space="preserve">
+    <value>Aún no hay escenarios contados</value>
+  </data>
+  <data name="sbRunTimeLimit" xml:space="preserve">
+    <value>Hasta {limit}</value>
+  </data>
+  <data name="sbRunStatusUnreadable" xml:space="preserve">
+    <value>No se puede leer la respuesta de Chrona sobre esta ejecución. Inténtalo de nuevo.</value>
+  </data>
+  <data name="sbRunStop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="sbRunBackground" xml:space="preserve">
+    <value>Ejecutar en segundo plano</value>
+  </data>
+  <data name="sbRunStopFailed" xml:space="preserve">
+    <value>No se pudo detener la ejecución. Sigue en curso.</value>
+  </data>
+  <data name="sbRunNoteStarting" xml:space="preserve">
+    <value>Podrás detener la ejecución cuando se inicie.</value>
+  </data>
+  <data name="sbRunStarting" xml:space="preserve">
+    <value>Iniciando la programación automática…</value>
+  </data>
+  <data name="sbRunFailed" xml:space="preserve">
+    <value>La programación automática falló, así que no se planificó nada. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbRunDataInvalid" xml:space="preserve">
+    <value>La programación automática no pudo usar los datos de este planificador, así que no se planificó nada. Comprueba la configuración del planificador y vuelve a iniciar.</value>
+  </data>
+  <data name="sbRunOverdue" xml:space="preserve">
+    <value>La ejecución no terminó en el tiempo que tiene, así que el tablero dejó de esperar. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbRunLost" xml:space="preserve">
+    <value>Se perdió la conexión con la ejecución. Puede que siga en curso. Comprueba tu conexión e inténtalo de nuevo.</value>
+  </data>
+  <data name="sbRunNoPlan" xml:space="preserve">
+    <value>La ejecución terminó, pero no se pudo leer su plan. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbRunFinished" xml:space="preserve">
+    <value>Terminado.</value>
+  </data>
+  <data name="sbRunStopped" xml:space="preserve">
+    <value>Detenido. Este es el mejor plan encontrado hasta ahora.</value>
+  </data>
+  <data name="sbRunStoppedNothing" xml:space="preserve">
+    <value>Detenido antes de encontrar un plan. No ha cambiado nada.</value>
+  </data>
+  <data name="sbRunPlaced" xml:space="preserve">
+    <value>En el plan</value>
+  </data>
+  <data name="sbRunUnassigned" xml:space="preserve">
+    <value>Sin asignar</value>
+  </data>
+  <data name="sbRunBoardUnchanged" xml:space="preserve">
+    <value>No cambia nada en el tablero hasta que apliques el plan.</value>
+  </data>
+  <data name="sbRunIndicatorDone" xml:space="preserve">
+    <value>Resultado de la programación automática</value>
+  </data>
+  <data name="sbRunIndicatorFailed" xml:space="preserve">
+    <value>Error en la programación automática</value>
+  </data>
+  <data name="sbRunNotStarted" xml:space="preserve">
+    <value>La ejecución no se inició.</value>
+  </data>
+  <data name="sbRunLostTitle" xml:space="preserve">
+    <value>Conexión perdida</value>
+  </data>
+  <data name="sbRunFailedSubtitle" xml:space="preserve">
+    <value>La ejecución falló.</value>
+  </data>
+  <data name="sbRunLostSubtitle" xml:space="preserve">
+    <value>Se perdió la conexión.</value>
+  </data>
+  <data name="sbRunReview" xml:space="preserve">
+    <value>Revisar cambios</value>
+  </data>
+  <data name="sbProposalReading" xml:space="preserve">
+    <value>Leyendo el plan…</value>
+  </data>
+  <data name="sbProposalFailed" xml:space="preserve">
+    <value>No se pudo leer el plan</value>
+  </data>
+  <data name="sbProposalTakenOff" xml:space="preserve">
+    <value>{count} retirados</value>
+  </data>
+  <data name="sbProposalLeftUnassigned" xml:space="preserve">
+    <value>{count} sin asignar</value>
+  </data>
+  <data name="sbProposalCantSave" xml:space="preserve">
+    <value>{count} no se pueden guardar</value>
+  </data>
+  <data name="sbProposalEmpty" xml:space="preserve">
+    <value>El plan coincide con tus registros. No hay nada que cambiar.</value>
+  </data>
+  <data name="sbProposalDrop" xml:space="preserve">
+    <value>Descartar</value>
+  </data>
+  <data name="sbProposalKeep" xml:space="preserve">
+    <value>Conservar</value>
+  </data>
+  <data name="sbProposalDropHint" xml:space="preserve">
+    <value>Selecciona un cambio en el tablero para descartarlo.</value>
+  </data>
+  <data name="sbProposalDropCant" xml:space="preserve">
+    <value>Descartar los que no se pueden guardar</value>
+  </data>
+  <data name="sbProposalDiscard" xml:space="preserve">
+    <value>Descartar propuesta</value>
+  </data>
+  <data name="sbProposalDiscardOther" xml:space="preserve">
+    <value>Descartar los otros {count}</value>
+  </data>
+  <data name="sbProposalNothingToSave" xml:space="preserve">
+    <value>No quedan cambios por aplicar.</value>
+  </data>
+  <data name="sbMarkProposed" xml:space="preserve">
+    <value>Cambio propuesto</value>
+  </data>
+  <data name="sbMarkFrom" xml:space="preserve">
+    <value>Antes: {name}</value>
+  </data>
+  <data name="sbMarkNewlyAssigned" xml:space="preserve">
+    <value>Antes: sin asignar</value>
+  </data>
+  <data name="sbMarkTimeMoved" xml:space="preserve">
+    <value>Su horario cambia</value>
+  </data>
+  <data name="sbMarkTakenOff" xml:space="preserve">
+    <value>Retirado: {name}</value>
+  </data>
+  <data name="sbMarkTakenOffLegend" xml:space="preserve">
+    <value>Asignación retirada</value>
+  </data>
+  <data name="sbMarkDropped" xml:space="preserve">
+    <value>Cambio descartado</value>
+  </data>
+  <data name="sbMarkCantSave" xml:space="preserve">
+    <value>No se puede guardar</value>
+  </data>
+  <data name="sbCantTimeChanged" xml:space="preserve">
+    <value>Su horario no coincide con el del registro</value>
+  </data>
+  <data name="sbCantClosing" xml:space="preserve">
+    <value>Descártalo o vuelve a ejecutar la programación automática.</value>
+  </data>
+  <data name="sbSaveUnassignedNoPlace" xml:space="preserve">
+    <value>{count} sin hueco en el plan</value>
+  </data>
+  <data name="sbSaveUnassignedTakenOff" xml:space="preserve">
+    <value>{count} con asignación retirada</value>
+  </data>
+  <data name="sbSaveUnassignedDropped" xml:space="preserve">
+    <value>{count} en cambios descartados, que siguen como están</value>
+  </data>
+  <data name="sbSaveUnassignedCant" xml:space="preserve">
+    <value>{count} en cambios que no se pueden guardar, que siguen como están</value>
+  </data>
+  <data name="sbSaveChangedMany" xml:space="preserve">
+    <value>No se aplicó nada: {count} {table} cambiaron desde tu revisión</value>
+  </data>
+  <data name="sbSaveChangedOne" xml:space="preserve">
+    <value>No se aplicó nada: 1 {record} cambió desde tu revisión</value>
+  </data>
+  <data name="sbSaveNameReason" xml:space="preserve">
+    <value>{name}: {reason}</value>
+  </data>
+  <data name="sbChangedNotRead" xml:space="preserve">
+    <value>ya no está en el tablero</value>
+  </data>
+  <data name="sbChangedPinned" xml:space="preserve">
+    <value>ahora fijado</value>
+  </data>
+  <data name="sbChangedResource" xml:space="preserve">
+    <value>{resource}: ahora tiene algo que corregir</value>
+  </data>
+  <data name="sbChangedTime" xml:space="preserve">
+    <value>su horario cambió</value>
+  </data>
+  <data name="sbChangedOther" xml:space="preserve">
+    <value>lo cambió otro usuario</value>
+  </data>
+  <data name="sbSaveReviewAgain" xml:space="preserve">
+    <value>Revisar de nuevo</value>
+  </data>
+  <data name="sbSaveTryMoment" xml:space="preserve">
+    <value>Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbSaveBusy" xml:space="preserve">
+    <value>Chrona está ocupado ahora. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbSaveRunGone" xml:space="preserve">
+    <value>Este plan ha caducado</value>
+  </data>
+  <data name="sbSaveRunAgain" xml:space="preserve">
+    <value>Vuelve a ejecutar la programación automática.</value>
+  </data>
+  <data name="sbSaveNotPrepared" xml:space="preserve">
+    <value>Estos cambios ya no están listos para aplicar. Aplícalos de nuevo.</value>
+  </data>
+  <data name="sbSaveNoWrite" xml:space="preserve">
+    <value>Acceso de escritura necesario: {table}</value>
+  </data>
+  <data name="sbSaveNoWriteRecord" xml:space="preserve">
+    <value>No tienes acceso de escritura a {name}</value>
+  </data>
+  <data name="sbSaveNoWriteOne" xml:space="preserve">
+    <value>No tienes acceso de escritura a un registro ({record})</value>
+  </data>
+  <data name="sbSaveAskAdmin" xml:space="preserve">
+    <value>Consulta a tu administrador.</value>
+  </data>
+  <data name="sbSaveByHand" xml:space="preserve">
+    <value>Este planificador ahora se planifica manualmente, así que no hay ningún plan de la programación automática que aplicar. Descarta la propuesta.</value>
+  </data>
+  <data name="sbSaveTooMany" xml:space="preserve">
+    <value>Este plan es demasiado grande para aplicarlo. Ejecuta la programación automática para menos días.</value>
+  </data>
+  <data name="sbSaveTooSlow" xml:space="preserve">
+    <value>La lectura de tus registros tardó demasiado para aplicar este plan. Ejecuta la programación automática para menos días.</value>
+  </data>
+  <data name="sbSaveDataInvalid" xml:space="preserve">
+    <value>Chrona no pudo usar los datos de este planificador para aplicar el plan. Comprueba la configuración del planificador y vuelve a ejecutar la programación automática.</value>
+  </data>
+  <data name="sbSaveExpired" xml:space="preserve">
+    <value>Estos cambios se prepararon hace más de 15 minutos. Aplícalos de nuevo.</value>
+  </data>
+  <data name="sbSaveOtherSave" xml:space="preserve">
+    <value>{Resource}: hay otro guardado en curso. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbSaveChangedSince" xml:space="preserve">
+    <value>Algunos registros cambiaron mientras tanto. Revisa los cambios de nuevo.</value>
+  </data>
+  <data name="sbSaveConflict" xml:space="preserve">
+    <value>Estos cambios no se pueden aplicar así. Aplícalos de nuevo.</value>
+  </data>
+  <data name="sbSaveWriteFailed" xml:space="preserve">
+    <value>Dataverse rechazó guardar {name}</value>
+  </data>
+  <data name="sbSaveWriteFailedOne" xml:space="preserve">
+    <value>Dataverse rechazó guardar un registro ({record})</value>
+  </data>
+  <data name="sbSaveUnreachable" xml:space="preserve">
+    <value>No se pudo conectar con Chrona. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbSaveDetails" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="sbSaveNotWritten" xml:space="preserve">
+    <value>El servidor no respondió y no se aplicó nada. Puedes aplicar de nuevo.</value>
+  </data>
+  <data name="sbSaveUnknown" xml:space="preserve">
+    <value>El servidor no respondió, así que aún no se conoce el resultado. Comprueba el resultado antes de aplicar de nuevo.</value>
+  </data>
+  <data name="sbSaveCheckResult" xml:space="preserve">
+    <value>Comprobar el resultado</value>
+  </data>
+  <data name="sbRuleMissingSkill" xml:space="preserve">
+    <value>Falta una habilidad necesaria</value>
+  </data>
+  <data name="sbRuleTerritory" xml:space="preserve">
+    <value>Fuera de territorio ({resource})</value>
+  </data>
+  <data name="sbRuleExcluded" xml:space="preserve">
+    <value>{Resource}: figura en las exclusiones</value>
+  </data>
+  <data name="sbDropOverlap" xml:space="preserve">
+    <value>Se solapa con otro trabajo</value>
+  </data>
+  <data name="sbDropOverlapWith" xml:space="preserve">
+    <value>Se solapa con {name}, {time}</value>
+  </data>
+  <data name="sbDropOutsideHours" xml:space="preserve">
+    <value>Fuera del horario laboral</value>
+  </data>
+  <data name="sbDropOvertime" xml:space="preserve">
+    <value>Horas extra: {amount}</value>
+  </data>
+  <data name="sbDropPastOvertime" xml:space="preserve">
+    <value>Supera {amount} de horas extra</value>
+  </data>
+  <data name="sbDropBeforeHours" xml:space="preserve">
+    <value>Empieza antes del horario laboral</value>
+  </data>
+  <data name="sbDropNotAvailable" xml:space="preserve">
+    <value>No disponible en ese momento</value>
+  </data>
+  <data name="sbDropDoesntWorkIn" xml:space="preserve">
+    <value>No trabaja en este territorio</value>
+  </data>
+  <data name="sbDropOutsideWindow" xml:space="preserve">
+    <value>Fuera de su ventana horaria</value>
+  </data>
+  <data name="sbDropPinned" xml:space="preserve">
+    <value>Fijado. Desfíjalo para moverlo.</value>
+  </data>
+  <data name="sbDropNotReady" xml:space="preserve">
+    <value>{Record} o {resource}: hay algo que corregir</value>
+  </data>
+  <data name="sbDropKeepsTime" xml:space="preserve">
+    <value>Mantiene su horario. Cambia solo de {resource}.</value>
+  </data>
+  <data name="sbDropKeepsLength" xml:space="preserve">
+    <value>Mantiene su duración. Ábrelo para cambiarla.</value>
+  </data>
+  <data name="sbDropNoTime" xml:space="preserve">
+    <value>Sin inicio ni fin. Ábrelo para definirlos.</value>
+  </data>
+  <data name="sbDropUnreadWork" xml:space="preserve">
+    <value>No se puede comprobar: {record} no se puede leer por completo</value>
+  </data>
+  <data name="sbDropUnreadResource" xml:space="preserve">
+    <value>No se puede comprobar: {resource} no se puede leer por completo</value>
+  </data>
+  <data name="sbDropSaving" xml:space="preserve">
+    <value>Guardando…</value>
+  </data>
+  <data name="sbEditOffRules" xml:space="preserve">
+    <value>Arrastrar y soltar está desactivado: no se pudieron leer las reglas de este planificador.</value>
+  </data>
+  <data name="sbMarkSavedWarning" xml:space="preserve">
+    <value>Guardado con un aviso</value>
+  </data>
+  <data name="sbAnywayDrop" xml:space="preserve">
+    <value>Suelta para asignar de todos modos</value>
+  </data>
+  <data name="sbAnywayTitle" xml:space="preserve">
+    <value>Asignar de todos modos</value>
+  </data>
+  <data name="sbAnywayLead" xml:space="preserve">
+    <value>Tus reglas no lo permiten:</value>
+  </data>
+  <data name="sbAnywayPins" xml:space="preserve">
+    <value>Se fijará: la programación automática lo deja aquí.</value>
+  </data>
+  <data name="sbAnywayPinsMany" xml:space="preserve">
+    <value>Se fijarán: la programación automática los deja aquí.</value>
+  </data>
+  <data name="sbAnywayMayMove" xml:space="preserve">
+    <value>La próxima programación automática puede moverlo.</value>
+  </data>
+  <data name="sbAnywayMayMoveMany" xml:space="preserve">
+    <value>La próxima programación automática puede moverlos.</value>
+  </data>
+  <data name="sbWarnPinned" xml:space="preserve">
+    <value>Fijado: la programación automática lo deja aquí.</value>
+  </data>
+  <data name="sbManualNotSaved" xml:space="preserve">
+    <value>{name} no se guardó</value>
+  </data>
+  <data name="sbManualNotSavedOne" xml:space="preserve">
+    <value>Un registro ({record}) no se guardó</value>
+  </data>
+  <data name="sbManualNotSavedMany" xml:space="preserve">
+    <value>{count} cambios no se guardaron</value>
+  </data>
+  <data name="sbManualChanged" xml:space="preserve">
+    <value>Cambió después de que el tablero lo leyera. El tablero lo muestra ahora como está.</value>
+  </data>
+  <data name="sbManualResourceGone" xml:space="preserve">
+    <value>{Resource}: ya no está en este tablero. El tablero muestra ahora los registros como están.</value>
+  </data>
+  <data name="sbManualNoPinned" xml:space="preserve">
+    <value>La configuración de este planificador no tiene un campo Fijado, así que aquí no se puede fijar trabajo.</value>
+  </data>
+  <data name="sbManualRulesNotSet" xml:space="preserve">
+    <value>Las reglas de este planificador no están definidas. Defínelas en la configuración del planificador.</value>
+  </data>
+  <data name="sbManualWait" xml:space="preserve">
+    <value>Espera a que {name} se guarde.</value>
+  </data>
+  <data name="sbRunIndicatorFound" xml:space="preserve">
+    <value>Última programación automática</value>
+  </data>
+  <data name="sbManualTooMany" xml:space="preserve">
+    <value>Son más de {most} a la vez. Selecciona menos y inténtalo de nuevo.</value>
+  </data>
+  <data name="sbManualElsewhere" xml:space="preserve">
+    <value>Suéltalo en otro sitio.</value>
+  </data>
+  <data name="sbManualElsewhereOrRule" xml:space="preserve">
+    <value>Suéltalo en otro sitio o cambia esta regla en la configuración del planificador.</value>
+  </data>
+  <data name="sbManualMaybe" xml:space="preserve">
+    <value>Puede que {name} no se haya guardado</value>
+  </data>
+  <data name="sbManualMaybeOne" xml:space="preserve">
+    <value>Puede que un registro ({record}) no se haya guardado</value>
+  </data>
+  <data name="sbManualMaybeMany" xml:space="preserve">
+    <value>Puede que {count} cambios no se hayan guardado</value>
+  </data>
+  <data name="sbDropToFix" xml:space="preserve">
+    <value>Por corregir: {what}</value>
+  </data>
+  <data name="sbDropReasons" xml:space="preserve">
+    <value>{reasons} · {reason}</value>
+  </data>
+  <data name="sbResultSavedTo" xml:space="preserve">
+    <value>{name} guardado para {resource}, {when}</value>
+  </data>
+  <data name="sbResultUnscheduled" xml:space="preserve">
+    <value>{name} desasignado</value>
+  </data>
+  <data name="sbResultPinned" xml:space="preserve">
+    <value>{name} fijado</value>
+  </data>
+  <data name="sbResultUnpinned" xml:space="preserve">
+    <value>{name} desfijado</value>
+  </data>
+  <data name="sbResultSavedMany" xml:space="preserve">
+    <value>{count} cambios guardados</value>
+  </data>
+  <data name="sbResultAt" xml:space="preserve">
+    <value>{result} · {when}</value>
+  </data>
+  <data name="sbMenuShowDetails" xml:space="preserve">
+    <value>Mostrar detalles</value>
+  </data>
+  <data name="sbMenuReassign" xml:space="preserve">
+    <value>Reasignar a…</value>
+  </data>
+  <data name="sbUnscheduleTitle" xml:space="preserve">
+    <value>¿Desasignar {title}?</value>
+  </data>
+  <data name="sbUnscheduleMessage" xml:space="preserve">
+    <value>Conserva su horario y vuelve a {table} por planificar.</value>
+  </data>
+  <data name="sbUnscheduleMessageMany" xml:space="preserve">
+    <value>Conservan su horario y vuelven a {table} por planificar.</value>
+  </data>
+  <data name="sbLegendCantTake" xml:space="preserve">
+    <value>No puede tomar este trabajo</value>
+  </data>
+  <data name="sbProposalHandsOff" xml:space="preserve">
+    <value>Aplica o descarta la propuesta para mover el trabajo a mano.</value>
+  </data>
+  <data name="sbApply" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+  <data name="sbApplying" xml:space="preserve">
+    <value>Aplicando…</value>
+  </data>
+  <data name="sbApplyingOf" xml:space="preserve">
+    <value>Aplicando… {done} de {total}</value>
+  </data>
+  <data name="sbApplyFailed" xml:space="preserve">
+    <value>No se aplicaron los cambios</value>
+  </data>
+  <data name="sbApplyAgain" xml:space="preserve">
+    <value>Aplicar de nuevo</value>
+  </data>
+  <data name="sbAppliedPart" xml:space="preserve">
+    <value>Aplicado en parte</value>
+  </data>
+  <data name="sbAppliedOf" xml:space="preserve">
+    <value>{done} de {total} aplicados</value>
+  </data>
+  <data name="sbApplyNotApplied" xml:space="preserve">
+    <value>Sin aplicar: {names}</value>
+  </data>
+  <data name="sbApplyRest" xml:space="preserve">
+    <value>Aplicar el resto</value>
+  </data>
+  <data name="sbApplyDropOne" xml:space="preserve">
+    <value>Descartar {name} y aplicar el resto</value>
+  </data>
+  <data name="sbApplyDropIt" xml:space="preserve">
+    <value>Descartarlo y aplicar el resto</value>
+  </data>
+  <data name="sbAppliedMany" xml:space="preserve">
+    <value>{count} cambios aplicados</value>
+  </data>
+  <data name="sbAppliedOne" xml:space="preserve">
+    <value>1 cambio aplicado</value>
+  </data>
+  <data name="sbAppliedUnassignedMany" xml:space="preserve">
+    <value>{count} {table} aún sin asignar</value>
+  </data>
+  <data name="sbAppliedUnassignedOne" xml:space="preserve">
+    <value>1 {record} aún sin asignar</value>
+  </data>
+  <data name="sbApplyAsking" xml:space="preserve">
+    <value>Comprobando el resultado…</value>
+  </data>
+  <data name="sbApplyUnknownTitle" xml:space="preserve">
+    <value>No se conoce el resultado</value>
+  </data>
+  <data name="sbMarkWarning" xml:space="preserve">
+    <value>Con un aviso</value>
+  </data>
+  <data name="sbMarkNotAllowed" xml:space="preserve">
+    <value>No permitido por tus reglas</value>
+  </data>
+  <data name="sbMarkAgainstRules" xml:space="preserve">
+    <value>Contra tus reglas</value>
+  </data>
+  <data name="sbRunStepTravel" xml:space="preserve">
+    <value>Tiempos de desplazamiento</value>
+  </data>
+  <data name="sbRunStepStarting" xml:space="preserve">
+    <value>Iniciando el solver</value>
+  </data>
+  <data name="sbRunTravelNote" xml:space="preserve">
+    <value>Calculando los desplazamientos entre ubicaciones. La primera ejecución puede tardar unos minutos.</value>
+  </data>
+  <data name="sbRunTravelFillIncomplete" xml:space="preserve">
+    <value>Aún se están calculando los tiempos de desplazamiento de algunas ubicaciones. Vuelve a ejecutar la programación automática para continuar.</value>
+  </data>
+  <data name="sbRunTravelAllowanceAt" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona alcanzó su límite, así que no se planificó nada. Inténtalo de nuevo después de {time}.</value>
+  </data>
+  <data name="sbRunTravelAllowance" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona alcanzó su límite, así que no se planificó nada. Inténtalo de nuevo más tarde.</value>
+  </data>
+  <data name="sbRunTravelTooMany" xml:space="preserve">
+    <value>Esta ejecución tiene {count} ubicaciones distintas, y la programación automática calcula desplazamientos para {most} como máximo. Planifica menos días.</value>
+  </data>
+  <data name="sbRunTravelServiceDown" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona no respondió, así que no se planificó nada. Inténtalo de nuevo en un minuto.</value>
+  </data>
+  <data name="sbRunTravelStoreDown" xml:space="preserve">
+    <value>Chrona no pudo leer sus tiempos de desplazamiento guardados, así que no se planificó nada. Inténtalo de nuevo en unos minutos.</value>
+  </data>
+  <data name="sbRunTravelFailed" xml:space="preserve">
+    <value>Chrona no pudo calcular los tiempos de desplazamiento, así que no se planificó nada. Contacta con el soporte de Chrona si sigue pasando.</value>
+  </data>
+  <data name="sbRunAgain" xml:space="preserve">
+    <value>Ejecutar de nuevo</value>
+  </data>
+  <data name="sbRunTravelRow" xml:space="preserve">
+    <value>Desplazamiento en este plan</value>
+  </data>
+  <data name="sbRunTravelFromStart" xml:space="preserve">
+    <value>Desde el lugar inicial</value>
+  </data>
+  <data name="sbRunTravelBetween" xml:space="preserve">
+    <value>Entre paradas</value>
+  </data>
+  <data name="sbRunTravelHome" xml:space="preserve">
+    <value>Vuelta</value>
+  </data>
+  <data name="sbRunKilometres" xml:space="preserve">
+    <value>{distance} km</value>
+  </data>
+  <data name="sbRunTimeDistance" xml:space="preserve">
+    <value>{time}, {distance}</value>
+  </data>
+  <data name="sbRunNoRoad" xml:space="preserve">
+    <value>Inaccesibles por carretera</value>
+  </data>
+  <data name="sbMarkNoRoad" xml:space="preserve">
+    <value>Ninguna carretera llega a esta ubicación</value>
+  </data>
+  <data name="sbMarkNoRoadResource" xml:space="preserve">
+    <value>{Resource}: ninguna carretera llega al punto de inicio o de fin del día</value>
+  </data>
+  <data name="sbCardTravelFrom" xml:space="preserve">
+    <value>Desplazamiento desde la parada anterior</value>
+  </data>
+  <data name="sbRunNoRoadOfThese" xml:space="preserve">
+    <value>De ellos, inaccesibles por carretera</value>
+  </data>
+  <data name="sbRunStepNotFinished" xml:space="preserve">
+    <value>No terminado</value>
+  </data>
+  <data name="sbTravelLabel" xml:space="preserve">
+    <value>{time} · {distance}</value>
+  </data>
+  <data name="sbTravelTrip" xml:space="preserve">
+    <value>Desplazamiento: {travel}, {times}</value>
+  </data>
+  <data name="sbTravelHome" xml:space="preserve">
+    <value>Desplazamiento de vuelta: {travel}, {times}</value>
+  </data>
+  <data name="sbTravelFirst" xml:space="preserve">
+    <value>Desplazamiento desde el lugar inicial: {travel}, {times}</value>
+  </data>
+  <data name="sbTravelWait" xml:space="preserve">
+    <value>Espera: {length}, {times}</value>
+  </data>
+  <data name="sbTravelNoFit" xml:space="preserve">
+    <value>El desplazamiento no cabe: {needed} necesarios, {free} libres</value>
+  </data>
+  <data name="sbTravelNotWorkedOut" xml:space="preserve">
+    <value>Desplazamiento aún sin calcular</value>
+  </data>
+  <data name="sbTravelNoRoad" xml:space="preserve">
+    <value>No hay carretera entre estos lugares</value>
+  </data>
+  <data name="sbTravelNotOnMap" xml:space="preserve">
+    <value>Este lugar no está en el mapa</value>
+  </data>
+  <data name="sbTravelUnreadable" xml:space="preserve">
+    <value>Desplazamiento guardado ilegible</value>
+  </data>
+  <data name="sbTravelUnreadableTip" xml:space="preserve">
+    <value>Actualiza los desplazamientos para guardarlo de nuevo.</value>
+  </data>
+  <data name="sbTravelFromPlan" xml:space="preserve">
+    <value>En coche, de la programación automática, {date}</value>
+  </data>
+  <data name="sbTravelFromMove" xml:space="preserve">
+    <value>En coche, de un movimiento, {date}</value>
+  </data>
+  <data name="sbTravelStale" xml:space="preserve">
+    <value>Guardado antes de un cambio. Actualiza los desplazamientos para recalcularlo.</value>
+  </data>
+  <data name="sbTravelStaleLegend" xml:space="preserve">
+    <value>Desplazamiento desactualizado</value>
+  </data>
+  <data name="sbTravelSomeOld" xml:space="preserve">
+    <value>Algunos desplazamientos aquí están desactualizados o sin calcular.</value>
+  </data>
+  <data name="sbTravelEffSome" xml:space="preserve">
+    <value>Faltan desplazamientos o están desactualizados</value>
+  </data>
+  <data name="sbTravelUpdate" xml:space="preserve">
+    <value>Actualizar desplazamientos</value>
+  </data>
+  <data name="sbTravelUpdating" xml:space="preserve">
+    <value>Actualizando desplazamientos…</value>
+  </data>
+  <data name="sbTravelUpdateNoAccount" xml:space="preserve">
+    <value>Conecta este planificador a Chrona para actualizar desplazamientos.</value>
+  </data>
+  <data name="sbTravelWorkingOut" xml:space="preserve">
+    <value>Calculando desplazamiento…</value>
+  </data>
+  <data name="sbTravelOutLimitAt" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona alcanzó su límite, así que el desplazamiento de este movimiento no está calculado. Inténtalo de nuevo después de {time}.</value>
+  </data>
+  <data name="sbTravelOutLimit" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona alcanzó su límite, así que el desplazamiento de este movimiento no está calculado. Inténtalo de nuevo más tarde.</value>
+  </data>
+  <data name="sbTravelOutProvider" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona no respondió, así que el desplazamiento de este movimiento no está calculado.</value>
+  </data>
+  <data name="sbTravelOutRun" xml:space="preserve">
+    <value>Chrona está calculando desplazamientos de una ejecución. Actualiza los desplazamientos cuando termine.</value>
+  </data>
+  <data name="sbTravelOutUnreachable" xml:space="preserve">
+    <value>No se pudo contactar con Chrona, así que el desplazamiento de este movimiento no está calculado.</value>
+  </data>
+  <data name="sbTravelOutNotSetUp" xml:space="preserve">
+    <value>Chrona no pudo calcular el desplazamiento de este movimiento.</value>
+  </data>
+  <data name="sbTravelOutNoAccount" xml:space="preserve">
+    <value>Conecta este planificador a Chrona para calcular desplazamientos al mover trabajo.</value>
+  </data>
+  <data name="sbTravelOutFree" xml:space="preserve">
+    <value>El desplazamiento de este movimiento no está calculado: se alcanzó el límite gratuito de {free} {table} de la programación automática este mes.</value>
+  </data>
+  <data name="sbTravelOutPlans" xml:space="preserve">
+    <value>Chrona no pudo comprobar tu plan, así que el desplazamiento de este movimiento no está calculado. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbTravelUpLimitAt" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona alcanzó su límite, así que los desplazamientos no se actualizaron. Inténtalo de nuevo después de {time}.</value>
+  </data>
+  <data name="sbTravelUpLimit" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona alcanzó su límite, así que los desplazamientos no se actualizaron. Inténtalo de nuevo más tarde.</value>
+  </data>
+  <data name="sbTravelUpProvider" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona no respondió, así que los desplazamientos no se actualizaron.</value>
+  </data>
+  <data name="sbTravelUpUnreachable" xml:space="preserve">
+    <value>No se pudo contactar con Chrona, así que los desplazamientos no se actualizaron.</value>
+  </data>
+  <data name="sbTravelUpNotSetUp" xml:space="preserve">
+    <value>Chrona no pudo actualizar los desplazamientos.</value>
+  </data>
+  <data name="sbTravelUpFree" xml:space="preserve">
+    <value>Los desplazamientos no se actualizaron: se alcanzó el límite gratuito de {free} {table} de la programación automática este mes.</value>
+  </data>
+  <data name="sbTravelUpPlans" xml:space="preserve">
+    <value>Chrona no pudo comprobar tu plan, así que los desplazamientos no se actualizaron. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbTravelStarting" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona aún se está iniciando. Inténtalo de nuevo en un minuto.</value>
+  </data>
+  <data name="sbRunTravelOutside" xml:space="preserve">
+    <value>Chrona no puede calcular el desplazamiento de {count} lugares: están fuera de las regiones cubiertas. No se planificó nada. Para planificar sin desplazamientos, desactiva «Planificar los desplazamientos» en la configuración del planificador.</value>
+  </data>
+  <data name="sbRunTravelOutsideOne" xml:space="preserve">
+    <value>Chrona no puede calcular el desplazamiento de 1 lugar: está fuera de las regiones cubiertas. No se planificó nada. Para planificar sin desplazamientos, desactiva «Planificar los desplazamientos» en la configuración del planificador.</value>
+  </data>
+  <data name="sbRunTravelRegions" xml:space="preserve">
+    <value>Estos lugares están en más de una región ({regions}). Chrona calcula los desplazamientos en una región a la vez, así que no se planificó nada. Elige menos {resources} o fechas.</value>
+  </data>
+  <data name="sbTravelOutsideNames" xml:space="preserve">
+    <value>Fuera de las regiones: {names}</value>
+  </data>
+  <data name="sbRegionNa" xml:space="preserve">
+    <value>EE. UU. y Canadá</value>
+  </data>
+  <data name="sbRegionEu" xml:space="preserve">
+    <value>Europa</value>
+  </data>
+  <data name="sbRegionAu" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="sbRegionNz" xml:space="preserve">
+    <value>Nueva Zelanda</value>
+  </data>
+  <data name="sbTravelOutOutside" xml:space="preserve">
+    <value>Chrona no puede calcular el desplazamiento de este movimiento: un lugar está fuera de las regiones cubiertas. Para planificar sin desplazamientos, desactiva «Planificar los desplazamientos» en la configuración del planificador.</value>
+  </data>
+  <data name="sbTravelOutRegions" xml:space="preserve">
+    <value>Chrona no puede calcular el desplazamiento de este movimiento: los lugares están en más de una región ({regions}). Revisa las coordenadas de los lugares.</value>
+  </data>
+  <data name="sbTravelUpOutside" xml:space="preserve">
+    <value>Los desplazamientos no se actualizaron: algunos lugares están fuera de las regiones que cubre Chrona. Para planificar sin desplazamientos, desactiva «Planificar los desplazamientos» en la configuración del planificador.</value>
+  </data>
+  <data name="sbTravelUpRegions" xml:space="preserve">
+    <value>Los desplazamientos no se actualizaron: los lugares están en más de una región ({regions}). Revisa las coordenadas de los lugares.</value>
+  </data>
+  <data name="sbTravelReadOutside" xml:space="preserve">
+    <value>Chrona no puede calcular los desplazamientos aquí: algunos lugares están fuera de las regiones cubiertas. Para planificar sin desplazamientos, desactiva «Planificar los desplazamientos» en la configuración del planificador.</value>
+  </data>
+  <data name="sbLeftOutOutsideMany" xml:space="preserve">
+    <value>La programación automática y los desplazamientos dejan fuera {count} {table}: los lugares están fuera de las regiones cubiertas.</value>
+  </data>
+  <data name="sbLeftOutOutsideOne" xml:space="preserve">
+    <value>La programación automática y los desplazamientos dejan fuera 1 {record}: el lugar está fuera de las regiones cubiertas.</value>
+  </data>
+  <data name="sbTravelReadRegions" xml:space="preserve">
+    <value>Chrona no puede calcular los desplazamientos aquí: los lugares están en más de una región ({regions}). Revisa las coordenadas de los lugares.</value>
+  </data>
+  <data name="sbTravelAttribution" xml:space="preserve">
+    <value>Tiempos de desplazamiento © colaboradores de {name}</value>
+  </data>
+  <data name="sbManualTravelNoFit" xml:space="preserve">
+    <value>El desplazamiento de antes o de después no cabe.</value>
+  </data>
+  <data name="sbTravelReadFailed" xml:space="preserve">
+    <value>Ahora los desplazamientos no se ven al arrastrar. Al mover trabajo se calculan igualmente.</value>
+  </data>
+  <data name="sbEffTitle" xml:space="preserve">
+    <value>Uso del tiempo del turno</value>
+  </data>
+  <data name="sbEffService" xml:space="preserve">
+    <value>Servicio</value>
+  </data>
+  <data name="sbEffTravel" xml:space="preserve">
+    <value>Desplazamiento</value>
+  </data>
+  <data name="sbEffWaiting" xml:space="preserve">
+    <value>Espera</value>
+  </data>
+  <data name="sbEffBreaks" xml:space="preserve">
+    <value>Descansos</value>
+  </data>
+  <data name="sbEffUnused" xml:space="preserve">
+    <value>Sin usar</value>
+  </data>
+  <data name="sbEffPart" xml:space="preserve">
+    <value>{part}: {length} ({share})</value>
+  </data>
+  <data name="sbMarkConflict" xml:space="preserve">
+    <value>No permitido por tus reglas: {rule}</value>
+  </data>
+  <data name="sbMarkUnderWay" xml:space="preserve">
+    <value>En curso, se queda en su sitio</value>
+  </data>
+  <data name="sbRuleMissingTag" xml:space="preserve">
+    <value>Falta una etiqueta necesaria</value>
+  </data>
+  <data name="sbRuleTravelTooLong" xml:space="preserve">
+    <value>Desplazamiento demasiado largo</value>
+  </data>
+  <data name="sbRuleBreakOverlap" xml:space="preserve">
+    <value>Se solapa con un descanso</value>
+  </data>
+  <data name="sbRuleBreakDelayed" xml:space="preserve">
+    <value>Retrasa un descanso</value>
+  </data>
+  <data name="sbBreak" xml:space="preserve">
+    <value>Descanso</value>
+  </data>
+  <data name="sbBreakTimes" xml:space="preserve">
+    <value>{times} · {length}</value>
+  </data>
+  <data name="sbBreakAt" xml:space="preserve">
+    <value>Descanso {times}</value>
+  </data>
+  <data name="sbBreakCanMove" xml:space="preserve">
+    <value>Puede moverse entre {start} y {end}</value>
+  </data>
+  <data name="sbBreakNoRoom" xml:space="preserve">
+    <value>Sin espacio para el descanso de {length} entre {start} y {end}. Saca trabajo de ese horario o inicia la programación automática.</value>
+  </data>
+  <data name="sbBreakLateName" xml:space="preserve">
+    <value>Descanso tardío</value>
+  </data>
+  <data name="sbBreakLate" xml:space="preserve">
+    <value>Debería terminar a las {end} como tarde, pero el trabajo fijado ocupa ese horario.</value>
+  </data>
+  <data name="sbBreakLateAt" xml:space="preserve">
+    <value>Descanso tardío, {times}. Debería terminar a las {end} como tarde, pero el trabajo fijado ocupa ese horario.</value>
+  </data>
+  <data name="sbBreakSkippedName" xml:space="preserve">
+    <value>Descanso omitido</value>
+  </data>
+  <data name="sbBreakSkipped" xml:space="preserve">
+    <value>{work} se solapó con el descanso.</value>
+  </data>
+  <data name="sbBreakSkippedAt" xml:space="preserve">
+    <value>Descanso omitido, {times}. {work} se solapó con el descanso.</value>
+  </data>
+  <data name="sbDropNoBreakRoom" xml:space="preserve">
+    <value>No deja espacio para el descanso</value>
+  </data>
+  <data name="sbRunBreaksNoRoom" xml:space="preserve">
+    <value>Días sin espacio para un descanso</value>
+  </data>
+  <data name="sbRunBreaksNoRoomDay" xml:space="preserve">
+    <value>{name}, {date}</value>
+  </data>
+  <data name="sbRulePinnedTime" xml:space="preserve">
+    <value>Fuera de su hora fijada</value>
+  </data>
+  <data name="sbRulePinnedResource" xml:space="preserve">
+    <value>Asignación fijada cambiada</value>
+  </data>
+  <data name="sbRunConflictsUnread" xml:space="preserve">
+    <value>No se pudieron contar</value>
+  </data>
+  <data name="sbTravelNoFitShort" xml:space="preserve">
+    <value>{time} · no cabe</value>
+  </data>
+  <data name="sbLegendUnderWay" xml:space="preserve">
+    <value>En curso</value>
+  </data>
+  <data name="sbPlanChecking" xml:space="preserve">
+    <value>Comprobando tu plan…</value>
+  </data>
+  <data name="sbPlanFree" xml:space="preserve">
+    <value>Plan gratuito: con esta ejecución la programación automática llega a {count} de {free} {table} este mes.</value>
+  </data>
+  <data name="sbPlanOverFree" xml:space="preserve">
+    <value>Con esta ejecución la programación automática llegaría a {count} {table} este mes, y {free} son gratis. Inicia una prueba gratuita o suscríbete, o planifica menos {table} con «Qué {table}».</value>
+  </data>
+  <data name="sbPlanOverFreeUsed" xml:space="preserve">
+    <value>Con esta ejecución la programación automática llegaría a {count} {table} este mes, y {free} son gratis. Suscríbete, o planifica menos {table} con «Qué {table}».</value>
+  </data>
+  <data name="sbPlanTrial" xml:space="preserve">
+    <value>Prueba gratuita: sin límite de {table} hasta el {date}.</value>
+  </data>
+  <data name="sbPlanTrialEnded" xml:space="preserve">
+    <value>Tu prueba gratuita ha terminado.</value>
+  </data>
+  <data name="sbPlanPaid" xml:space="preserve">
+    <value>Suscrito. {Table} en la programación de este mes con esta ejecución: {count}.</value>
+  </data>
+  <data name="sbPlanPayment" xml:space="preserve">
+    <value>La programación automática está en pausa porque el último pago a Chrona no se completó.</value>
+  </data>
+  <data name="sbPlanCheckFailed" xml:space="preserve">
+    <value>Chrona no pudo comprobar tu plan, así que la ejecución no puede iniciarse. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbPlanTimedOut" xml:space="preserve">
+    <value>Chrona no respondió en {seconds} segundos, así que la ejecución no puede iniciarse. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbPlanNoAccount" xml:space="preserve">
+    <value>La programación automática necesita una cuenta de Chrona. Arrastrar y soltar funciona sin ella.</value>
+  </data>
+  <data name="sbPlanConnectHere" xml:space="preserve">
+    <value>Conecta Chrona en la configuración del planificador.</value>
+  </data>
+  <data name="sbPlanAskAdmin" xml:space="preserve">
+    <value>Pide a un administrador que conecte Chrona en la configuración del planificador.</value>
+  </data>
+  <data name="sbPlanOpenSettings" xml:space="preserve">
+    <value>Abrir configuración</value>
+  </data>
+  <data name="sbPlanPaused" xml:space="preserve">
+    <value>La programación automática está en pausa: ha programado {count} {table} este mes, y {free} son gratis.</value>
+  </data>
+  <data name="sbPlanPausedTrial" xml:space="preserve">
+    <value>Inicia una prueba gratuita o suscríbete para planificar más.</value>
+  </data>
+  <data name="sbPlanPausedSubscribe" xml:space="preserve">
+    <value>Suscríbete para planificar más.</value>
+  </data>
+  <data name="sbPlanTrialEnds" xml:space="preserve">
+    <value>Tu prueba gratuita termina en {days} días, el {date}.</value>
+  </data>
+  <data name="sbPlanTrialEndsTomorrow" xml:space="preserve">
+    <value>Tu prueba gratuita termina mañana.</value>
+  </data>
+  <data name="sbPlanTrialEndsToday" xml:space="preserve">
+    <value>Tu prueba gratuita termina hoy.</value>
+  </data>
+  <data name="sbPlanTrialKeep" xml:space="preserve">
+    <value>Suscríbete para mantener la programación automática con más de {free} {table}.</value>
+  </data>
+  <data name="sbPlanStartTrial" xml:space="preserve">
+    <value>Prueba gratis</value>
+  </data>
+  <data name="sbPlanSubscribe" xml:space="preserve">
+    <value>Suscribirse</value>
+  </data>
+  <data name="sbPlanBilling" xml:space="preserve">
+    <value>Plan y facturación</value>
+  </data>
+  <data name="sbPlanNoPortal" xml:space="preserve">
+    <value>«Plan y facturación» no se abre: no se pudo leer la dirección del portal Chrona.</value>
+  </data>
+  <data name="sbPlanNotOpened" xml:space="preserve">
+    <value>«Plan y facturación» no se abrió. Inténtalo de nuevo.</value>
+  </data>
+  <data name="sbMap" xml:space="preserve">
+    <value>Mapa</value>
+  </data>
+  <data name="sbMapClose" xml:space="preserve">
+    <value>Cerrar mapa</value>
+  </data>
+  <data name="sbMapFit" xml:space="preserve">
+    <value>Ajustar</value>
+  </data>
+  <data name="sbMapFitTip" xml:space="preserve">
+    <value>Ajustar a las rutas mostradas</value>
+  </data>
+  <data name="sbMapExpand" xml:space="preserve">
+    <value>Ampliar mapa</value>
+  </data>
+  <data name="sbMapRestore" xml:space="preserve">
+    <value>Restaurar mapa</value>
+  </data>
+  <data name="sbMapPrevDay" xml:space="preserve">
+    <value>Día anterior</value>
+  </data>
+  <data name="sbMapNextDay" xml:space="preserve">
+    <value>Día siguiente</value>
+  </data>
+  <data name="sbMapDayPick" xml:space="preserve">
+    <value>Elegir el día del mapa</value>
+  </data>
+  <data name="sbMapDayShow" xml:space="preserve">
+    <value>Mostrar {date} en el mapa</value>
+  </data>
+  <data name="sbMapDayRange" xml:space="preserve">
+    <value>El tablero muestra del {from} al {to}.</value>
+  </data>
+  <data name="sbMapDayHint" xml:space="preserve">
+    <value>El día con la chincheta está en el mapa. Haz clic en un día para cambiarlo.</value>
+  </data>
+  <data name="sbMapDayFirst" xml:space="preserve">
+    <value>El tablero empieza el {date}</value>
+  </data>
+  <data name="sbMapDayLast" xml:space="preserve">
+    <value>El tablero termina el {date}</value>
+  </data>
+  <data name="sbMapWheelHint" xml:space="preserve">
+    <value>Haz clic en el mapa para hacer zoom con la rueda.</value>
+  </data>
+  <data name="sbMapZoomIn" xml:space="preserve">
+    <value>Acercar</value>
+  </data>
+  <data name="sbMapZoomOut" xml:space="preserve">
+    <value>Alejar</value>
+  </data>
+  <data name="sbMapResize" xml:space="preserve">
+    <value>Cambiar el tamaño del mapa</value>
+  </data>
+  <data name="sbMapTipStop" xml:space="preserve">
+    <value>Parada {number} de {count} · {work} · {times} · {resource}</value>
+  </data>
+  <data name="sbMapStopOf" xml:space="preserve">
+    <value>Parada {number} de {count} · {resource}</value>
+  </data>
+  <data name="sbMapTripFrom" xml:space="preserve">
+    <value>{travel} desde la parada {number}</value>
+  </data>
+  <data name="sbMapTripFromStart" xml:space="preserve">
+    <value>{travel} desde el inicio</value>
+  </data>
+  <data name="sbMapTipStart" xml:space="preserve">
+    <value>{resource} · {stops}</value>
+  </data>
+  <data name="sbMapTipStartTravel" xml:space="preserve">
+    <value>{resource} · {stops} · {travel} de desplazamiento</value>
+  </data>
+  <data name="sbMapStart" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="sbMapEnd" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="sbMapStartEnd" xml:space="preserve">
+    <value>Inicio y fin</value>
+  </data>
+  <data name="sbMapFootRoutes" xml:space="preserve">
+    <value>{count} rutas</value>
+  </data>
+  <data name="sbMapFootRoute" xml:space="preserve">
+    <value>1 ruta</value>
+  </data>
+  <data name="sbMapFootStops" xml:space="preserve">
+    <value>{count} paradas</value>
+  </data>
+  <data name="sbMapFootStop" xml:space="preserve">
+    <value>1 parada</value>
+  </data>
+  <data name="sbMapFootUnscheduled" xml:space="preserve">
+    <value>{count} por programar</value>
+  </data>
+  <data name="sbMapFootNoLocation" xml:space="preserve">
+    <value>{count} sin lugar</value>
+  </data>
+  <data name="sbMapNotOnMap" xml:space="preserve">
+    <value>{work} no está en el mapa, así que {count} desplazamientos no se trazan.</value>
+  </data>
+  <data name="sbMapNotOnMapOne" xml:space="preserve">
+    <value>{work} no está en el mapa, así que 1 desplazamiento no se traza.</value>
+  </data>
+  <data name="sbMapNotOnMapAlone" xml:space="preserve">
+    <value>{work} no está en el mapa.</value>
+  </data>
+  <data name="sbMapFootNoLine" xml:space="preserve">
+    <value>{count} desplazamientos sin línea</value>
+  </data>
+  <data name="sbMapFootNoLineOne" xml:space="preserve">
+    <value>1 desplazamiento sin línea</value>
+  </data>
+  <data name="sbMapDrawing" xml:space="preserve">
+    <value>Trazando rutas…</value>
+  </data>
+  <data name="sbMapNoAccount" xml:space="preserve">
+    <value>Conecta este planificador a Chrona para ver las rutas por carretera.</value>
+  </data>
+  <data name="sbMapNotConnected" xml:space="preserve">
+    <value>Sin conexión con Chrona</value>
+  </data>
+  <data name="sbMapNotConnectedDetail" xml:space="preserve">
+    <value>Pide a un administrador que conecte este planificador a Chrona en la configuración del planificador. El tablero funciona sin el mapa.</value>
+  </data>
+  <data name="sbMapMixed" xml:space="preserve">
+    <value>La ruta de {resource} cruza regiones ({regions}), así que no se traza.</value>
+  </data>
+  <data name="sbMapNoRoad" xml:space="preserve">
+    <value>Ninguna carretera une las paradas de {resource} en este orden, así que la ruta no se traza.</value>
+  </data>
+  <data name="sbMapRoadsFailed" xml:space="preserve">
+    <value>No se pudieron trazar las carreteras de {count} rutas. Las paradas están numeradas en orden.</value>
+  </data>
+  <data name="sbMapRoadsFailedOne" xml:space="preserve">
+    <value>No se pudieron trazar las carreteras de 1 ruta. Las paradas están numeradas en orden.</value>
+  </data>
+  <data name="sbMapRoadsBusy" xml:space="preserve">
+    <value>El mapa está ocupado, así que algunas rutas aún no se han trazado. Inténtalo de nuevo en un minuto.</value>
+  </data>
+  <data name="sbMapRoadsStarting" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona aún se está iniciando, así que algunas rutas aún no se trazan. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="sbMapRoadsLimit" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona alcanzó su límite, así que algunas rutas no se trazan. Inténtalo de nuevo después de {time}.</value>
+  </data>
+  <data name="sbMapRoadsLimitSoon" xml:space="preserve">
+    <value>El servicio de desplazamientos de Chrona alcanzó su límite, así que algunas rutas no se trazan. Inténtalo de nuevo más tarde.</value>
+  </data>
+  <data name="sbMapRoadsUnreadable" xml:space="preserve">
+    <value>Las carreteras de {count} rutas llegaron ilegibles, así que no se trazan.</value>
+  </data>
+  <data name="sbMapRoadsUnreadableOne" xml:space="preserve">
+    <value>Las carreteras de 1 ruta llegaron ilegibles, así que no se traza.</value>
+  </data>
+  <data name="sbMapRoadsSlow" xml:space="preserve">
+    <value>Las carreteras de {count} rutas tardaron demasiado en llegar. Las paradas están numeradas en orden.</value>
+  </data>
+  <data name="sbMapRoadsSlowOne" xml:space="preserve">
+    <value>Las carreteras de 1 ruta tardaron demasiado en llegar. Las paradas están numeradas en orden.</value>
+  </data>
+  <data name="sbMapTipLeg" xml:space="preserve">
+    <value>Parada {from} a parada {to} · {resource}</value>
+  </data>
+  <data name="sbMapTipLegStart" xml:space="preserve">
+    <value>Inicio a parada {to} · {resource}</value>
+  </data>
+  <data name="sbMapTipLegEnd" xml:space="preserve">
+    <value>Parada {from} al fin · {resource}</value>
+  </data>
+  <data name="sbMapShowIt" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="sbMapLoading" xml:space="preserve">
+    <value>Cargando el mapa…</value>
+  </data>
+  <data name="sbMapEmpty" xml:space="preserve">
+    <value>Nada que mostrar el {date}</value>
+  </data>
+  <data name="sbMapEmptyDetail" xml:space="preserve">
+    <value>Este día no hay nada con lugar programado ni en espera.</value>
+  </data>
+  <data name="sbMapOutside" xml:space="preserve">
+    <value>Aquí no se trazan rutas: los lugares están fuera de las regiones cubiertas.</value>
+  </data>
+  <data name="sbMapUnreachable" xml:space="preserve">
+    <value>No se puede acceder al mapa</value>
+  </data>
+  <data name="sbMapUnreachableDetail" xml:space="preserve">
+    <value>Comprueba tu conexión y vuelve a intentarlo. El tablero funciona sin el mapa.</value>
+  </data>
+  <data name="sbMapBlocked" xml:space="preserve">
+    <value>Tu organización bloquea la dirección del mapa. Pide a un administrador que permita {host} en Power Platform.</value>
+  </data>
+  <data name="sbMapAttribution" xml:space="preserve">
+    <value>© colaboradores de {name}</value>
+  </data>
+  <data name="sbMapToSchedule" xml:space="preserve">
+    <value>Por programar</value>
+  </data>
+  <data name="sbMapAllRoutes" xml:space="preserve">
+    <value>Todas las rutas</value>
+  </data>
+  <data name="sbMapRoutesPicker" xml:space="preserve">
+    <value>Rutas mostradas</value>
+  </data>
+  <data name="sbMapRoutesFind" xml:space="preserve">
+    <value>Buscar un nombre</value>
+  </data>
+  <data name="sbMapRoutesNoMatch" xml:space="preserve">
+    <value>Ningún nombre coincide.</value>
+  </data>
+  <data name="sbMapRoutesSeveral" xml:space="preserve">
+    <value>Ctrl+clic en un nombre o una ruta para mantener varias.</value>
+  </data>
+  <data name="sbMapRoutesSeveralMac" xml:space="preserve">
+    <value>Cmd+clic en un nombre o una ruta para mantener varias.</value>
+  </data>
+  <data name="sbMapClearFocus" xml:space="preserve">
+    <value>Mostrar todas las rutas</value>
+  </data>
+  <data name="sbMapNoStopsOn" xml:space="preserve">
+    <value>Sin paradas el {date}</value>
+  </data>
+  <data name="sbMapFocusEmpty" xml:space="preserve">
+    <value>{resource} no tiene paradas el {date}</value>
+  </data>
+  <data name="sbMapOnlyRoute" xml:space="preserve">
+    <value>Solo esta ruta</value>
+  </data>
+  <data name="sbMapOnlyRoutes" xml:space="preserve">
+    <value>Solo estas rutas</value>
+  </data>
+  <data name="sbMapOnlyRouteNeeds" xml:space="preserve">
+    <value>Elige primero una ruta.</value>
+  </data>
+  <data name="sbMapHidden" xml:space="preserve">
+    <value>{count} rutas ocultas</value>
+  </data>
+  <data name="sbMapHiddenOne" xml:space="preserve">
+    <value>1 ruta oculta</value>
+  </data>
+  <data name="sbMapMenuFocus" xml:space="preserve">
+    <value>Destacar esta ruta</value>
+  </data>
+  <data name="sbMapMenuFit" xml:space="preserve">
+    <value>Ajustar a esta ruta</value>
+  </data>
+  <data name="sbMapFootOtherDays" xml:space="preserve">
+    <value>{count} en otros días</value>
+  </data>
+  <data name="sbMapOtherDaysTip" xml:space="preserve">
+    <value>Con fecha de otro día: en el mapa de ese día.</value>
+  </data>
+  <data name="sbMapKeys" xml:space="preserve">
+    <value>Intro para recorrer las paradas, Esc para salir.</value>
+  </data>
+  <data name="sbMapOnMap" xml:space="preserve">
+    <value>En el mapa</value>
+  </data>
+  <data name="sbMapBefore" xml:space="preserve">
+    <value>Antes</value>
+  </data>
+  <data name="sbMapProposed" xml:space="preserve">
+    <value>Propuesta</value>
+  </data>
+  <data name="sbMapBoth" xml:space="preserve">
+    <value>Ambos</value>
+  </data>
+  <data name="sbMapShowPicker" xml:space="preserve">
+    <value>Rutas en revisión</value>
+  </data>
+  <data name="sbMapMovedTo" xml:space="preserve">
+    <value>a {resource}</value>
+  </data>
+  <data name="sbMapMovedToDay" xml:space="preserve">
+    <value>a {resource}, {date}</value>
+  </data>
+  <data name="sbMapMovedFrom" xml:space="preserve">
+    <value>de {resource}</value>
+  </data>
+  <data name="sbMapMovedFromDay" xml:space="preserve">
+    <value>de {resource}, {date}</value>
+  </data>
+  <data name="sbMapBeforeTip" xml:space="preserve">
+    <value>Antes · {what}</value>
+  </data>
+  <data name="sbMapCompare" xml:space="preserve">
+    <value>Desplazamiento antes y en la propuesta</value>
+  </data>
+  <data name="sbMapCompareSide" xml:space="preserve">
+    <value>{travel} · {stops}</value>
+  </data>
+  <data name="sbMapNotWorkedOut" xml:space="preserve">
+    <value>Sin calcular</value>
+  </data>
+  <data name="sbMapBeforeUnknown" xml:space="preserve">
+    <value>Sin comparación: el desplazamiento antes de la ejecución no se calculó. Actualiza el desplazamiento antes de la próxima ejecución.</value>
+  </data>
+  <data name="sbMapProposedUnknown" xml:space="preserve">
+    <value>Sin comparación: el desplazamiento propuesto no está calculado del todo.</value>
+  </data>
+  <data name="sbMapSameTravel" xml:space="preserve">
+    <value>El mismo tiempo de desplazamiento</value>
+  </data>
+  <data name="sbMapLess" xml:space="preserve">
+    <value>{time} y {distance} menos de desplazamiento</value>
+  </data>
+  <data name="sbMapMore" xml:space="preserve">
+    <value>{time} y {distance} más de desplazamiento</value>
+  </data>
+  <data name="sbMapLessTime" xml:space="preserve">
+    <value>{time} menos de desplazamiento</value>
+  </data>
+  <data name="sbMapMoreTime" xml:space="preserve">
+    <value>{time} más de desplazamiento</value>
+  </data>
+  <data name="sbMapComparePick" xml:space="preserve">
+    <value>Elige una ruta para verla antes de la ejecución.</value>
+  </data>
+  <data name="sbMapNoCompareTrip" xml:space="preserve">
+    <value>Sin comparación: el desplazamiento a {work} no está calculado.</value>
+  </data>
+  <data name="sbMapNoCompareTrips" xml:space="preserve">
+    <value>Sin comparación: {count} desplazamientos no están calculados.</value>
+  </data>
+  <data name="sbMapNewRoute" xml:space="preserve">
+    <value>Ruta nueva: {travel}</value>
+  </data>
+</root>

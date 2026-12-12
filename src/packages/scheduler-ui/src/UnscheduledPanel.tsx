@@ -2,23 +2,23 @@ import { Tooltip } from "@fluentui/react-components";
 import * as React from "react";
 
 import { useBoardHourFormat } from "./boardLocale";
-import { formatClockRange } from "./clock";
+import { dayAndClockRange, formatClockRange } from "./clock";
 import { useDragController } from "./dragContext";
 import { useFullScreen } from "./fullScreen";
 import { VerticalSplitter } from "./Splitter";
 import { FlagGlyph } from "./FlagGlyph";
 import { NightGlyph } from "./NightGlyph";
-import { formatHoursMinutes } from "./hoverCard";
+import { listLengthText, type MinutesWords } from "./hoverCard";
 import { flagReasonText, type SchedulerStrings } from "./stringResources";
 import { UNGROUPED } from "./groupSets";
 import { useSchedulerStrings } from "./strings";
 import { tagPillStyle, type TagColorMap } from "./tagColors";
+import { eventFill } from "./viewConfig";
 import { beginAssignSession } from "./interactions";
 import { dateNamesFrom, formatDayLabel } from "./dateNames";
-import { useOpenShiftKind } from "./ShiftMark";
+import { ShiftMarkGlyph, useOpenShiftKind, useOpenWorkMarks } from "./ShiftMark";
 import { compareSameStart, isOpenOnCall, openKindOf } from "./solve";
 import { eventIntersectsWindow } from "./timelineLayout";
-import { clockMinutesBetween } from "./timeZone";
 import type { SchedulerUiEvent, TimeWindow } from "./types";
 
 export type UnscheduledFilter = "all" | "window";
@@ -44,6 +44,29 @@ export interface UnscheduledPanelProps {
   /** Maker-configured colors for skill/tag pills. */
   readonly tagColors?: TagColorMap;
   readonly title?: string;
+  /**
+   * A heading for the items that have a date and no group of their own, with their count, as "No date" heads the
+   * items without one: such as "With a date". Absent = such items have the heading they had before (none with no
+   * grouping set, Ungrouped with one).
+   */
+  readonly datedTitle?: string;
+  /**
+   * A host's own words for an item with no date yet, such as "Not scheduled": the heading of such items, each one's
+   * line and its spoken name. Absent = "No date" (strings.noDate), as before.
+   */
+  readonly undatedText?: string;
+  /** A host's own words for a length under an hour, such as "{minutes} min". Absent = "0 h 45 min", as before. */
+  readonly minutesLength?: string;
+  /**
+   * True = an item that carries a colour (SchedulerUiEvent.color) is filled with it, with text that reads on it, as
+   * its bar on the board is. Absent = no item is filled, as before.
+   */
+  readonly itemColors?: boolean;
+  /**
+   * The ids of the selected items: each such item shows as selected, with the board's selection ring, and says so to
+   * a screen reader. Absent = no item shows a selection, as before.
+   */
+  readonly selectedIds?: ReadonlySet<string>;
   /** Panel width in px; user-resizable when the callback is set. */
   readonly width?: number;
   /** Visible window, required for the "window" filter to apply. */
@@ -53,12 +76,14 @@ export interface UnscheduledPanelProps {
 const defaultPanelWidth = 200;
 /** The bucket key for rows with no dates; never a group name a host sends. */
 const UNDATED_GROUP = "chrona:undated";
+/** The bucket key for dated rows under a host's own heading (datedTitle); never a group name a host sends. */
+const DATED_GROUP = "chrona:dated";
 const panelMinWidth = 160;
 const panelMaxWidth = 480;
 
 /** The shift's length in the board's words (W2-P12), as the hover card writes it. */
-function formatDuration(event: SchedulerUiEvent, words: Pick<SchedulerStrings, "hoverHours" | "hoverHoursMinutes">): string {
-  return formatHoursMinutes(clockMinutesBetween(event.start, event.end), words);
+function formatDuration(event: SchedulerUiEvent, words: Pick<SchedulerStrings, "hoverHours" | "hoverHoursMinutes"> & MinutesWords): string {
+  return listLengthText(event, words);
 }
 
 /**
@@ -72,7 +97,13 @@ export function UnscheduledPanel(props: UnscheduledPanelProps): JSX.Element {
   const mountNode = useFullScreen()?.mountNode;
   const hourFormat = useBoardHourFormat();
   const kindOf = useOpenShiftKind();
+  // An extension's mark that asks to show on open work (ShiftMark.inOpenWork); none for every other mark.
+  const openMarkOf = useOpenWorkMarks();
   const formatTimeRange = (event: SchedulerUiEvent): string => formatClockRange(event.start, event.end, hourFormat);
+  // The weekday and month names are split from the bundle once for the panel, not for each item it lists.
+  const dateNames = React.useMemo(() => dateNamesFrom(strings), [strings]);
+  const sideListWhen = (event: SchedulerUiEvent): { readonly day: string; readonly range: string } =>
+    dayAndClockRange(formatDayLabel(event.start, dateNames), event.start, event.end, hourFormat);
   const {
     events,
     filter = "all",
@@ -81,9 +112,15 @@ export function UnscheduledPanel(props: UnscheduledPanelProps): JSX.Element {
     onWidthChange,
     tagColors,
     groupSet,
+    datedTitle,
+    undatedText,
+    minutesLength,
+    itemColors,
     title = strings.unscheduledTitle,
     width,
   } = props;
+  const noDate = undatedText ?? strings.noDate;
+  const lengthWords = minutesLength === undefined ? strings : { ...strings, hoverMinutes: minutesLength };
   const windowFilterActive = filter === "window" && props.window !== undefined;
   const visibleEvents = React.useMemo(
     () =>
@@ -126,11 +163,16 @@ export function UnscheduledPanel(props: UnscheduledPanelProps): JSX.Element {
     const order: (string | undefined)[] = [];
     const buckets = new Map<string | undefined, SchedulerUiEvent[]>();
     for (const event of visibleEvents) {
+      const own = groupSet ? event.groups?.[groupSet] : undefined;
       const key = event.undated
         ? UNDATED_GROUP
-        : groupSet
-          ? (event.groups?.[groupSet] ?? UNGROUPED)
-          : undefined;
+        : own !== undefined
+          ? own
+          : datedTitle !== undefined
+            ? DATED_GROUP
+            : groupSet
+              ? UNGROUPED
+              : undefined;
       const bucket = buckets.get(key);
       if (bucket) {
         bucket.push(event);
@@ -141,7 +183,7 @@ export function UnscheduledPanel(props: UnscheduledPanelProps): JSX.Element {
     }
     // Ungrouped trail the named groups; undated rows come last.
     const rank = (key: string | undefined): number =>
-      key === UNDATED_GROUP ? 2 : key === UNGROUPED ? 1 : 0;
+      key === UNDATED_GROUP ? 2 : key === UNGROUPED || key === DATED_GROUP ? 1 : 0;
     order.sort((first, second) => rank(first) - rank(second));
     // Shifts that start together: the ones that need cover first.
     const byStart = (first: SchedulerUiEvent, second: SchedulerUiEvent): number =>
@@ -150,13 +192,15 @@ export function UnscheduledPanel(props: UnscheduledPanelProps): JSX.Element {
       items: [...(buckets.get(name) ?? [])].sort(byStart),
       label:
         name === UNDATED_GROUP
-          ? strings.noDate
+          ? noDate
           : name === UNGROUPED
             ? strings.ungrouped
-            : name,
+            : name === DATED_GROUP
+              ? datedTitle
+              : name,
       name,
     }));
-  }, [visibleEvents, groupSet, strings.noDate, strings.ungrouped]);
+  }, [visibleEvents, groupSet, datedTitle, noDate, strings.ungrouped]);
 
   return (
     <div className="chrona-sched__unscheduled-wrap" ref={panelRef}>
@@ -241,16 +285,21 @@ export function UnscheduledPanel(props: UnscheduledPanelProps): JSX.Element {
         {group.items.map((event) => (
           <li key={event.id}>
             <button
-              aria-label={`${event.title}, ${event.undated ? strings.noDate : formatTimeRange(event)}, ${formatDuration(event, strings)}${event.night ? `, ${strings.nightShift}` : ""}${isOpenOnCall(event) ? `, ${strings.legendOnCall}` : openKindOf(event, kindOf) ? `, ${openKindOf(event, kindOf)?.label ?? ""}` : ""}`}
+              aria-label={`${event.title}, ${event.undated ? noDate : formatTimeRange(event)}${formatDuration(event, lengthWords) ? `, ${formatDuration(event, lengthWords)}` : ""}${event.night ? `, ${strings.nightShift}` : ""}${isOpenOnCall(event) ? `, ${strings.legendOnCall}` : openKindOf(event, kindOf) ? `, ${openKindOf(event, kindOf)?.label ?? ""}` : ""}${openMarkOf(event) ? `, ${openMarkOf(event)?.label ?? ""}` : ""}`}
               className={[
                 "chrona-sched__unscheduled-item",
                 drag.session?.sourceEvent?.id === event.id ? "chrona-sched__unscheduled-item--dragging" : "",
                 event.flag ? "chrona-sched__unscheduled-item--flagged" : "",
+                props.selectedIds?.has(event.id) ? "chrona-sched__unscheduled-item--selected" : "",
                 // F24 Repair mode: an open on-call shift is backup cover, neutral as on the board.
                 isOpenOnCall(event) ? "chrona-sched__unscheduled-item--on-call" : "",
                 openKindOf(event, kindOf) ? `chrona-sched__unscheduled-item--${openKindOf(event, kindOf)?.kind ?? ""}` : "",
               ].filter(Boolean).join(" ")}
               data-event-id={event.id}
+              {...(props.selectedIds ? { "aria-pressed": props.selectedIds.has(event.id) } : {})}
+              {...(itemColors === true && eventFill(event, undefined).background !== undefined
+                ? { "data-on-color": eventFill(event, undefined).color !== undefined ? "" : undefined, "data-tint": eventFill(event, undefined).borderLeftColor !== undefined ? "" : undefined, style: eventFill(event, undefined) }
+                : {})}
               onClick={(clickEvent) => {
                 const down = pointerDownRef.current;
                 if (
@@ -283,23 +332,34 @@ export function UnscheduledPanel(props: UnscheduledPanelProps): JSX.Element {
                   {event.night ? <NightGlyph title={strings.nightShift} /> : null}
                 </span>
                 <span className="chrona-sched__unscheduled-duration">
-                  {formatDuration(event, strings)}
+                  {formatDuration(event, lengthWords)}
                 </span>
               </span>
               {event.undated ? (
-                <span className="chrona-sched__unscheduled-time">{strings.noDate}</span>
+                <span className="chrona-sched__unscheduled-time">{noDate}</span>
               ) : (
                 <span className="chrona-sched__unscheduled-time">
-                  <span className="chrona-sched__unscheduled-date">
-                    {formatDayLabel(event.start, dateNamesFrom(strings))}
-                  </span>{" "}
-                  {formatTimeRange(event)}
+                  {/* The one break is between the day and the times: neither breaks inside (dayAndClockRange). */}
+                  <span className="chrona-sched__unscheduled-date">{sideListWhen(event).day}</span>{" "}
+                  {sideListWhen(event).range}
                 </span>
               )}
               {isOpenOnCall(event) ? (
                 <span className="chrona-sched__unscheduled-time">{strings.legendOnCall}</span>
               ) : openKindOf(event, kindOf) ? (
                 <span className="chrona-sched__unscheduled-time">{openKindOf(event, kindOf)?.label}</span>
+              ) : null}
+              {openMarkOf(event) ? (
+                <span
+                  className={openMarkOf(event)?.list?.muted === true ? "chrona-sched__unscheduled-mark chrona-sched__unscheduled-mark--muted" : "chrona-sched__unscheduled-mark"}
+                  data-testid="unscheduled-mark"
+                >
+                  <ShiftMarkGlyph mark={openMarkOf(event)} />
+                  <span>{openMarkOf(event)?.list?.text ?? openMarkOf(event)?.label}</span>
+                </span>
+              ) : null}
+              {openMarkOf(event)?.list?.more !== undefined ? (
+                <span className="chrona-sched__unscheduled-mark-more" data-testid="unscheduled-mark-more">{openMarkOf(event)?.list?.more}</span>
               ) : null}
               {event.requiredTags && event.requiredTags.length > 0 ? (
                 <span className="chrona-sched__unscheduled-tags">

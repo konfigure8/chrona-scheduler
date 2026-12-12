@@ -111,7 +111,40 @@ function inertWithoutStorage(): void {
   assertEqual(store.load(), undefined);
 }
 
+/** The planner's layout is kept for a host that saves one; a host that saves none loads none, as before. */
+function keepsALayoutOnlyForAHostThatSavesOne(): void {
+  const storage = fakeStorage();
+  const store = createPreferenceStore("scope", storage);
+  store.save({ slotMinutes: 30 });
+  assertEqual("layout" in (store.load() ?? {}), false);
+  assertEqual(storage.data.get("scope"), JSON.stringify({ slotMinutes: 30, v: 1 }));
+  store.save({ layout: "roster" });
+  assertEqual(store.load()?.layout, "roster");
+  assertEqual(store.load()?.slotMinutes, 30);
+  // A value that is no text is no layout.
+  const wrong = createPreferenceStore("scope", fakeStorage({ scope: JSON.stringify({ layout: 2, v: 1 }) }));
+  assertEqual(wrong.load()?.layout, undefined);
+}
+
+/** A host's header open or closed is kept; a blob saved before the field loads as before, with no headerOpen. */
+function keepsTheHeaderOpenOrClosed(): void {
+  const old = createPreferenceStore("scope", fakeStorage({ scope: JSON.stringify({ slotMinutes: 30, v: 1 }) }));
+  assertEqual("headerOpen" in (old.load() ?? {}), false);
+  assertEqual(old.load()?.slotMinutes, 30);
+  const storage = fakeStorage();
+  const store = createPreferenceStore("scope", storage);
+  store.save({ headerOpen: false });
+  assertEqual(store.load()?.headerOpen, false);
+  store.save({ headerOpen: true });
+  assertEqual(store.load()?.headerOpen, true);
+  // A value that is no boolean is no answer.
+  const wrong = createPreferenceStore("scope", fakeStorage({ scope: JSON.stringify({ headerOpen: "no", v: 1 }) }));
+  assertEqual(wrong.load()?.headerOpen, undefined);
+}
+
 roundTripsPreferences();
+keepsALayoutOnlyForAHostThatSavesOne();
+keepsTheHeaderOpenOrClosed();
 ignoresCorruptAndForeignPayloads();
 preservesUnknownKeysAcrossSaves();
 inertWithoutStorage();

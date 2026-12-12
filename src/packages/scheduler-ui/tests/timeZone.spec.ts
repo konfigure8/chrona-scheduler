@@ -11,6 +11,8 @@ import {
   resolveDisplayTimeZone,
   toDisplayZone,
   toOffsetZone,
+  WALL_CLOCK_MEMO_LIMIT,
+  wallClockMemoSize,
   zoneOffsetMinutes,
 } from "../src/timeZone";
 
@@ -209,9 +211,81 @@ function countsByTheSitesClock(): void {
 
 convertsInstantsToZoneWallClock();
 roundTripsThroughDisplayDates();
+/** The conversion as it was before the wall clock memo: a fresh formatter and no memo, for the memo's answers to match. */
+function uncachedWall(instant: Date, zone: string): number {
+  const parts = new Intl.DateTimeFormat("en-US", { day: "2-digit", hour: "2-digit", hour12: false, minute: "2-digit", month: "2-digit", second: "2-digit", timeZone: zone, year: "numeric" }).formatToParts(instant);
+  const read = (type: string): number => Number(parts.find((part) => part.type === type)?.value ?? 0);
+  return Date.UTC(read("year"), read("month") - 1, read("day"), read("hour") % 24, read("minute"), read("second"), instant.getMilliseconds());
+}
+function uncachedToDisplay(instant: Date, zone: string): Date {
+  const wall = new Date(uncachedWall(instant, zone));
+  return new Date(wall.getUTCFullYear(), wall.getUTCMonth(), wall.getUTCDate(), wall.getUTCHours(), wall.getUTCMinutes(), wall.getUTCSeconds(), instant.getMilliseconds());
+}
+function uncachedFromDisplay(display: Date, zone: string): Date {
+  const wallUtc = Date.UTC(display.getFullYear(), display.getMonth(), display.getDate(), display.getHours(), display.getMinutes(), display.getSeconds(), display.getMilliseconds());
+  const offsetAt = (candidate: number): number => uncachedWall(new Date(candidate), zone) - candidate;
+  let instant = wallUtc - offsetAt(wallUtc);
+  instant = wallUtc - offsetAt(instant);
+  return new Date(instant);
+}
+
+/**
+ * The wall clock memo (timeZone.ts) gives what the conversion gave without it, asked once (filling it) and again
+ * (reading it): both daylight saving edges in zones of different offsets and hemispheres, the repeated hour and the
+ * missing hour back to an instant, two zones on one board, a zone changed in place, and a memo full to its limit.
+ */
+function memoGivesTheUncachedAnswer(): void {
+  const check = (instant: Date, zone: string): void => {
+    for (let round = 0; round < 2; round += 1) {
+      assertEqual(toDisplayZone(instant, zone).getTime(), uncachedToDisplay(instant, zone).getTime());
+      assertEqual(zoneOffsetMinutes(instant, zone), Math.round((uncachedWall(instant, zone) - instant.getTime()) / 60000));
+    }
+  };
+  const back = (display: Date, zone: string): void => {
+    for (let round = 0; round < 2; round += 1) assertEqual(fromDisplayZone(display, zone).getTime(), uncachedFromDisplay(display, zone).getTime());
+  };
+  // Each edge, a minute before and at it, then every half hour across it: Berlin forward 29 March 01:00Z and back
+  // 25 October 01:00Z; Auckland back 5 April 2026 14:00Z and forward 27 September 14:00Z; New York 8 March and 1 November.
+  const edges: [string, string][] = [
+    ["Europe/Berlin", "2026-03-29T01:00:00Z"],
+    ["Europe/Berlin", "2026-10-25T01:00:00Z"],
+    ["Pacific/Auckland", "2026-04-04T14:00:00Z"],
+    ["Pacific/Auckland", "2026-09-26T14:00:00Z"],
+    ["America/New_York", "2026-03-08T07:00:00Z"],
+    ["America/New_York", "2026-11-01T06:00:00Z"],
+  ];
+  for (const [zone, at] of edges) {
+    const edge = Date.parse(at);
+    check(new Date(edge - 60_000), zone);
+    for (let step = -6; step <= 6; step += 1) check(new Date(edge + step * 30 * 60_000), zone);
+  }
+  // Back to an instant, every half hour of the edge days' wall clock: the missing hour (02:00-03:00 in Berlin on 29 March,
+  // in Auckland on 27 September) and the repeated hour (02:00-03:00 in Berlin on 25 October, in Auckland on 5 April).
+  for (const [zone, year, month, day] of [
+    ["Europe/Berlin", 2026, 2, 29],
+    ["Europe/Berlin", 2026, 9, 25],
+    ["Pacific/Auckland", 2026, 8, 27],
+    ["Pacific/Auckland", 2026, 3, 5],
+  ] as const) {
+    for (let half = 0; half < 48; half += 1) back(new Date(year, month, day, Math.floor(half / 2), (half % 2) * 30), zone);
+  }
+  // Two zones on one board, asked in turn for the same instants, and a zone changed in place: each reads its own entry.
+  const instant = new Date("2026-10-25T00:30:00Z");
+  for (const zone of ["Europe/Berlin", "Pacific/Auckland", "Europe/Berlin", "America/New_York", "Pacific/Auckland"]) check(instant, zone);
+  assertEqual(toDisplayZone(instant, "Europe/Berlin").getHours(), 2);
+  assertEqual(toDisplayZone(instant, "Pacific/Auckland").getHours(), 13);
+  // Full: it holds its limit and no more, and an instant it let go of gives the same answer again.
+  const start = Date.parse("2027-01-01T00:00:00Z");
+  for (let minute = 0; minute < WALL_CLOCK_MEMO_LIMIT + 500; minute += 1) toDisplayZone(new Date(start + minute * 60_000), "Europe/Berlin");
+  assertEqual(wallClockMemoSize(), WALL_CLOCK_MEMO_LIMIT);
+  check(new Date(start), "Europe/Berlin");
+  check(new Date(edges[0] ? Date.parse(edges[0][1]) : start), "Europe/Berlin");
+}
+
 resolvesOneZoneWithHonestFallbacks();
 normalizesIdsAndLabels();
 convertsWithHostOffsets();
 countsByTheSitesClock();
+memoGivesTheUncachedAnswer();
 
 console.log("timeZone tests passed");

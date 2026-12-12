@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="Chrona" constructor="SchedulerSettings" version="2.0.6156" display-name-key="Ctl_SchedulerSettings" description-key="Ctl_SchedulerSettings_Desc" control-type="virtual">
+    <!--
+      Scheduler settings on a scheduler's settings form (chr_chronaschedulercalendar):
+      every setting of a scheduler in one surface, with Chrona Data Wrangler
+      inside it, where a builder maps their own Dataverse tables. The board's
+      gear opens the form as a dialog. The surface is the package
+      @chrona/scheduler-settings over @chrona/data-wrangler; this control
+      gives it the form's record, the user's language, the host's theme, one
+      read and one update of the scheduler's row through the control's Web
+      API, and the calls of the four setup actions (chr_AdapterDescribe,
+      chr_AdapterSaveDraft, chr_AdapterCheckDraft, chr_AdapterActivate) on
+      the environment's own Web API. No external services: it installs as a
+      non-premium control.
+
+      A code component on a form is bound to a column. This one is bound
+      to the scheduler's setup column and never writes it: the setup
+      actions own that column. The form hides the cell's label.
+    -->
+    <external-service-usage enabled="false">
+    </external-service-usage>
+    <property name="setup" display-name-key="Prop_Setup" description-key="Prop_Setup_Desc" of-type="Multiple" usage="bound" required="true" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/SchedulerSettings.1033.resx" version="1.0.0" />
+      <resx path="strings/SchedulerSettings.1031.resx" version="1.0.0" />
+      <resx path="strings/SchedulerSettings.1036.resx" version="1.0.0" />
+      <resx path="strings/SchedulerSettings.3082.resx" version="1.0.0" />
+      <resx path="strings/SchedulerSettings.2070.resx" version="1.0.0" />
+      <resx path="strings/SchedulerSettings.1046.resx" version="1.0.0" />
+      <resx path="strings/SchedulerSettings.1043.resx" version="1.0.0" />
+      <resx path="strings/SchedulerSettings.1040.resx" version="1.0.0" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+      <uses-feature name="Utility" required="false" />
+    </feature-usage>
+  </control>
+</manifest>

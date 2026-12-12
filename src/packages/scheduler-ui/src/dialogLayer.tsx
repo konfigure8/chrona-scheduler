@@ -143,6 +143,11 @@ function lockScroll(doc: Document): () => void {
 }
 
 export interface DialogLayerProps {
+  /**
+   * The app shows a dialog of its own, opened from this one (a record's form): the layer steps aside, hidden, until
+   * that dialog closes. The app's dialogs carry no layer of their own and would open under this one.
+   */
+  readonly aside?: boolean;
   readonly children: React.ReactNode;
   /** A click on the scrim, where the dialog closes on one (never an alert dialog, as in Fluent). */
   readonly onClick?: React.MouseEventHandler<HTMLDivElement>;
@@ -240,7 +245,8 @@ export function DialogLayer(props: DialogLayerProps): JSX.Element {
   return (
     <Portal mountNode={fullScreen?.board}>
       <div
-        className={`chrona-sched chrona-sched__dialog-layer${follows ? " chrona-sched__dialog-layer--follows" : ""}`}
+        className={`chrona-sched chrona-sched__dialog-layer${follows ? " chrona-sched__dialog-layer--follows" : ""}${props.aside ? " chrona-sched__dialog-layer--aside" : ""}`}
+        data-aside={props.aside ? "true" : undefined}
         lang={look.lang}
         onKeyDown={onKeyDown}
         ref={layer}

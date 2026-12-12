@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Button, Switch } from "@fluentui/react-components";
+import { Button, Portal, Switch } from "@fluentui/react-components";
 import {
   ChevronDown20Regular,
   ChevronUp20Regular,
@@ -24,19 +24,45 @@ import type { SolveCapability } from "./capabilities";
 import { formatCapabilityList } from "./capabilityText";
 import { groupSetNames } from "./groupSets";
 import { drawnRangeTarget } from "./resourceGrouping";
-import { ContextMenu, type ContextMenuItem } from "./ContextMenu";
+import { ContextMenu, type ContextMenuItem, dressMenuItem, EVENT_MENU_ACTIONS, type EventMenuAction, type EventMenuDress } from "./ContextMenu";
 import type { RowDecoration } from "./decorations";
 import { dateNamesFrom, formatDateLabel, formatDayTimeLabel } from "./dateNames";
 import { planUsageUrl, type EntitlementDisplay } from "./entitlement";
 import { DragProvider, useDragController } from "./dragContext";
+import { useKeptSame, useLatestHandler, useSlotAnswer } from "./steadyBoard";
 import {
   BoardExtensionProvider,
+  BoardViewActionsProvider,
   useBoardExtension,
   type BoardExtension,
   type BoardState,
+  type BoardViewActions,
 } from "./extension";
+import { menuSubject, scrollIntoSight, scrollToDay } from "./viewActions";
 import { BoardEventDialog, type DraftEventInput } from "./EventDialog";
-import { EventHoverCard, type HoverAnchorRect } from "./EventHoverCard";
+import { EventHoverCard, hoverCardKey, hoverEntriesLink, ResourceHoverCard, type HoverAnchorRect, type HoverCardGrows, type ResourceCard } from "./EventHoverCard";
+import { HoverWaits } from "./hoverWaits";
+import { ownTargetCell, PencilButton, pencilPlace, type PencilPlace, type RecordPencil } from "./RecordPencil";
+
+/**
+ * The free width at the right end of a bar, past what it shows (its name, its marks, its times): what the pencil may
+ * take without covering any of it. Undefined for a side-list item, whose first line makes room for the pencil itself
+ * (styles.css), and for an element that is no button.
+ */
+function roomAtEnd(element: HTMLElement): number | undefined {
+  if (element.tagName !== "BUTTON" || element.classList.contains("chrona-sched__unscheduled-item")) {
+    return undefined;
+  }
+  const box = element.getBoundingClientRect();
+  let end = box.left;
+  for (const child of Array.from(element.children)) {
+    const rect = child.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      end = Math.max(end, rect.right);
+    }
+  }
+  return box.right - end;
+}
 import { buildRosterDays, rosterCellTarget, type RosterCell } from "./rosterLayout";
 import { BoardLookProvider, DialogLayer, type BoardLook } from "./dialogLayer";
 import { FullScreenProvider, useFullScreen, useFullScreenRoot } from "./fullScreen";
@@ -47,6 +73,7 @@ import {
 import {
   isDeleteLocked,
   isPinned,
+  isTimeLocked,
   showsPin,
 } from "./locks";
 import { MonthView } from "./MonthView";
@@ -62,6 +89,7 @@ import {
   diffProposal,
   isGhostEvent,
   isOpenRequired,
+  logUncountedMustBreak,
   mustRowMatches,
   openOnCallAfter,
   openShiftsAfter,
@@ -71,6 +99,7 @@ import {
   withoutApproved,
   proposalMustRules,
   proposalScore,
+  reviewMustWord,
   type AppliedOutcome,
   type MustRow,
   type ProposalChange,
@@ -115,7 +144,10 @@ import {
 } from "./UnscheduledPanel";
 import { DayColumnsView, TopDownView } from "./VerticalViews";
 import type { HourFormat } from "./timeAxis";
-import { allowVerdict, boardEditing, hoverCardKeeps, type DragResult, type ValidateChange } from "./interactions";
+import { allowVerdict, boardEditing, hoverCardKeeps, itemOpensRecord, resourceOpens, type DragResult, type OnDragAim, type ValidateChange } from "./interactions";
+import type { OnRowsInView } from "./rowVirtualization";
+import { type RowsFollow, useRowsFollow } from "./rowsFollow";
+import { ResourceOpenProvider } from "./resourceOpen";
 import type { RulePolicy } from "./scheduleRules";
 import {
   drawsOneDay,
@@ -259,13 +291,19 @@ export interface SchedulerSurfaceProps {
    */
   readonly lockReason?: string;
   readonly events: readonly SchedulerUiEvent[];
-  readonly hourFormat?: HourFormat;
+  /** The board's hour format for every time it writes, as the host resolves it (resolveHourFormat). */
+  readonly hourFormat: HourFormat;
   /**
    * Hour of day time-axis views open scrolled to (e.g. the working-day
    * start), re-applied on navigation. Defaults to just before the
    * earliest visible event.
    */
   readonly initialScrollHour?: number;
+  /**
+   * The moment the timeline opens scrolled to when it is in the dates shown (ChronaTimelineProps.initialScrollDate).
+   * Absent = the working-day rule on the first day shown, as before.
+   */
+  readonly initialScrollDate?: Date;
   /** Active time interval driving the window span and navigation step. */
   readonly interval?: SchedulerTimeScale;
   /** Intervals offered by the toolbar switcher. */
@@ -312,10 +350,166 @@ export interface SchedulerSurfaceProps {
   /** Group move in one host transaction; falls back to onEventChange. */
   readonly onEventsChange?: (changes: readonly TimelineChange[]) => void;
   readonly onEventClick?: (event: SchedulerUiEvent) => void;
+  /**
+   * True = a board that is not editable still takes a click on a bar as a pick: the timeline selects it
+   * (onSelectionChange), and the timeline and the top-down layout report it (onEventClick), as on a board that can be
+   * edited; nothing can be dragged. For a host whose own actions work on the picked item while the board is read-only
+   * (a plan in review on a scheduler's record). Absent = a read-only board's bars take no click, as before.
+   */
+  readonly pickReadOnly?: boolean;
+  /**
+   * Why a read-only board takes no drag, for a host that says it (a plan in review on a scheduler's record): each bar
+   * of the timeline and the top-down layout carries it as its title and shows the not-allowed cursor. Absent = the
+   * bars carry no title, as before.
+   */
+  readonly readOnlyNote?: string;
+  /**
+   * How the host dresses a work item's menu: a Fluent icon for each action, and the actions that start a group of
+   * their own (ContextMenu.tsx, EventMenuDress). Absent = the menu is exactly as before.
+   */
+  readonly eventMenu?: EventMenuDress;
   readonly onOpenEvent?: (event: SchedulerUiEvent) => void;
   /** F28: the host opens the record's own form (the platform's open-item
    * method); rendered as "Open record" ahead of Chrona's own Open. */
   readonly onOpenRecord?: (event: SchedulerUiEvent) => void;
+  /**
+   * With onOpenRecord: a double-click on an item, and Enter on a focused one, open the record's own form instead of
+   * the board's dialog (the board on a scheduler's record, Matt 2026-11-17). The menu keeps both. Absent = the
+   * board's dialog, as before.
+   */
+  readonly openRecordOnDoubleClick?: boolean;
+  /**
+   * The host opens a resource's own record. With it, a double-click on a resource's name, and Enter on the focused
+   * name, open the record; the name takes focus. Absent = a name is no control, as before.
+   */
+  readonly onOpenResource?: (resource: SchedulerResource) => void;
+  /**
+   * The host's open work (unscheduledEvents, undatedEvents) shows in every layout: the top-down layout draws an open
+   * column first, named as the roster's open row and held by unassignedResourceId, and the roster keeps the side
+   * list. Absent = the top-down layout has no open column and the roster no side list, as before.
+   */
+  readonly openWorkInEveryLayout?: boolean;
+  /**
+   * The host's open work (unscheduledEvents, undatedEvents) shows in the side list alone, in every layout: the
+   * timeline and the roster draw no open row, the top-down layout no open column, and each layout keeps the side
+   * list. Absent = each layout draws its open work as before.
+   */
+  readonly openWorkInSideListOnly?: boolean;
+  /**
+   * An item with no date yet, in the side list, gets the hover card every other item gets; its Times row says it has
+   * no date. Absent = such an item has no hover card, as before.
+   */
+  readonly hoverUndated?: boolean;
+  /**
+   * True = an item of the side list that carries a colour (SchedulerUiEvent.color) is filled with it, as its bar on
+   * the board is. Absent = the side list fills no item, as before.
+   */
+  readonly colorOpenWork?: boolean;
+  /**
+   * A pencil that opens a record (Matt 2026-11-17). With it, the resource's name cell, the bar or the side-list item
+   * the pointer is over or the focus is on shows a pencil in its top right corner: a click opens the resource's record
+   * (onOpenResource) or the item's (onOpenRecord). On an item too narrow for it, the pencil is in the item's hover
+   * card. Absent = no pencil, and the board draws and listens as before.
+   */
+  readonly recordPencil?: RecordPencil;
+  /**
+   * A hover card for a resource, on its name cell in every layout: the frame and the style of an item's hover card,
+   * with the resource's name and what the host says here. It holds no pencil: the name cell always has one.
+   * Undefined for a resource = no card for it. Absent = a resource has no hover card, as before.
+   */
+  readonly resourceCard?: (resource: SchedulerResource) => ResourceCard | undefined;
+  /**
+   * The hover card also shows for the item or the resource the keyboard's focus is on, and leaves with the focus.
+   * A card that holds a button comes straight after its item in the Tab order (hoverCardKey): Tab on the item goes
+   * to the card's first button, Shift+Tab there goes back, Esc closes the card and gives the focus back to the item,
+   * and the card stays while the focus is inside it. A button of the card pressed by the keyboard gives the focus
+   * back to the item. Absent = the card follows the pointer alone, as before.
+   */
+  readonly hoverOnFocus?: boolean;
+  /**
+   * How an item's hover card is drawn: "sections" = as a resource's card is, with a tinted head, the mark as a
+   * message bar and each row under its icon and heading. Such a card is never cut off at the board's edge: where it
+   * fits neither above nor below its item it stands beside it, and scrolls inside itself where it is taller than the
+   * board. Absent = the card as before.
+   */
+  readonly cardDesign?: "sections";
+  /**
+   * A heading for the side list's items that have a date, with their count (UnscheduledPanelProps.datedTitle).
+   * Absent = they have the heading they had before.
+   */
+  readonly unscheduledDatedTitle?: string;
+  /**
+   * A host's own words for an item with no date yet, such as "Not scheduled": the side list's heading and line for
+   * such items (UnscheduledPanelProps.undatedText) and the hover card's Times row (hoverUndated). Absent = "No date".
+   */
+  readonly unscheduledUndatedText?: string;
+  /**
+   * The host's own words for a length under an hour, such as "{minutes} min", in the side list and the hover card.
+   * Absent = such a length is written with its hours, "0 h 45 min", as before.
+   */
+  readonly minutesLength?: string;
+  /**
+   * The timeline names the neighbouring day at each edge of its day strip where more days lie beyond it
+   * (ChronaTimelineProps.edgeDays). Absent = the strip names the days in view alone, as before.
+   */
+  readonly timelineEdgeDays?: boolean;
+  /**
+   * A bar of the timeline shows its times whole or not at all (ChronaTimelineProps.wholeBarTimes). Absent = a bar too
+   * narrow for its times cuts them at its edge, as before.
+   */
+  readonly wholeBarTimes?: boolean;
+  /**
+   * A drop preview's label on the timeline sits in free space, never over a bar of its lane
+   * (ChronaTimelineProps.previewLabelInFreeSpace), and top-down's floats beside its column, whole
+   * (TopDownViewProps.previewLabelInFreeSpace). Absent = the timeline's goes on the side away from the nearer edge and
+   * top-down's sits inside the preview, as before.
+   */
+  readonly previewLabelInFreeSpace?: boolean;
+  /**
+   * The Roster layout takes a drop from the work list, with the timeline's checks, mark, reason and save
+   * (ChronaRosterProps.takesWorkListDrops). Absent = it takes none, as before.
+   */
+  readonly rosterTakesWorkListDrops?: boolean;
+  /**
+   * The board's day start, in minutes from midnight (a host's working day's start): with rosterTakesWorkListDrops, the
+   * Roster grid's start time dialog looks for the time it opens with from there (gridTime.ts, fitsOfDay). Absent =
+   * from midnight.
+   */
+  readonly dayStartMinutes?: number;
+  /**
+   * A click on a dated side-list item scrolls the timeline to its start with one labelled column at the zoom in view
+   * before it, never before the window's start (ChronaTimelineProps.scrollLeadsIn). Absent = 48 px, as before.
+   */
+  readonly listClickLeadsIn?: boolean;
+  /**
+   * As a dated side-list item's drag starts, the timeline scrolls its start into view with listClickLeadsIn's lead-in
+   * when it lies outside what is seen (ChronaTimelineProps.revealsListDrag). Absent = the view stays put, as before.
+   */
+  readonly timelineRevealsListDrag?: boolean;
+  /**
+   * A side-list card's long title wraps clear of its length, which stays whole on its line (ui-gate round 5, finding 2:
+   * German titles ran into it). Absent = the card's head as before.
+   */
+  readonly listCardsWrapTitle?: boolean;
+  /**
+   * True = a selected item (selectedEventIds) shows the selection ring a selected bar of the timeline has wherever it
+   * is drawn: a chip of the Roster grid, an item of the Top-down layout, an item of the side list. For a host whose
+   * items are selected from elsewhere, such as a map beside the view. Absent = only the timeline's bars show a
+   * selection, as before.
+   */
+  readonly selectionShowsEverywhere?: boolean;
+  /**
+   * True = no hover card opens while a mouse button is held, so none covers a drop target in any view mode (a cell's
+   * drag in the roster, top-down and month views is not the timeline's drag session); pressing outside a card closes
+   * the card that is open or waiting. Absent = only the timeline's drag session holds hover cards back, as before.
+   */
+  readonly noHoverWhilePressed?: boolean;
+  /**
+   * Spans the top-down view draws in each resource's column under its work, as the timeline draws `decorations` on a
+   * row: a host passes what a drag shades (non-working time, the resources that can't take the work). Absent = the
+   * top-down view draws none, as before.
+   */
+  readonly topDownDecorations?: readonly RowDecoration[];
   /** F28: host menu items that arrive later (the app's own record
    * commands); appended to the open menu when they resolve. */
   readonly loadContextMenuItems?: (
@@ -422,7 +616,21 @@ export interface SchedulerSurfaceProps {
   readonly undatedEvents?: readonly SchedulerUiEvent[];
   /** Panel scope: every open item or only those in the visible window. */
   readonly unscheduledFilter?: UnscheduledFilter;
+  /** Told the target a drag is aimed at as it changes, before any check of it (interactions.ts, OnDragAim). */
+  readonly onDragAim?: OnDragAim;
+  /** Timeline: told the resources of the rows drawn whenever they change (rowVirtualization.ts, OnRowsInView). The other layouts draw every row and tell nothing. */
+  readonly onRowsInView?: OnRowsInView;
+  /**
+   * A host that scrolls the board's rows itself (rowsFollow.ts): the view draws no scrollbar up and down and takes its
+   * rows' offset from the host. Absent = the view scrolls inside the board, as before.
+   */
+  readonly rowsFollow?: RowsFollow;
   readonly validateChange?: ValidateChange;
+  /**
+   * The check a drag and its drop use, where the host says more on a drag than in a dialog (how a blocked drop is taken
+   * anyway, say). Absent = validateChange. The dialogs and the why-not check use validateChange.
+   */
+  readonly validateDrop?: ValidateChange;
   readonly view: SchedulerViewKind;
   readonly window: TimeWindow;
 }
@@ -447,6 +655,32 @@ interface HoverState {
   readonly anchor: HoverAnchorRect;
   readonly bounds: { readonly height: number; readonly width: number };
   readonly event: SchedulerUiEvent;
+  /** The item is too narrow for the pencil (recordPencil): its card holds it. */
+  readonly pencilInCard?: boolean;
+}
+
+/** A resource's hover card (resourceCard): where it is anchored and whose it is. */
+interface ResourceHoverState {
+  readonly anchor: HoverAnchorRect;
+  readonly bounds: { readonly height: number; readonly width: number };
+  readonly resource: SchedulerResource;
+  /** "under" a column's head, "after" a row's name cell: where the card can grow without leaving the pointer. */
+  readonly grows: HoverCardGrows;
+}
+
+/** What the pointer is over or the focus is on: an item, or a resource's name cell. */
+type HoverSubject =
+  | { readonly element: HTMLElement; readonly event: SchedulerUiEvent; readonly resource?: undefined }
+  | { readonly element: HTMLElement; readonly event?: undefined; readonly resource: SchedulerResource };
+
+const subjectKey = (subject: HoverSubject | undefined): string | undefined =>
+  subject === undefined ? undefined : subject.event ? `e:${subject.event.id}` : `r:${subject.resource.id}`;
+
+/** Where the pencil (recordPencil) is drawn: the subject it opens, the element that holds it and its place there. */
+interface PencilState {
+  readonly subject: HoverSubject;
+  readonly container: HTMLElement;
+  readonly place: PencilPlace;
 }
 
 const hoverDelayMs = 250;
@@ -458,6 +692,8 @@ const verticalSlotHeightPx = 24;
 function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
   const strings = useSchedulerStrings();
   const drag = useDragController();
+  // The layouts check drags with it; the dialogs and the why-not check keep validateChange.
+  const dragCheck = props.validateDrop ?? props.validateChange;
   /*
    * Full screen hides the page, so the board leaves it before the
    * host opens a record, its settings or an app command's dialog.
@@ -531,9 +767,10 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
   const pxPerHourVertical =
     verticalSlotHeightPx * (60 / effectiveSlotMinutes);
   const wrapperRef = React.useRef<HTMLDivElement | null>(null);
-  const hoverTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(
-    null,
-  );
+  // The hover cards' two waits: before a card opens, and before one with something to click closes (hoverWaits.ts).
+  const hoverWaitsRef = React.useRef<HoverWaits>();
+  hoverWaitsRef.current ??= new HoverWaits();
+  const hoverWaits = hoverWaitsRef.current;
   const [menu, setMenu] = React.useState<MenuState | undefined>();
   // A person's menu, from their name: the extension's items only.
   const [personMenu, setPersonMenu] = React.useState<
@@ -570,6 +807,13 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
   >(undefined);
   const [draftRange, setDraftRange] = React.useState<DragResult | undefined>();
   const [hover, setHover] = React.useState<HoverState | undefined>();
+  const [resourceHover, setResourceHover] = React.useState<ResourceHoverState | undefined>();
+  const [pencilAt, setPencilAt] = React.useState<PencilState | undefined>();
+  // The item the open hover card belongs to (a bar, a side-list item, a resource's name cell): where the keyboard's
+  // focus goes back to from the card.
+  const hoverElementRef = React.useRef<HTMLElement | undefined>(undefined);
+  // What the focus is on, for the pencil: it shows there while the pointer is on nothing.
+  const focusSubjectRef = React.useRef<HoverSubject | undefined>(undefined);
   const [scrollRequest, setScrollRequest] = React.useState<
     { readonly date: Date; readonly nonce: number } | undefined
   >();
@@ -782,6 +1026,13 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
     reviewOptions,
     reviewPeriod,
   ]);
+  // The Must guard's cause, once per proposal (AGENTS.md 0.1).
+  const uncountedLogged = React.useRef(new Set<string>());
+  React.useEffect(() => {
+    if (props.proposal) {
+      logUncountedMustBreak(props.proposal, mustReport, uncountedLogged.current);
+    }
+  }, [mustReport, props.proposal]);
   const unchecked = React.useMemo(
     () =>
       review && proposalChanges
@@ -906,6 +1157,8 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
    * fold cannot flicker.
    */
   const layoutRef = React.useRef<HTMLDivElement | null>(null);
+  // Full screen the board is the whole screen and no host scrolls it: the view scrolls its rows itself meanwhile.
+  useRowsFollow(layoutRef, fullScreenActive ? undefined : props.rowsFollow);
   const changesTabRef = React.useRef<HTMLButtonElement | null>(null);
   // The review's scorecard folds under its chevron; the summary line stays.
   const [scorecardOpenLocal, setScorecardOpenLocal] = React.useState(true);
@@ -1123,7 +1376,8 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
       : retryingRead && solveStatus === "queued"
         ? { busy: true, message: lastReadFailure }
         : undefined;
-  const solveProgress: SolveProgress | undefined = solving
+  // Kept while it holds the same (steadyBoard.ts), so the board state below is too.
+  const solveProgress: SolveProgress | undefined = useKeptSame(solving
     ? {
         label: stopping
           ? strings.solveStopping
@@ -1136,7 +1390,7 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
         seconds: solveSeconds,
         stopping,
       }
-    : undefined;
+    : undefined);
   const reducedMotion = usePrefersReducedMotion();
   // The live scorecard (F41) counts the roster drawn: the best so far, or today's before the first.
   const liveFigures = React.useMemo(() => {
@@ -1395,7 +1649,8 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
     }
   }, [stoppedRunId]);
   const extension = useBoardExtension();
-  const boardState: BoardState = {
+  // The same object while every part of it is (steadyBoard.ts): the slots' answers made from it are kept with it.
+  const boardState: BoardState = useKeptSame<BoardState>({
     anchor: props.anchor,
     canEdit,
     events: boardEvents,
@@ -1409,11 +1664,22 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
     unscheduled: boardUnscheduled,
     view: props.view,
     window: props.window,
-  };
+  });
   // An extension's header takes the place of the period bar and the Optimize entry.
   const header = extension?.header?.(boardState);
   const extensionNotice = extension?.notice?.(boardState);
   const extensionPanel = extension?.sidePanel?.(boardState, { onCollapse: collapseSide });
+  // A panel beside the view (the board's map). A host that gives the slot gets the view in a slot of its own, so the
+  // view stays mounted, and keeps its scroll position, while the panel has its place.
+  const viewPanel = extension?.viewPanel?.(boardState);
+  const viewSlotRef = React.useRef<HTMLDivElement | null>(null);
+  const viewAway = viewPanel?.expanded === true;
+  // The view's size as it was drawn last, held while it is away: its scrollers keep their offsets.
+  const viewSizeRef = React.useRef<{ readonly width: number; readonly height: number } | undefined>(undefined);
+  if (!viewAway) {
+    const box = viewSlotRef.current?.getBoundingClientRect();
+    viewSizeRef.current = box && box.width > 0 ? { height: box.height, width: box.width } : viewSizeRef.current;
+  }
   const hasHeader = header !== undefined && header !== null && header !== false;
   /*
    * Every delete path (menu, keyboard, dialog, group) funnels through
@@ -1631,31 +1897,44 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
   };
 
   // A hover card whose mark offers an action stays a moment after the pointer leaves the shift, so it can reach the card.
-  const hoverKeepRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  const keepHover = React.useCallback((): void => {
-    if (hoverKeepRef.current) {
-      clearTimeout(hoverKeepRef.current);
-      hoverKeepRef.current = null;
-    }
-  }, []);
+  const keepHover = React.useCallback((): void => hoverWaits.keep(), [hoverWaits]);
   const clearHover = React.useCallback((): void => {
-    if (hoverTimerRef.current) {
-      clearTimeout(hoverTimerRef.current);
-      hoverTimerRef.current = null;
-    }
-    keepHover();
+    hoverWaits.clear();
     setHover(undefined);
-  }, [keepHover]);
+    setResourceHover(undefined);
+  }, [hoverWaits]);
   React.useEffect(() => keepHover, [keepHover]);
-  const hoverHasAction = hover !== undefined && hoverCardKeeps(boardExtension?.shiftMark?.(hover.event));
+  // The open hover card, and whether the keyboard's focus is inside it, for a host whose card follows the focus
+  // (hoverOnFocus): such a card stays while the focus is in it, wherever the pointer goes.
+  const openCard = (): HTMLElement | null => wrapperRef.current?.querySelector<HTMLElement>(".chrona-sched__hover-card") ?? null;
+  const focusInCard = (): boolean => {
+    if (props.hoverOnFocus !== true) {
+      return false;
+    }
+    const cardElement = openCard();
+    return cardElement !== null && cardElement.contains(cardElement.ownerDocument.activeElement);
+  };
+  // A card that holds something to click takes the pointer: a mark's action, the pencil of a narrow item, a row
+  // that is a link, and every resource's card (its way to try again).
+  const hoverHasAction =
+    (hover !== undefined &&
+      (hoverCardKeeps(boardExtension?.shiftMark?.(hover.event)) || hover.pencilInCard === true || hoverEntriesLink(boardExtension?.hoverEntries?.(hover.event)))) ||
+    resourceHover !== undefined;
   const leaveHover = (): void => {
+    if (focusInCard()) {
+      return;
+    }
     if (!hoverHasAction) {
       clearHover();
       return;
     }
-    if (!hoverKeepRef.current) {
-      hoverKeepRef.current = setTimeout(clearHover, hoverGraceMs);
-    }
+    // The open card waits a moment for the pointer to reach it. A card that was about to open for what the pointer
+    // just left does not open; one the pointer goes on to within that moment still does: the wait closes the open
+    // card alone, never the card of the next item (HoverWaits.leave; tests/hoverWaits.spec.ts).
+    hoverWaits.leave(() => {
+      setHover(undefined);
+      setResourceHover(undefined);
+    }, hoverGraceMs);
   };
 
   React.useEffect(() => {
@@ -1690,10 +1969,61 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
     setPersonMenu({ items, x: local.x, y: local.y });
   };
 
+  // The item a menu is for: the same for a right-click on it and for a panel beside the view that asks (viewActions.ts).
+  const menuEvent = (id: string | undefined): SchedulerUiEvent | undefined =>
+    menuSubject(id, { events: allEvents, undated: props.undatedEvents, undatedOpens: itemOpensRecord(props) });
+
+  /*
+   * What a panel beside the view asks of the board (BoardViewActions): the item's own menu, opened as a right-click
+   * opens it, and an item or the marked day scrolled into sight inside the board's body.
+   */
+  const viewActions: BoardViewActions = {
+    openItemMenu: (id, at, origin) => {
+      const event = menuEvent(id);
+      if (!event || isGhostEvent(event)) {
+        return false;
+      }
+      clearHover();
+      const local = toLocal(at.clientX, at.clientY);
+      openMenu(event, local.x, local.y, origin);
+      return true;
+    },
+    revealItem: (id) => {
+      const layout = layoutRef.current;
+      const view = layout?.ownerDocument.defaultView;
+      if (!layout || !view) {
+        return;
+      }
+      // Once the selection has drawn: the item's bar, chip or card, where the view or the side list holds one.
+      view.requestAnimationFrame(() => {
+        const item = [...layout.querySelectorAll<HTMLElement>("[data-event-id]")].find((candidate) => candidate.dataset["eventId"] === id);
+        if (item) {
+          scrollIntoSight(item, layout);
+        }
+      });
+    },
+    revealMarkedDay: () => {
+      const layout = layoutRef.current;
+      const view = layout?.ownerDocument.defaultView;
+      if (!layout || !view) {
+        return;
+      }
+      // Once the header has drawn the mark on the new day.
+      view.requestAnimationFrame(() =>
+        view.requestAnimationFrame(() => {
+          const day = layout.querySelector<HTMLElement>('[data-day-pick="marked"]');
+          if (day) {
+            scrollToDay(day, layout);
+          }
+        }),
+      );
+    },
+  };
+
   const handleContextMenu = (
     contextEvent: React.MouseEvent<HTMLDivElement>,
   ): void => {
-    const event = findEvent(contextEvent.target);
+    const event = menuEvent((contextEvent.target as HTMLElement | null)?.closest<HTMLElement>("[data-event-id]")?.dataset["eventId"]);
     if (!event) {
       openPersonMenu(contextEvent);
       return;
@@ -1734,8 +2064,130 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
     openMenu(event, local.x, local.y, target.closest<HTMLElement>("[data-event-id]") ?? undefined);
   };
 
+  // What the pointer is over, for the hover card: an item of the board, and for a host that asks (hoverUndated) an
+  // item of the side list with no date yet.
+  const findHovered = (target: EventTarget | null): SchedulerUiEvent | undefined => {
+    const found = findEvent(target);
+    if (found || props.hoverUndated !== true) {
+      return found;
+    }
+    const id = (target as HTMLElement | null)?.closest<HTMLElement>("[data-event-id]")?.dataset["eventId"];
+    return id ? props.undatedEvents?.find((candidate) => candidate.id === id) : undefined;
+  };
+
+  /*
+   * What a target belongs to, for the hover card and the pencil: an item (as findHovered finds it), or, for a host
+   * that gives resources a card or a pencil, a resource's name cell. The pencil drawn beside an item stands for that
+   * item. For a host with neither, only items are found, as before.
+   */
+  const pencilOpensResources = props.recordPencil !== undefined && resourceOpens(props);
+  const pencilOpensItems = props.recordPencil !== undefined && props.onOpenRecord !== undefined;
+  const subjectOf = (target: EventTarget | null): HoverSubject | undefined => {
+    const node = target as HTMLElement | null;
+    if (pencilAt && node?.closest?.(".chrona-sched__pencil--beside")) {
+      return pencilAt.subject;
+    }
+    // An extension's row summary is its own hover target (TimelineExtension.rowSummary): no card opens over it.
+    if (node?.closest?.("[data-hover-own]")) {
+      return undefined;
+    }
+    const element = node?.closest?.<HTMLElement>("[data-event-id]");
+    const event = findHovered(target);
+    if (event && element) {
+      return isGhostEvent(event) ? undefined : { element, event };
+    }
+    if (props.resourceCard === undefined && !pencilOpensResources) {
+      return undefined;
+    }
+    const cell = node?.closest?.<HTMLElement>("[data-resource-id]");
+    const resource = cell ? resourcesById.get(cell.dataset.resourceId ?? "") : undefined;
+    return cell && resource ? { element: cell, resource } : undefined;
+  };
+
+  /*
+   * The resource's cell the focus is in while it is on a hover target of its own in that cell (an extension's row
+   * summary, ownTargetCell), for a host whose pencil opens resources: the cell's pencil stays for it, so Tab reaches
+   * the pencil from there, and no card opens over the summary. For every other host and target: nothing.
+   */
+  const ownCellOf = (target: EventTarget | null): HoverSubject | undefined => {
+    const cell = pencilOpensResources ? ownTargetCell(target as HTMLElement | null) : undefined;
+    const resource = cell ? resourcesById.get(cell.dataset.resourceId ?? "") : undefined;
+    return cell && resource ? { element: cell, resource } : undefined;
+  };
+
+  // The pencil for a subject: in a resource's cell, or beside an item wide enough for it. None for a host with no pencil.
+  const pencilFor = (subject: HoverSubject | undefined): PencilState | undefined => {
+    if (!subject || (subject.event ? !pencilOpensItems : !pencilOpensResources)) {
+      return undefined;
+    }
+    const place = pencilPlace(subject.element, roomAtEnd(subject.element));
+    const container = place?.kind === "corner" ? subject.element : subject.element.parentElement;
+    return place && container ? { container, place, subject } : undefined;
+  };
+  const showPencil = (subject: HoverSubject | undefined): void => {
+    if (props.recordPencil === undefined) {
+      return;
+    }
+    const next = pencilFor(subject);
+    setPencilAt((current) => (current?.subject.element === next?.subject.element && current?.place.kind === next?.place.kind ? current : next));
+  };
+
+  // The hover card of a subject, after a wait: an item's, or a resource's where the host gives it one.
+  const showCard = (subject: HoverSubject, delayMs: number): void => {
+    hoverWaits.open(() => {
+      const wrapperRect = wrapperRef.current?.getBoundingClientRect();
+      const elementRect = subject.element.getBoundingClientRect();
+      if (!wrapperRect) {
+        return;
+      }
+      const anchor = {
+        height: elementRect.height,
+        left: elementRect.left - wrapperRect.left,
+        top: elementRect.top - wrapperRect.top,
+        width: elementRect.width,
+      };
+      const bounds = { height: wrapperRect.height, width: wrapperRect.width };
+      hoverElementRef.current = subject.element;
+      // A card that is about to close (the pointer or the focus just left another one) does not take this one with it.
+      keepHover();
+      if (subject.event) {
+        setResourceHover(undefined);
+        setHover({
+          anchor,
+          bounds,
+          event: subject.event,
+          // An item with no room for the pencil: its card holds it.
+          ...(pencilOpensItems && pencilPlace(subject.element, roomAtEnd(subject.element)) === undefined ? { pencilInCard: true } : {}),
+        });
+        return;
+      }
+      setHover(undefined);
+      setResourceHover({ anchor, bounds, grows: subject.element.classList.contains("chrona-sched__vertical-title") ? "under" : "after", resource: subject.resource });
+    }, delayMs);
+  };
+  const cardShownFor = (subject: HoverSubject): boolean =>
+    subject.event ? hover?.event.id === subject.event.id : resourceHover?.resource.id === subject.resource.id;
+  const hasCard = (subject: HoverSubject): boolean => subject.event !== undefined || props.resourceCard?.(subject.resource) !== undefined;
+
+  // A press outside the open card (noHoverWhilePressed): the card, and one about to open, close before a drag begins.
+  const handlePressForHover = (downEvent: React.PointerEvent<HTMLDivElement>): void => {
+    if ((downEvent.target as HTMLElement | null)?.closest(".chrona-sched__hover-card")) {
+      return;
+    }
+    clearHover();
+  };
+
   const handleMouseOver = (overEvent: React.MouseEvent<HTMLDivElement>): void => {
     if (drag.session || menu || dialogEvent) {
+      return;
+    }
+    // A button held: a drag in some view mode. No card opens, and one open or waiting closes (noHoverWhilePressed).
+    if (props.noHoverWhilePressed === true && overEvent.buttons !== 0) {
+      clearHover();
+      return;
+    }
+    // The keyboard's focus is in the open card: the pointer neither closes it nor opens another.
+    if (focusInCard()) {
       return;
     }
     // On a card that offers an action, the card keeps itself open (EventHoverCard).
@@ -1743,59 +2195,287 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
       keepHover();
       return;
     }
-    const element = (overEvent.target as HTMLElement | null)?.closest<HTMLElement>(
-      "[data-event-id]",
-    );
-    const event = findEvent(overEvent.target);
-    if (!event || !element || isGhostEvent(event)) {
+    const subject = subjectOf(overEvent.target);
+    showPencil(subject ?? focusSubjectRef.current);
+    if (!subject || !hasCard(subject)) {
       leaveHover();
       return;
     }
-    if (hover?.event.id === event.id) {
+    if (cardShownFor(subject)) {
       keepHover();
       return;
     }
-    if (hoverTimerRef.current) {
-      clearTimeout(hoverTimerRef.current);
-    }
-    hoverTimerRef.current = setTimeout(() => {
-      const wrapperRect = wrapperRef.current?.getBoundingClientRect();
-      const elementRect = element.getBoundingClientRect();
-      if (!wrapperRect) {
-        return;
-      }
-      setHover({
-        anchor: {
-          height: elementRect.height,
-          left: elementRect.left - wrapperRect.left,
-          top: elementRect.top - wrapperRect.top,
-          width: elementRect.width,
-        },
-        bounds: { height: wrapperRect.height, width: wrapperRect.width },
-        event,
-      });
-    }, hoverDelayMs);
+    showCard(subject, hoverDelayMs);
   };
 
   const handleMouseOut = (outEvent: React.MouseEvent<HTMLDivElement>): void => {
-    const from = findEvent(outEvent.target);
-    const to = findEvent(outEvent.relatedTarget);
-    if (from && from.id !== to?.id) {
+    const from = subjectOf(outEvent.target);
+    const to = subjectOf(outEvent.relatedTarget);
+    if (from && subjectKey(from) !== subjectKey(to)) {
+      if (hasCard(from)) {
+        leaveHover();
+      }
+      // The pointer left the board's items: the pencil goes back to what the focus is on, if anything.
+      if (!to) {
+        showPencil(focusSubjectRef.current);
+      }
+    }
+  };
+
+  /*
+   * The focus, for a host that asks for the pencil or for the card on focus (recordPencil, hoverOnFocus): the pencil
+   * shows on the item or the resource's cell that holds the focus, and the card shows for it when the keyboard put
+   * the focus there. Both leave with the focus. For every other host these do nothing.
+   */
+  const followsFocus = props.recordPencil !== undefined || props.hoverOnFocus === true;
+  const handleFocus = (focusEvent: React.FocusEvent<HTMLDivElement>): void => {
+    if (!followsFocus || drag.session || menu || dialogEvent) {
+      return;
+    }
+    const subject = subjectOf(focusEvent.target);
+    // On a row summary in a resource's cell: the cell's pencil stays, and the cell's card leaves the summary to its own tooltip.
+    const ownCell = subject ? undefined : ownCellOf(focusEvent.target);
+    focusSubjectRef.current = subject ?? ownCell;
+    if (ownCell) {
+      showPencil(ownCell);
+      if (props.hoverOnFocus === true) {
+        leaveHover();
+      }
+      return;
+    }
+    if (!subject) {
+      return;
+    }
+    showPencil(subject);
+    let byKeyboard = false;
+    try {
+      byKeyboard = (focusEvent.target as HTMLElement).matches(":focus-visible");
+    } catch {
+      // A browser with no :focus-visible: the card follows the pointer alone there.
+    }
+    if (props.hoverOnFocus === true && byKeyboard && hasCard(subject) && !cardShownFor(subject)) {
+      showCard(subject, 0);
+    }
+  };
+  const handleBlur = (blurEvent: React.FocusEvent<HTMLDivElement>): void => {
+    if (!followsFocus) {
+      return;
+    }
+    // The focus left the card: for anything but the card's own item, the card closes.
+    const left = props.hoverOnFocus === true ? (blurEvent.target as HTMLElement | null)?.closest?.<HTMLElement>(".chrona-sched__hover-card") : undefined;
+    if (left) {
+      const next = blurEvent.relatedTarget as HTMLElement | null;
+      const item = hoverElementRef.current;
+      if (!next || !(left.contains(next) || item === next || item?.contains(next) || next.closest(".chrona-sched__pencil") !== null)) {
+        // The item's pencil stayed while the focus was in its card: it leaves with the focus now.
+        focusSubjectRef.current = undefined;
+        setPencilAt((current) => (current?.subject.element === item ? undefined : current));
+        clearHover();
+      }
+      return;
+    }
+    const from = focusSubjectRef.current;
+    const to = subjectOf(blurEvent.relatedTarget) ?? ownCellOf(blurEvent.relatedTarget);
+    if (!from || subjectKey(from) === subjectKey(to)) {
+      return;
+    }
+    // The focus went into the card (its pencil, its Try again): the card stays, and so does the item's pencil, which
+    // is what Tab reaches next after the card.
+    if (props.hoverOnFocus === true && (blurEvent.relatedTarget as HTMLElement | null)?.closest?.(".chrona-sched__hover-card")) {
+      return;
+    }
+    focusSubjectRef.current = undefined;
+    setPencilAt((current) => (current?.subject.element === from.element ? undefined : current));
+    if (props.hoverOnFocus === true) {
       leaveHover();
+    }
+  };
+
+  /*
+   * The keyboard's way into the open card, for a host whose card follows the focus (hoverOnFocus): a card that holds a
+   * button (a failed read's Try again, a narrow item's pencil, a mark's action) comes straight after its item in the
+   * Tab order, and Esc closes it (hoverCardKey). For every other host this does nothing.
+   */
+  const handleCardKey = (keyEvent: React.KeyboardEvent<HTMLDivElement>): void => {
+    if (props.hoverOnFocus !== true || (keyEvent.key !== "Tab" && keyEvent.key !== "Escape") || (!hover && !resourceHover)) {
+      return;
+    }
+    const cardElement = openCard();
+    const item = hoverElementRef.current;
+    const target = keyEvent.target as HTMLElement;
+    if (!cardElement || !item || !item.isConnected) {
+      return;
+    }
+    const inCard = cardElement.contains(target);
+    if (!inCard && target !== item) {
+      return;
+    }
+    const buttons = Array.from(cardElement.querySelectorAll<HTMLElement>("button:not([disabled])"));
+    const move = hoverCardKey(keyEvent, {
+      buttons: buttons.length,
+      first: target === buttons[0],
+      last: target === buttons[buttons.length - 1],
+      on: inCard ? "card" : "item",
+    });
+    if (move === "intoCard") {
+      keyEvent.preventDefault();
+      buttons[0]?.focus();
+    } else if (move === "backToItem") {
+      keyEvent.preventDefault();
+      item.focus();
+    } else if (move === "pastCard") {
+      // What follows the item: its own pencil, which stayed while the focus was in the card. With none, the focus
+      // goes back to the item and the browser's own Tab goes on from there.
+      const own = pencilAt && pencilAt.subject.element === item ? pencilAt.container.querySelector<HTMLElement>(".chrona-sched__pencil") : null;
+      if (own) {
+        keyEvent.preventDefault();
+        own.focus();
+      } else {
+        item.focus();
+      }
+    } else if (move === "close") {
+      keyEvent.preventDefault();
+      if (inCard) {
+        item.focus();
+      }
+      clearHover();
+    }
+  };
+
+  /*
+   * A button of the open card pressed by the keyboard (a click with no pointer), for a host whose card follows the
+   * focus: the focus goes back to the card's item first. The button may leave with what it did (Try again, once the
+   * read runs), and a focus that stayed on it would be lost with it. A row's link (HoverCardEntry.link) gives the
+   * focus back however it was pressed: it opens a page elsewhere, and a focus left on it would hold the card open
+   * after the pointer has gone.
+   */
+  const handleCardClick = (clickEvent: React.MouseEvent<HTMLDivElement>): void => {
+    const target = clickEvent.target as HTMLElement | null;
+    if (clickEvent.detail !== 0 && !target?.closest?.(".chrona-sched__hover-card-link")) {
+      return;
+    }
+    const item = hoverElementRef.current;
+    if (item?.isConnected && target?.closest?.(".chrona-sched__hover-card")) {
+      item.focus();
+    }
+  };
+
+  // The element that holds the pencil says so, so its own content makes room for it; a pencil whose element left the
+  // page (the board read again) goes with it.
+  const pencilElement = pencilAt?.subject.element;
+  React.useEffect(() => {
+    if (!pencilElement) {
+      return undefined;
+    }
+    pencilElement.setAttribute("data-pencil", "");
+    return () => pencilElement.removeAttribute("data-pencil");
+  }, [pencilElement]);
+  React.useEffect(() => {
+    if (pencilAt && !pencilAt.subject.element.isConnected) {
+      setPencilAt(undefined);
+    }
+  });
+
+  /*
+   * For a host whose double-click opens the record (openRecordOnDoubleClick): an item with no date yet, in the side
+   * list, is found too. Its record opens on a double-click and on Enter, and its menu holds Open record alone, since
+   * the board's own dialog has no date to show for it. For every other host this finds nothing, as before.
+   */
+  const findUndated = (target: EventTarget | null): SchedulerUiEvent | undefined => {
+    if (!itemOpensRecord(props)) {
+      return undefined;
+    }
+    const id = (target as HTMLElement | null)?.closest<HTMLElement>("[data-event-id]")?.dataset["eventId"];
+    return id ? props.undatedEvents?.find((candidate) => candidate.id === id) : undefined;
+  };
+
+  // A double-click or Enter on an item: the board's dialog, or the record's own form for a host that asks for it.
+  // One function over the renders, calling this render's: the Roster grid takes it on Enter and redraws for nothing.
+  const openItem = useLatestHandler((event: SchedulerUiEvent): void => {
+    if (itemOpensRecord(props) && props.onOpenRecord) {
+      clearHover();
+      leavingFullScreen(props.onOpenRecord)(event);
+      return;
+    }
+    openDialog(event);
+  });
+
+  /*
+   * For a host that opens a resource's record (onOpenResource): the resource whose name cell the target is in. The
+   * open row is no resource and is not found. For every other host this finds nothing, as before.
+   */
+  const findResource = (target: EventTarget | null): { readonly cell: HTMLElement; readonly resource: SchedulerResource } | undefined => {
+    if (!resourceOpens(props)) {
+      return undefined;
+    }
+    const cell = (target as HTMLElement | null)?.closest<HTMLElement>("[data-resource-id]");
+    const resource = cell ? resourcesById.get(cell.dataset.resourceId ?? "") : undefined;
+    return cell && resource ? { cell, resource } : undefined;
+  };
+
+  const openResource = (resource: SchedulerResource): void => {
+    if (props.onOpenResource) {
+      clearHover();
+      leavingFullScreen(props.onOpenResource)(resource);
     }
   };
 
   const handleDoubleClick = (
     clickEvent: React.MouseEvent<HTMLDivElement>,
   ): void => {
-    const event = findEvent(clickEvent.target);
+    const event = findEvent(clickEvent.target) ?? findUndated(clickEvent.target);
     if (event) {
-      openDialog(event);
+      openItem(event);
+      return;
+    }
+    const named = findResource(clickEvent.target);
+    if (named) {
+      openResource(named.resource);
+    }
+  };
+
+  // Enter on a focused item of the side list opens its record, for a host whose double-click does.
+  const handleItemKey = (keyEvent: React.KeyboardEvent<HTMLDivElement>): void => {
+    if (keyEvent.key !== "Enter") {
+      return;
+    }
+    // Enter on a resource's focused name opens its record, for a host that opens one; not from a control inside the cell.
+    const named = findResource(keyEvent.target);
+    if (named && named.cell === keyEvent.target) {
+      keyEvent.preventDefault();
+      openResource(named.resource);
+      return;
+    }
+    if (!itemOpensRecord(props)) {
+      return;
+    }
+    if (!(keyEvent.target as HTMLElement | null)?.closest(".chrona-sched__unscheduled-item")) {
+      return;
+    }
+    const event = findEvent(keyEvent.target) ?? findUndated(keyEvent.target);
+    if (event) {
+      keyEvent.preventDefault();
+      openItem(event);
     }
   };
 
   const buildMenuItems = (event: SchedulerUiEvent): readonly ContextMenuItem[] => {
     const items: ContextMenuItem[] = [];
+    // The single Pin item that unpins: its action is Unpin, under the id Pin has always had.
+    const unpinning = new Set<ContextMenuItem>();
+    // Each item as the host dresses it for its action (props.eventMenu); without one, the same items.
+    const dressed = (list: readonly ContextMenuItem[]): readonly ContextMenuItem[] =>
+      props.eventMenu === undefined
+        ? list
+        : list.map((item) => {
+            const action = unpinning.has(item) ? "unpin" : (EVENT_MENU_ACTIONS as readonly string[]).includes(item.id) ? (item.id as EventMenuAction) : undefined;
+            return action === undefined ? item : dressMenuItem(item, action, props.eventMenu);
+          });
+    // An item with no date yet (findUndated): its record's form is the one thing to open.
+    if (event.undated && itemOpensRecord(props) && props.onOpenRecord) {
+      const openRecord = leavingFullScreen(props.onOpenRecord);
+      return dressed([{ id: "open-record", label: strings.menuOpenRecord, onSelect: () => openRecord(event) }]);
+    }
     // "Why not…?" on a shift that has not started (A2, DR2 call 1).
     const whyNotItem: ContextMenuItem | undefined = askableShift(event)
       ? { id: "why-not", label: strings.menuWhyNot, onSelect: () => openWhyNot(event.id, menu?.origin) }
@@ -1825,7 +2505,7 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
       if (whyNotItem) {
         items.push(whyNotItem);
       }
-      return items;
+      return dressed(items);
     }
     // The board's own edit first, then the record's form.
     items.push({ id: "open", label: strings.menuOpen, onSelect: () => openDialog(event) });
@@ -1862,11 +2542,15 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
       const inSelection =
         selectedIdSet.has(event.id) && selectedIdSet.size > 1;
       if (!inSelection) {
-        items.push({
+        const pinItem: ContextMenuItem = {
           id: "pin",
           label: showsPin(event) ? strings.menuUnpin : strings.menuPin,
           onSelect: () => setPinned([event], !showsPin(event)),
-        });
+        };
+        if (showsPin(event)) {
+          unpinning.add(pinItem);
+        }
+        items.push(pinItem);
       } else {
         // A mixed selection offers both directions, each acting only on
         // the members that actually change.
@@ -1921,8 +2605,9 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
               candidate.status !== "needsCover",
           )
         : [event];
-      const moveTargets = candidates.filter((candidate) => !isPinned(candidate));
-      const reassignTargets = moveTargets;
+      // "Move to…" changes the time: an item that keeps its time (SchedulerUiEvent.moves "row") sits it out.
+      const reassignTargets = candidates.filter((candidate) => !isPinned(candidate));
+      const moveTargets = reassignTargets.filter((candidate) => !isTimeLocked(candidate));
       if (moveTargets.length > 0) {
         items.push({
           id: "move-to",
@@ -1994,7 +2679,7 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
           requestDelete(groupDelete ? selectedEvents : [event]),
       });
     }
-    const grouped = items.map((item, index) =>
+    const grouped = dressed(items).map((item, index) =>
       index === editsFrom && index > 0 && !item.dividerBefore ? { ...item, dividerBefore: true } : item,
     );
     return grouped.concat(
@@ -2003,17 +2688,20 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
     );
   };
 
+  // A host whose open work is in the side list alone (openWorkInSideListOnly): no layout draws it, each keeps the list.
+  const sideListOnly = props.openWorkInSideListOnly === true;
   const panelAllowed =
-    (props.view === "timeline" || props.view === "topDown") &&
+    (props.view === "timeline" || props.view === "topDown" || (props.view === "roster" && (props.openWorkInEveryLayout === true || sideListOnly))) &&
     props.unscheduledEvents !== undefined;
   // While a proposal is reviewed with nothing left open, the empty panel gives its width to the board.
   const nothingOpen = (boardUnscheduled?.length ?? 0) + (props.undatedEvents?.length ?? 0) === 0;
   const showPanel = panelAllowed && !(reviewing && nothingOpen);
 
   // The extension's way out of an empty board (nobody on it), under the board's message.
-  const emptyAction = extension?.empty?.(boardState);
+  // Each slot's answer is kept while the slot and the board state are the same (steadyBoard.ts).
+  const emptyAction = useSlotAnswer(extension?.empty, boardState);
   // The Roster grid's extension; its day marks put the decorations in the legend too.
-  const rosterExtension = props.view === "roster" ? extension?.roster?.(boardState) : undefined;
+  const rosterExtension = useSlotAnswer(props.view === "roster" ? extension?.roster : undefined, boardState);
   const renderView = (): JSX.Element => {
     if (props.view === "roster") {
       return (
@@ -2027,14 +2715,21 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
           onCellCreate={canCreate ? handleCellCreate : undefined}
           onEventChange={props.onEventChange}
           onEventClick={props.onEventClick}
-          onEventOpen={openDialog}
-          openEvents={boardUnscheduled}
+          {...(props.selectionShowsEverywhere === true ? { selectedIds: selectedIdSet } : {})}
+          onEventOpen={openItem}
+          openEvents={sideListOnly ? undefined : boardUnscheduled}
           openResourceId={props.unassignedResourceId}
           resources={props.resources}
           showWeekends={props.showWeekends}
           statusColorRules={props.statusColorRules}
+          {...(props.rosterTakesWorkListDrops === true ? { takesWorkListDrops: true } : {})}
+          snapMinutes={effectiveSlotMinutes}
+          {...(props.minutesLength !== undefined ? { minutesLength: props.minutesLength } : {})}
+          {...(props.dayStartMinutes !== undefined ? { dayStartMinutes: props.dayStartMinutes } : {})}
           today={props.today}
-          validateChange={props.validateChange}
+          {...(viewPanel?.day ? { panelDay: viewPanel.day } : {})}
+          onDragAim={props.onDragAim}
+          validateChange={dragCheck}
           window={props.window}
         />
       );
@@ -2042,21 +2737,32 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
     if (props.view === "topDown") {
       return (
         <TopDownView
+          {...(props.topDownDecorations === undefined ? {} : { decorations: props.topDownDecorations })}
           draftRange={draftRange}
           editable={canEdit}
+          pickReadOnly={props.pickReadOnly}
+          {...(props.readOnlyNote === undefined ? {} : { readOnlyNote: props.readOnlyNote })}
           emptyAction={emptyAction}
           events={boardEvents}
           hourFormat={props.hourFormat}
           onDraftRange={canCreate ? handleDraftRange : undefined}
           onEventChange={props.onEventChange}
           onEventClick={props.onEventClick}
+          {...(props.selectionShowsEverywhere === true ? { selectedIds: selectedIdSet } : {})}
+          openColumn={
+            props.openWorkInEveryLayout === true && !sideListOnly && props.unassignedResourceId !== undefined && boardUnscheduled !== undefined
+              ? { events: boardUnscheduled, resourceId: props.unassignedResourceId, title: strings.rosterOpenShifts }
+              : undefined
+          }
           pxPerHourVertical={pxPerHourVertical}
+          {...(props.previewLabelInFreeSpace === true ? { previewLabelInFreeSpace: true } : {})}
           resources={props.resources}
           slotMinutes={effectiveSlotMinutes}
           snapMinutes={effectiveSlotMinutes}
           statusColorRules={props.statusColorRules}
           today={props.today}
-          validateChange={props.validateChange}
+          onDragAim={props.onDragAim}
+          validateChange={dragCheck}
           window={props.window}
         />
       );
@@ -2069,6 +2775,7 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
           hourFormat={props.hourFormat}
           onEventChange={props.onEventChange}
           onEventClick={props.onEventClick}
+          {...(props.selectionShowsEverywhere === true ? { selectedIds: selectedIdSet } : {})}
           pxPerHourVertical={pxPerHourVertical}
           resources={props.resources}
           showWeekends={props.showWeekends}
@@ -2076,7 +2783,8 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
           snapMinutes={effectiveSlotMinutes}
           statusColorRules={props.statusColorRules}
           today={props.today}
-          validateChange={props.validateChange}
+          onDragAim={props.onDragAim}
+          validateChange={dragCheck}
           window={props.window}
         />
       );
@@ -2089,10 +2797,11 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
           events={allEvents}
           onEventChange={props.onEventChange}
           onEventClick={props.onEventClick}
+          {...(props.selectionShowsEverywhere === true ? { selectedIds: selectedIdSet } : {})}
           showWeekends={props.showWeekends}
           statusColorRules={props.statusColorRules}
           today={props.today}
-          validateChange={props.validateChange}
+          validateChange={dragCheck}
           weekStartsOn={props.weekStartsOn}
         />
       );
@@ -2102,6 +2811,7 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
         <AgendaView
           events={allEvents}
           onEventClick={props.onEventClick}
+          {...(props.selectionShowsEverywhere === true ? { selectedIds: selectedIdSet } : {})}
           resources={props.resources}
           window={props.window}
         />
@@ -2109,6 +2819,7 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
     }
     return (
       <ChronaTimeline
+        {...(viewPanel?.day ? { panelDay: viewPanel.day } : {})}
         periodBoundaries={periodBoundaries}
         weekStartsOn={props.weekStartsOn}
         config={effectiveConfig}
@@ -2122,6 +2833,10 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
         groupColor={props.groupColor}
         hourFormat={props.hourFormat}
         initialScrollHour={props.initialScrollHour}
+        initialScrollDate={props.initialScrollDate}
+        {...(props.timelineEdgeDays === true ? { edgeDays: true } : {})}
+        {...(props.wholeBarTimes === true ? { wholeBarTimes: true } : {})}
+        {...(props.previewLabelInFreeSpace === true ? { previewLabelInFreeSpace: true } : {})}
         labelColumnWidth={props.resourceColumnWidth}
         now={props.now}
         onDeleteEvent={
@@ -2138,19 +2853,25 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
         onEventChange={props.onEventChange}
         onEventsChange={props.onEventsChange}
         onEventClick={props.onEventClick}
+        pickReadOnly={props.pickReadOnly}
+        {...(props.readOnlyNote === undefined ? {} : { readOnlyNote: props.readOnlyNote })}
         onLabelColumnWidthChange={props.onResourceColumnWidthChange}
-        onOpenEvent={openDialog}
+        onOpenEvent={openItem}
         onSelectionChange={props.onSelectionChange}
         onZoomChange={props.onZoomChange}
         resources={props.resources}
         scrollToRequest={scrollRequest}
+        {...(props.listClickLeadsIn === true ? { scrollLeadsIn: true } : {})}
+        {...(props.timelineRevealsListDrag === true ? { revealsListDrag: true } : {})}
         selectedEventIds={props.selectedEventIds}
         slotMinutes={effectiveSlotMinutes}
         statusColorRules={props.statusColorRules}
         tagColors={props.tagColors}
-        unscheduledEvents={boardUnscheduled}
+        unscheduledEvents={sideListOnly ? undefined : boardUnscheduled}
         today={props.today}
-        validateChange={props.validateChange}
+        onDragAim={props.onDragAim}
+        onRowsInView={props.onRowsInView}
+        validateChange={dragCheck}
         window={props.window}
       />
     );
@@ -2467,15 +3188,12 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
 
   /*
    * The bar's Must word: from the counts when there are counts, else the
-   * solver's verdict. "A clean report must mean clean" (eng D16, design
+   * solver's verdict; counts of 0 under a broken verdict say broken
+   * (reviewMustWord). "A clean report must mean clean" (eng D16, design
    * Pass 1 call 7): kept says who was not checked, unless nobody on the
    * board is checked (call 6: a board without agreements is not nagged).
    */
-  const summaryMust: "broken" | "kept" | undefined = mustReport?.proposed
-    ? mustBreachTotal(mustReport.proposed) > 0
-      ? "broken"
-      : "kept"
-    : proposalMust;
+  const summaryMust = reviewMustWord(mustReport, proposalMust);
   const summaryUnchecked =
     mustReport && unchecked && !unchecked.nobody && unchecked.count > 0 ? unchecked.count : undefined;
 
@@ -2564,16 +3282,73 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
   const toolbarIntervals = oneDay ? [] : props.intervals;
   const toolbarIntervalChange = props.onIntervalChange;
 
+  // The pencil's own open: the record's form, as a double-click opens it.
+  const openSubject = (subject: HoverSubject): void => {
+    setPencilAt(undefined);
+    if (subject.event) {
+      if (props.onOpenRecord) {
+        clearHover();
+        leavingFullScreen(props.onOpenRecord)(subject.event);
+      }
+      return;
+    }
+    openResource(subject.resource);
+  };
+  const recordPencil = props.recordPencil;
+  // The pointer left the card: it closes, unless the keyboard's focus is inside it.
+  const leaveCard = (): void => {
+    if (!focusInCard()) {
+      clearHover();
+    }
+  };
+  // Drawn where it belongs in the page (in the cell, or beside the item in its parent) through Fluent's Portal, the
+  // platform's own: the board bundles no react-dom.
+  const pencilNode =
+    recordPencil && pencilAt && !menu && !dialogEvent && !drag.session && pencilAt.subject.element.isConnected ? (
+      <Portal mountNode={pencilAt.container}>
+        <PencilButton
+          {...(pencilAt.place.kind === "beside" ? { left: pencilAt.place.left, top: pencilAt.place.top } : {})}
+          name={pencilAt.subject.event ? pencilAt.subject.event.title : pencilAt.subject.resource.name}
+          onOpen={() => openSubject(pencilAt.subject)}
+          pencil={recordPencil}
+          place={pencilAt.place.kind}
+        />
+      </Portal>
+    ) : null;
+  const resourceCard = resourceHover ? props.resourceCard?.(resourceHover.resource) : undefined;
+
   const shell = (
     <div
-      className={replaying ? "chrona-sched__shell chrona-sched__shell--replaying" : "chrona-sched__shell"}
+      className={[
+        "chrona-sched__shell",
+        replaying ? "chrona-sched__shell--replaying" : undefined,
+        // A host with the pencil: the side list's items and the cells make room for it.
+        recordPencil ? "chrona-sched__shell--pencil" : undefined,
+        // A host that asks: a side-list card's long title wraps clear of its length (listCardsWrapTitle).
+        props.listCardsWrapTitle === true ? "chrona-sched__shell--list-wrap" : undefined,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      onBlur={followsFocus ? handleBlur : undefined}
       onClick={handleLaneClick}
       onContextMenu={handleContextMenu}
       onDoubleClick={handleDoubleClick}
+      onFocus={followsFocus ? handleFocus : undefined}
+      onClickCapture={props.hoverOnFocus === true ? handleCardClick : undefined}
+      onKeyDown={
+        props.hoverOnFocus === true
+          ? (keyEvent) => {
+              handleCardKey(keyEvent);
+              handleItemKey(keyEvent);
+            }
+          : handleItemKey
+      }
       onMouseOut={handleMouseOut}
       onMouseOver={handleMouseOver}
+      onPointerDownCapture={props.noHoverWhilePressed === true ? handlePressForHover : undefined}
       ref={wrapperRef}
     >
+      {pencilNode}
       <ChipMotion
         active={motionActive}
         handover={Boolean(props.proposal) && !answerNoBest}
@@ -2778,12 +3553,12 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
       ) : null}
       {readNotice ? (
         <div
-          className="chrona-sched__horizon-notice chrona-sched__horizon-notice--warning chrona-sched__read-notice"
+          className="chrona-sched__horizon-notice chrona-sched__horizon-notice--error chrona-sched__read-notice"
           data-testid="read-notice"
           role="alert"
         >
           <span className="chrona-sched__read-notice-text">
-            <Warning16Regular aria-hidden="true" className="chrona-sched__read-notice-icon" />
+            <ErrorCircle16Regular aria-hidden="true" className="chrona-sched__data-notice-icon" />
             <span>{readNotice.message}</span>
           </span>
           {props.onRequestSolve ? (
@@ -2805,7 +3580,7 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
       ) : null}
       {props.onRequestSolve || props.solveState || props.entitlement ? (
         <div className="chrona-sched__solve-bar">
-          {props.onRequestSolve && !hasHeader ? (
+          {props.onRequestSolve && !hasHeader && extension?.ownsRun !== true ? (
             // F41: while a run works, the progress panel above the board shows it; the button waits.
             (
               <button
@@ -3213,7 +3988,22 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
         />
       ) : null}
       <div className="chrona-sched__layout" ref={layoutRef}>
-        {renderView()}
+        {extension?.viewPanel ? (
+          <div className={viewPanel?.stacked ? "chrona-sched__view-area chrona-sched__view-area--stacked" : "chrona-sched__view-area"}>
+            <div
+              aria-hidden={viewAway ? true : undefined}
+              className={viewAway ? "chrona-sched__view-slot chrona-sched__view-slot--away" : "chrona-sched__view-slot"}
+              data-testid="view-slot"
+              ref={viewSlotRef}
+              style={viewAway && viewSizeRef.current ? viewSizeRef.current : undefined}
+            >
+              {renderView()}
+            </div>
+            <BoardViewActionsProvider value={viewActions}>{viewPanel?.node}</BoardViewActionsProvider>
+          </div>
+        ) : (
+          renderView()
+        )}
         {proposalChanges && changesFolded ? (
           <div className="chrona-sched__proposal-fold">
             <button
@@ -3293,6 +4083,8 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
                 : boardUnscheduled
             }
             filter={props.unscheduledFilter}
+            {...(props.colorOpenWork === true ? { itemColors: true } : {})}
+            {...(props.selectionShowsEverywhere === true ? { selectedIds: selectedIdSet } : {})}
             onFilterChange={props.onUnscheduledFilterChange}
             onItemClick={(event) => {
               // Clicking an open shift brings its date into view: the
@@ -3319,6 +4111,9 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
               }) ?? false
             }
             onWidthChange={props.onUnscheduledPanelWidthChange}
+            {...(props.unscheduledDatedTitle !== undefined ? { datedTitle: props.unscheduledDatedTitle } : {})}
+            {...(props.unscheduledUndatedText !== undefined ? { undatedText: props.unscheduledUndatedText } : {})}
+            {...(props.minutesLength !== undefined ? { minutesLength: props.minutesLength } : {})}
             tagColors={props.tagColors}
             width={props.unscheduledPanelWidth}
             window={props.window}
@@ -3330,12 +4125,20 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
           decorations={
             props.view === "timeline"
               ? props.decorations
-              : rosterExtension?.dayMarks
-                ? props.decorations?.filter((decoration) => decoration.kind !== "nonWorking")
-                : undefined
+              : props.view === "topDown" && props.topDownDecorations !== undefined
+                ? props.topDownDecorations
+                : rosterExtension?.dayMarks
+                  ? props.decorations?.filter((decoration) => decoration.kind !== "nonWorking")
+                  : undefined
           }
-          events={allEvents}
+          // The legend explains what the board draws: open work in the side list alone is not on it.
+          events={sideListOnly ? boardEvents : allEvents}
         />
+      ) : null}
+      {viewPanel?.day && !viewAway ? (
+        <div className="chrona-sched__view-panel-hint" data-testid="view-panel-hint">
+          {viewPanel.day.hint}
+        </div>
       ) : null}
       {boardNotice ? (
         <div
@@ -3374,9 +4177,28 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
           event={hover.event}
           onAction={clearHover}
           onPointerEnter={keepHover}
-          onPointerLeave={clearHover}
+          onPointerLeave={leaveCard}
+          {...(props.hoverOnFocus === true ? { ownsTab: true } : {})}
+          {...(props.cardDesign === "sections" ? { sections: true } : {})}
           resource={resourcesById.get(hover.event.resourceId)}
           {...(props.timeZoneLabel ? { timeZoneLabel: props.timeZoneLabel } : {})}
+          {...(props.hoverUndated === true ? { undatedText: props.unscheduledUndatedText ?? strings.noDate } : {})}
+          {...(props.minutesLength !== undefined ? { minutesLength: props.minutesLength } : {})}
+          {...(recordPencil && hover.pencilInCard === true
+            ? { pencil: <PencilButton name={hover.event.title} onOpen={() => openSubject({ element: wrapperRef.current as HTMLElement, event: hover.event })} pencil={recordPencil} place="card" /> }
+            : {})}
+        />
+      ) : null}
+      {resourceHover && resourceCard && !menu && !dialogEvent ? (
+        <ResourceHoverCard
+          anchor={resourceHover.anchor}
+          bounds={resourceHover.bounds}
+          card={resourceCard}
+          grows={resourceHover.grows}
+          onPointerEnter={keepHover}
+          onPointerLeave={leaveCard}
+          {...(props.hoverOnFocus === true ? { ownsTab: true } : {})}
+          resource={resourceHover.resource}
         />
       ) : null}
       {dialogEvent ? (
@@ -3457,7 +4279,7 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
             aria-label={
               pendingUnschedule.length > 1
                 ? formatString(strings.unscheduleConfirmCountTitle, { count: pendingUnschedule.length })
-                : strings.unscheduleConfirmTitle
+                : formatString(strings.unscheduleConfirmTitle, { title: pendingUnschedule[0]?.title ?? "" })
             }
             aria-modal="true"
             className="chrona-sched__dialog chrona-sched__confirm-dialog"
@@ -3466,9 +4288,10 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
             <div className="chrona-sched__dialog-header">
               <span className="chrona-sched__dialog-title">
                 {/* A set is counted in the title and the button, as Delete is; the body says what happens. */}
+                {/* A host's title may name the item ({title}); the package's own names none, so it reads as before. */}
                 {pendingUnschedule.length > 1
                   ? formatString(strings.unscheduleConfirmCountTitle, { count: pendingUnschedule.length })
-                  : strings.unscheduleConfirmTitle}
+                  : formatString(strings.unscheduleConfirmTitle, { title: pendingUnschedule[0]?.title ?? "" })}
               </span>
             </div>
             <p>
@@ -3580,7 +4403,11 @@ function InteractionShell(props: SchedulerSurfaceProps): JSX.Element {
       ) : null}
     </div>
   );
-  return <BoardExtensionProvider extension={drawnExtension}>{shell}</BoardExtensionProvider>;
+  return (
+    <BoardExtensionProvider extension={drawnExtension}>
+      <ResourceOpenProvider value={resourceOpens(props)}>{shell}</ResourceOpenProvider>
+    </BoardExtensionProvider>
+  );
 }
 
 export function SchedulerSurface(props: SchedulerSurfaceProps): JSX.Element {
@@ -3594,6 +4421,8 @@ export function SchedulerSurface(props: SchedulerSurfaceProps): JSX.Element {
     setPopups(node);
   }, []);
   const { locale, theme } = props;
+  // The board's words, the same object while they are: the board state and every view that reads them keep theirs.
+  const strings = useKeptSame(props.extension?.strings ? { ...props.strings, ...props.extension.strings } : props.strings);
   // The board's look, which its dialogs carry over the window (dialogLayer.tsx).
   const look = React.useMemo<BoardLook>(
     () => ({
@@ -3615,9 +4444,7 @@ export function SchedulerSurface(props: SchedulerSurfaceProps): JSX.Element {
       <FullScreenProvider value={fullScreen}>
         <BoardLookProvider value={look}>
           <DragProvider>
-            <SchedulerStringsProvider
-              strings={props.extension?.strings ? { ...props.strings, ...props.extension.strings } : props.strings}
-            >
+            <SchedulerStringsProvider strings={strings}>
               <BoardLocaleProvider hourFormat={props.hourFormat} locale={props.locale}>
                 <BoardExtensionProvider extension={props.extension}>
                   <InteractionShell {...props} />

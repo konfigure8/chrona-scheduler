@@ -7,9 +7,34 @@ export interface ContextMenuItem {
   readonly disabled?: boolean;
   /** A line before the item: it starts a new group of the menu's items. */
   readonly dividerBefore?: boolean;
+  /** A Fluent icon before the label (SchedulerSurfaceProps.eventMenu). Absent = the item is drawn as before. */
+  readonly icon?: React.ReactNode;
   readonly id: string;
   readonly label: string;
   readonly onSelect: () => void;
+}
+
+/** The actions of a work item's menu a host can give an icon or a divider (SchedulerSurfaceProps.eventMenu). */
+export type EventMenuAction = "open" | "open-record" | "why-not" | "pin" | "unpin" | "move-to" | "reassign-to" | "unschedule" | "delete";
+export const EVENT_MENU_ACTIONS: readonly EventMenuAction[] = ["open", "open-record", "why-not", "pin", "unpin", "move-to", "reassign-to", "unschedule", "delete"];
+
+/**
+ * How a host dresses a work item's menu: an icon for each action, and the actions that start a group of their own.
+ * Absent, or an action it names nothing for: the item is exactly as before.
+ */
+export interface EventMenuDress {
+  readonly icons?: Partial<Readonly<Record<EventMenuAction, React.ReactNode>>>;
+  readonly dividerBefore?: readonly EventMenuAction[];
+}
+
+/** One menu item as the host dresses it for its action; the same item when the host dresses nothing for it. */
+export function dressMenuItem(item: ContextMenuItem, action: EventMenuAction, dress: EventMenuDress | undefined): ContextMenuItem {
+  const icon = dress?.icons?.[action];
+  const divider = dress?.dividerBefore?.includes(action) === true && item.dividerBefore !== true;
+  if (icon === undefined && !divider) {
+    return item;
+  }
+  return { ...item, ...(icon === undefined ? {} : { icon }), ...(divider ? { dividerBefore: true } : {}) };
 }
 
 export interface ContextMenuProps {
@@ -96,6 +121,8 @@ export function ContextMenu(props: ContextMenuProps): JSX.Element {
     }
   }, [placement]);
 
+  // A menu whose host gave an item an icon keeps a column for icons: an item with none keeps its label in line.
+  const iconed = items.some((item) => item.icon !== undefined);
   return (
     <div
       className="chrona-sched__menu"
@@ -116,11 +143,11 @@ export function ContextMenu(props: ContextMenuProps): JSX.Element {
         <React.Fragment key={item.id}>
           {item.dividerBefore && index > 0 ? <div className="chrona-sched__menu-separator" role="separator" /> : null}
           <button
-            className={
-              item.danger
-                ? "chrona-sched__menu-item chrona-sched__menu-item--danger"
-                : "chrona-sched__menu-item"
-            }
+            className={[
+              "chrona-sched__menu-item",
+              ...(item.danger ? ["chrona-sched__menu-item--danger"] : []),
+              ...(iconed ? ["chrona-sched__menu-item--iconed"] : []),
+            ].join(" ")}
             // A disabled item stays focusable and is announced as disabled, as Fluent's MenuItem is; it runs nothing.
             aria-disabled={item.disabled ? true : undefined}
             data-item-id={item.id}
@@ -137,6 +164,11 @@ export function ContextMenu(props: ContextMenuProps): JSX.Element {
             role="menuitem"
             type="button"
           >
+            {iconed ? (
+              <span aria-hidden="true" className="chrona-sched__menu-icon">
+                {item.icon ?? null}
+              </span>
+            ) : null}
             {item.label}
           </button>
         </React.Fragment>

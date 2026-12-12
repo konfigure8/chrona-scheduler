@@ -1,0 +1,50 @@
+{
+  "1031": {
+    "Ctl_SchedulerSettings": "Planer-Einstellungen",
+    "Ctl_SchedulerSettings_Desc": "Alle Einstellungen eines Planers, mit Chrona Data Wrangler für Ihre eigenen Tabellen.",
+    "Prop_Setup": "Einrichtung (erforderlich)",
+    "Prop_Setup_Desc": "Die Einrichtungsspalte des Planers. Das Steuerelement liest den Datensatz, auf dem es sitzt, und ändert diese Spalte nie."
+  },
+  "1033": {
+    "Ctl_SchedulerSettings": "Scheduler settings",
+    "Ctl_SchedulerSettings_Desc": "Every setting of a scheduler, with Chrona Data Wrangler for your own tables.",
+    "Prop_Setup": "Setup (required)",
+    "Prop_Setup_Desc": "The scheduler’s setup column. The control reads the record it is on and never changes this column."
+  },
+  "1036": {
+    "Ctl_SchedulerSettings": "Paramètres du planning",
+    "Ctl_SchedulerSettings_Desc": "Tous les paramètres d’un planning, avec Chrona Data Wrangler pour vos propres tables.",
+    "Prop_Setup": "Configuration (obligatoire)",
+    "Prop_Setup_Desc": "La colonne de configuration du planning. Le contrôle lit l’enregistrement sur lequel il se trouve et ne modifie jamais cette colonne."
+  },
+  "1040": {
+    "Ctl_SchedulerSettings": "Impostazioni del pianificatore",
+    "Ctl_SchedulerSettings_Desc": "Tutte le impostazioni di un pianificatore, con Chrona Data Wrangler per le tue tabelle.",
+    "Prop_Setup": "Configurazione (obbligatoria)",
+    "Prop_Setup_Desc": "La colonna di configurazione del pianificatore. Il controllo legge il record in cui si trova e non modifica mai questa colonna."
+  },
+  "1043": {
+    "Ctl_SchedulerSettings": "Plannerinstellingen",
+    "Ctl_SchedulerSettings_Desc": "Alle instellingen van een planner, met Chrona Data Wrangler voor je eigen tabellen.",
+    "Prop_Setup": "Configuratie (verplicht)",
+    "Prop_Setup_Desc": "De configuratiekolom van de planner. Het besturingselement leest de record waarop het staat en wijzigt deze kolom nooit."
+  },
+  "1046": {
+    "Ctl_SchedulerSettings": "Configurações do agendador",
+    "Ctl_SchedulerSettings_Desc": "Todas as configurações de um agendador, com o Chrona Data Wrangler para as suas próprias tabelas.",
+    "Prop_Setup": "Configuração (obrigatória)",
+    "Prop_Setup_Desc": "A coluna de configuração do agendador. O controle lê o registro em que está e nunca altera esta coluna."
+  },
+  "2070": {
+    "Ctl_SchedulerSettings": "Definições do agendador",
+    "Ctl_SchedulerSettings_Desc": "Todas as definições de um agendador, com o Chrona Data Wrangler para as suas próprias tabelas.",
+    "Prop_Setup": "Configuração (obrigatória)",
+    "Prop_Setup_Desc": "A coluna de configuração do agendador. O controlo lê o registo em que está e nunca altera esta coluna."
+  },
+  "3082": {
+    "Ctl_SchedulerSettings": "Configuración del planificador",
+    "Ctl_SchedulerSettings_Desc": "Toda la configuración de un planificador, con Chrona Data Wrangler para tus propias tablas.",
+    "Prop_Setup": "Configuración (obligatoria)",
+    "Prop_Setup_Desc": "La columna de configuración del planificador. El control lee el registro en el que está y nunca cambia esta columna."
+  }
+}

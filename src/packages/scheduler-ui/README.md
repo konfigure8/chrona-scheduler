@@ -48,13 +48,12 @@ plug in without package rewrites:
 - Every user preference has a maker-configured default: a new setting
   lands as maker configuration first, user override second.
 - Preferences persist through the versioned preference store
-  (`createPreferenceStore`; the control's key is in
-  `pcf/ChronaSchedulerControl/README.md`): unknown keys survive, a
+  (`createPreferenceStore`; each host control names its own key): unknown keys survive, a
   corrupt payload falls back to the defaults, and render-time clamps do
   not rewrite stored preferences.
 - The `SchedulerStrings` bundles are typed complete, so a missing string
-  fails the compile; the control's `unit/strings.spec.ts` fails when a
-  resx falls behind. Weekday and month names travel in the bundle as
+  fails the compile; `tests/strings.spec.ts` fails when a
+  resx (one per language in `strings/`) falls behind. Weekday and month names travel in the bundle as
   pipe-separated lists, so date labels keep the "Mon 17 Aug" shape in
   the user's Power Apps language rather than the browser's. Customer
   data (group values, skill names, titles) stays as entered.
@@ -71,6 +70,6 @@ plug in without package rewrites:
   virtualization, theme).
 - `pnpm --filter @chrona/scheduler-ui typecheck` - strict TypeScript.
 
-The PCF (`pcf/ChronaSchedulerControl`) is a thin Dataverse-binding adapter
-around this package. Power Apps environment proof is per-release evidence, never
+The board control (`pcf/ChronaSchedulerBoard`) is a thin Dataverse-binding
+adapter around this package. Power Apps environment proof is per-release evidence, never
 the iteration loop.

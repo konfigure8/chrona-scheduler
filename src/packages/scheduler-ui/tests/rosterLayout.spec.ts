@@ -1,11 +1,15 @@
 import {
   buildRosterDays,
+  calendarDaysBetween,
   layoutOpenRow,
   layoutRoster,
   moveRosterFocus,
   rosterCellTarget,
   rosterGroupRows,
   rosterMarkPlacement,
+  revealScroll,
+  rosterLabelAbove,
+  rosterNearFoot,
 } from "../src/rosterLayout";
 import type {
   SchedulerResource,
@@ -254,4 +258,78 @@ groupsEventsIntoResourceDayCells();
 showsANightShiftOnItsStartDayOnly();
 laysOutTheOpenRowByStartDay();
 
+/** A drop from the work list lands on the cell's day (ChronaRosterProps.takesWorkListDrops): whole calendar days to it. */
+function countsCalendarDaysToTheCell(): void {
+  assertEqual(calendarDaysBetween(new Date(2026, 10, 4, 18, 0), new Date(2026, 10, 4, 0, 0)), 0);
+  assertEqual(calendarDaysBetween(new Date(2026, 10, 4, 23, 30), new Date(2026, 10, 6, 0, 0)), 2);
+  assertEqual(calendarDaysBetween(new Date(2026, 10, 9, 8, 0), new Date(2026, 10, 2, 0, 0)), -7);
+  // Across a daylight saving change (Sydney's starts 4 Oct 2026) a day is still one day.
+  assertEqual(calendarDaysBetween(new Date(2026, 9, 3, 9, 0), new Date(2026, 9, 5, 0, 0)), 2);
+}
+
+countsCalendarDaysToTheCell();
+
+/**
+ * ui-gate round 5, finding 6: a work-list drag's day off the grid in Month scrolls into the part nothing sticks over
+ * (the names at the start, the stats at the end), with the least move, and stays within the scroller.
+ */
+function revealsASpanClearOfWhatSticks(): void {
+  // 600 px seen, the names 196 px and the stats 132 px stick: the room is 196-468 from the offset.
+  const axis = { max: 2000, padEnd: 132, padStart: 196, scroll: 0, size: 600 };
+  // Already in the room: no move.
+  assertEqual(revealScroll({ ...axis, end: 330, start: 264 }), 0);
+  // Past the room's end (day 16 of Month at 66 px a day): its end meets the stats.
+  assertEqual(revealScroll({ ...axis, end: 196 + 16 * 66, start: 196 + 15 * 66 }), 196 + 16 * 66 - 600 + 132);
+  // Under the names after a scroll: its start meets them.
+  assertEqual(revealScroll({ ...axis, end: 330, scroll: 400, start: 264 }), 264 - 196);
+  // Wider than the room: its start shows.
+  assertEqual(revealScroll({ ...axis, end: 1200, scroll: 0, start: 600 }), 600 - 196);
+  // Never past either end of the scroller.
+  assertEqual(revealScroll({ ...axis, end: 2600, max: 1800, start: 2534 }), 1800);
+  assertEqual(revealScroll({ ...axis, end: 100, scroll: 50, start: 0, padStart: 37 }), 0);
+}
+
+revealsASpanClearOfWhatSticks();
+
+/** ui-gate round 5, finding 5: a revealed Month day keeps one day column of room beside it, as the list click does. */
+function revealsADayWithOneColumnOfRoom(): void {
+  const axis = { lead: 66, max: 2000, padEnd: 132, padStart: 196, scroll: 0, size: 600 };
+  // Already in the room: still no move, the lead or not.
+  assertEqual(revealScroll({ ...axis, end: 330, start: 264 }), 0);
+  // Past the room's end: one day column between it and the stats.
+  assertEqual(revealScroll({ ...axis, end: 196 + 16 * 66, start: 196 + 15 * 66 }), 196 + 16 * 66 - 600 + 132 + 66);
+  // Under the names: one day column between them and it.
+  assertEqual(revealScroll({ ...axis, end: 330 + 400, scroll: 600, start: 264 + 400 }), 264 + 400 - 196 - 66);
+  // Never before the start or past the most.
+  assertEqual(revealScroll({ ...axis, end: 330, scroll: 400, start: 264 }), 2);
+  assertEqual(revealScroll({ ...axis, end: 2600, max: 1800, start: 2534 }), 1800);
+  assertEqual(revealScroll({ ...axis, end: 40, scroll: 50, start: 0 }), 0);
+}
+
+/** ui-gate round 5, finding 4: a drop label goes over its cell where under it would cover work and over it would not. */
+function placesTheDropLabelOffWork(): void {
+  assertEqual(rosterLabelAbove(false), false);
+  assertEqual(rosterLabelAbove(true), true);
+  assertEqual(rosterLabelAbove(false, { above: false, below: true }), true);
+  assertEqual(rosterLabelAbove(false, { above: true, below: true }), false);
+  assertEqual(rosterLabelAbove(false, { above: true, below: false }), false);
+  assertEqual(rosterLabelAbove(true, { above: true, below: false }), true);
+}
+
+/** A drop near the window's foot on a board taller than the window puts its label above the cell, where it shows. */
+function putsTheDropLabelAboveNearTheWindowsFoot(): void {
+  // The grid's foot is past the window's (a board that grows, the page scrolling it): the window's foot counts.
+  assertEqual(rosterNearFoot(880, 2400, 900), true);
+  assertEqual(rosterNearFoot(600, 2400, 900), false);
+  // A grid inside the window (it scrolls inside itself): its own foot counts, as before.
+  assertEqual(rosterNearFoot(560, 580, 900), true);
+  assertEqual(rosterNearFoot(500, 580, 900), false);
+  // On a form whose scrolling area ends at 760 (the band's foot, above the window's): that foot counts.
+  assertEqual(rosterNearFoot(740, 2400, 760), true);
+  assertEqual(rosterNearFoot(700, 2400, 760), false);
+}
+
+revealsADayWithOneColumnOfRoom();
+placesTheDropLabelOffWork();
+putsTheDropLabelAboveNearTheWindowsFoot();
 console.log("rosterLayout tests passed");

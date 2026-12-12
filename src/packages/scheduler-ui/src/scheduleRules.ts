@@ -146,12 +146,38 @@ export function findBreakViolation(
   return worst;
 }
 
-/** Two shifts overlap: each starts before the other ends. Shifts that only touch do not. */
+/**
+ * The one overlap rule: two times overlap when each starts before the other ends; times that only touch do not.
+ * Every scheduler's overlap check calls this, or findOverlap: Chrona Scheduler's at its configurable setting, and
+ * Data Wrangler's and Workforce's with OVERLAP_NEVER_ALLOWED (Matt 2026-11-19: "yes, one shared overlap rule, go
+ * ahead"). The server's twin (plugins/Shared/OverlapRule.cs) and the worker app's are held to the same cases,
+ * packages/chrona-contracts/cases/overlap/cases.json.
+ */
 export function shiftsOverlap(
   first: { readonly end: Date; readonly start: Date },
   second: { readonly end: Date; readonly start: Date },
 ): boolean {
   return first.start < second.end && first.end > second.start;
+}
+
+/**
+ * Overlap on a Data Wrangler or Workforce scheduler: never allowed, and no setting (Matt 2026-11-19: "Overlap fixed for
+ * both (my recommendation): no setting; -> ruled make it so!"). Chrona Scheduler keeps its own setting.
+ */
+export const OVERLAP_NEVER_ALLOWED: Extract<RulePolicy, "block"> = "block";
+
+/** The first of `others` the time overlaps (shiftsOverlap), leaving out those `skip` names; undefined when none does. */
+export function findOverlap<T extends { readonly end: Date; readonly start: Date }>(
+  others: Iterable<T>,
+  time: { readonly end: Date; readonly start: Date },
+  skip?: (other: T) => boolean,
+): T | undefined {
+  for (const other of others) {
+    if (!(skip?.(other) ?? false) && shiftsOverlap(other, time)) {
+      return other;
+    }
+  }
+  return undefined;
 }
 
 /** The parts of a shift the rest rule reads. */
@@ -299,8 +325,8 @@ export interface RuleEvaluationInput {
   >;
   /** A scenario package's rules, in the same time space as `proposed`. */
   readonly extraRules?: readonly ScheduleRule[];
-  /** The user's clock for the times a reason writes; 24-hour when absent. */
-  readonly hourFormat?: HourFormat;
+  /** The board's hour format for the times a reason writes. */
+  readonly hourFormat: HourFormat;
   readonly proposed: DragResult;
   readonly resources: readonly SchedulerResource[];
   readonly strings?: RuleReasonStrings;
@@ -387,11 +413,10 @@ export function evaluateScheduleRules(
   }
 
   if (config.overlapPolicy !== "off") {
-    const overlaps = personEvents.some(
-      (candidate) =>
-        candidate.id !== event?.id &&
-        candidate.status !== "needsCover" &&
-        shiftsOverlap(candidate, proposed),
+    const overlaps = findOverlap(
+      personEvents,
+      proposed,
+      (candidate) => candidate.id === event?.id || candidate.status === "needsCover",
     );
     if (overlaps) {
       found.push({

@@ -51,6 +51,82 @@ export interface BoardState {
 
 type Slot = (board: BoardState) => React.ReactNode;
 
+/** A day of the view's header that a panel beside the view shows: marked there, and picked by a click on a day. */
+export interface ViewPanelDay {
+  /** The day the panel shows, on the board's clock. */
+  readonly marked: Date;
+  /** A click (Enter, Space) on a day of the view's header. */
+  readonly onPick: (day: Date) => void;
+  /** A day's name as a control, such as "Show Thu 26 Nov on the map". */
+  readonly label: (day: Date) => string;
+  /** One line under the view while its days take a click: what the mark means. */
+  readonly hint: string;
+  /**
+   * The planner scrolled the view to another day (a view whose days are wider than half of what is seen, a timeline
+   * zoomed to hours): the day now at the view's middle. Not called for a scroll the board makes itself.
+   */
+  readonly onInView?: (day: Date) => void;
+}
+
+/** What a day of a view's header carries while a panel shows one day: it is a button, pressed on the marked day. */
+export function dayPickProps(panelDay: ViewPanelDay, day: Date): React.HTMLAttributes<HTMLElement> & { readonly "data-day-pick": string; readonly "data-day-time": string } {
+  const marked = day.getFullYear() === panelDay.marked.getFullYear() && day.getMonth() === panelDay.marked.getMonth() && day.getDate() === panelDay.marked.getDate();
+  const label = panelDay.label(day);
+  return {
+    "aria-label": label,
+    "aria-pressed": marked,
+    "data-day-pick": marked ? "marked" : "day",
+    // The day itself, for the view to say which day is at its middle (ViewPanelDay.onInView).
+    "data-day-time": String(day.getTime()),
+    onClick: () => panelDay.onPick(day),
+    onKeyDown: (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        panelDay.onPick(day);
+      }
+    },
+    role: "button",
+    tabIndex: 0,
+    title: label,
+  };
+}
+
+/** A panel beside the view (BoardExtension.viewPanel). The extension sizes its own node. */
+export interface ViewPanel {
+  readonly node: React.ReactNode;
+  /** The panel has the view's place: the view is kept, with its scroll position, and not drawn. */
+  readonly expanded?: boolean;
+  /** The panel sits under the view (a narrow board), not beside it. */
+  readonly stacked?: boolean;
+  /** The view's header marks this day and takes a click on a day. Absent on a view of one day. */
+  readonly day?: ViewPanelDay;
+}
+
+/**
+ * What a panel beside the view asks of the board (useBoardViewActions, inside BoardExtension.viewPanel's node): the
+ * board's own menu of an item, and an item or a day brought into view. The panel adds no menu and no scroll of its own.
+ */
+export interface BoardViewActions {
+  /**
+   * Opens the board's own menu of an item at a point of the page, as a right-click on the item does: the same items,
+   * built by the same function. False = the board has no menu for it (no such item, or a faded copy in review).
+   */
+  readonly openItemMenu: (id: string, at: { readonly clientX: number; readonly clientY: number }, origin?: HTMLElement) => boolean;
+  /** Scrolls the view, or the side list, the least that brings the item into sight. An item in sight moves nothing. */
+  readonly revealItem: (id: string) => void;
+  /** Scrolls the view so the day its header marks (ViewPanelDay.marked) is in sight, once the header has drawn it. */
+  readonly revealMarkedDay: () => void;
+}
+
+const BoardViewActionsContext = React.createContext<BoardViewActions | undefined>(undefined);
+
+export const BoardViewActionsProvider = BoardViewActionsContext.Provider;
+
+/** The board's actions for a panel beside the view; undefined outside such a panel. */
+export function useBoardViewActions(): BoardViewActions | undefined {
+  return React.useContext(BoardViewActionsContext);
+}
+
 /** A new item the board hands its host (interactions.ts). */
 export type { CreateRequest };
 
@@ -127,6 +203,43 @@ export interface TimelineExtension {
   };
   /** What a row decoration (an availability span) shows inside itself. Absent, or null = nothing; its label stays its tooltip. */
   readonly decorationContent?: (input: DecorationContentInput) => React.ReactNode;
+  /**
+   * A layer of a resource's row behind its bars, over its decorations: such as the travel between its work drawn to
+   * scale. Drawn again on every drag step, with the drag's place, so it can follow the item that moves. Absent, or null
+   * = nothing: the row as before.
+   */
+  readonly rowUnderlay?: (input: RowUnderlayInput) => React.ReactNode;
+  /**
+   * With `previewLabelInFreeSpace`: stretches of the row a drop preview's label keeps clear of, as it keeps clear of
+   * the lane's bars, such as the trips the row underlay draws to and from the preview. In `offset`'s pixels, asked with
+   * the drag's place. Absent = the bars alone, as before.
+   */
+  readonly previewLabelKeepsClear?: (input: RowUnderlayInput) => readonly { readonly left: number; readonly right: number }[];
+  /** Under a resource's name in its row's label, such as a bar that sums up its day. Absent, or null = nothing: the label as before. */
+  readonly rowSummary?: (resource: SchedulerResource) => React.ReactNode;
+  /** True = a bar's title too long for its bar ends in an ellipsis, so a cut reads as cut. Absent = the title is clipped, as before. */
+  readonly titleEllipsis?: boolean;
+}
+
+/** What the timeline hands an extension for one resource row's layer behind its bars (TimelineExtension.rowUnderlay). */
+export interface RowUnderlayInput {
+  readonly resource: SchedulerResource;
+  readonly window: TimeWindow;
+  readonly pxPerHour: number;
+  /** The row's height, and one lane's: the first lane holds the row's first line of bars. */
+  readonly rowHeight: number;
+  readonly laneHeight: number;
+  /** The x of an instant on the row, in pixels from the row's start, at the timeline's dates and zoom. */
+  readonly offset: (date: Date) => number;
+  /** The board's font, for measuring words. */
+  readonly boardFont: string;
+  /** A drag under way: the item that moves and where it would land now. Absent when none is. */
+  readonly drag?: { readonly eventId: string; readonly resourceId: string; readonly start: Date; readonly end: Date };
+  /**
+   * The stretch of the row in view, in the same pixels as `offset`: from the people column's edge to the scroll edge,
+   * so words drawn on the layer can be kept inside it. Absent = not measured yet.
+   */
+  readonly visible?: { readonly left: number; readonly right: number };
 }
 
 /** A group of people in the Roster grid, as an extension forms it. */
@@ -423,6 +536,49 @@ export interface ShiftMark {
    * card takes the pointer and stays open while the pointer moves from the shift onto it. Absent = the card is read-only.
    */
   readonly action?: ShiftMarkAction;
+  /**
+   * True = the mark also shows where open work is listed: after the title on a bar of the timeline's open row and
+   * under the item in the side list, with its words in the item's name. Absent = those two places draw no mark.
+   */
+  readonly inOpenWork?: boolean;
+  /**
+   * True = the glyph leads the shift: before its title on a bar and a chip, close to the bar's edge, so a bar too
+   * narrow for its title still shows the mark. Absent = the glyph follows the title.
+   */
+  readonly leads?: boolean;
+  /**
+   * The legend's words for this kind of mark, in place of `label`: marks that share them share one legend entry (such
+   * as "Not ready" for marks whose labels each say their own reason). Absent = the legend says `label`, one entry for
+   * each different label.
+   */
+  readonly legend?: string;
+  /**
+   * What the hover card and the dialog say in place of `label`: a title beside the glyph and, under it, each line
+   * on its own row (such as every reason a record is not ready). Absent = they say `label`.
+   */
+  readonly details?: {
+    readonly title: string;
+    readonly lines: readonly string[];
+    /** One muted line under the lines, such as what to do about them. Absent = the card ends with the lines. */
+    readonly closing?: string;
+  };
+  /**
+   * What the side list says under an item in place of `label` (with `inOpenWork`): `text` beside the glyph, then
+   * `more` on a muted line of its own (such as "+2 more"). `muted` draws `text` muted too, for a note that is no
+   * warning. The item's name for a screen reader keeps `label`. Absent = the side list says `label`.
+   */
+  readonly list?: { readonly text: string; readonly more?: string; readonly muted?: boolean };
+  /**
+   * True = the mark also stands on a shift under review (SchedulerUiEvent.review, such as a proposed placement), beside
+   * the board's own ring of it. Absent = a shift under review draws no extension mark, as before.
+   */
+  readonly onReview?: boolean;
+  /**
+   * How the hover card and the dialog box the mark's words: "info" draws them in the neutral info box, with `glyph` (such
+   * as an info icon) beside them in place of the mark's own, for a note that is no warning. Absent = the warning box,
+   * as before.
+   */
+  readonly note?: { readonly tone: "info"; readonly glyph?: React.ReactNode };
 }
 
 /** A shift mark's action in the hover card (ShiftMark.action). */
@@ -433,14 +589,14 @@ export interface ShiftMarkAction {
 
 export type { OpenShiftKind } from "./solve";
 
-export type { HoverCardEntry, HoverCardTag } from "./hoverCard";
+export type { HoverCardEntry, HoverCardIcon, HoverCardLink, HoverCardPair, HoverCardTag } from "./hoverCard";
 
 /** What the Roster grid hands an extension's compact chip (RosterExtension.chip). */
 export interface RosterChipStyle {
   /** A class after the board's on every compact chip; the code and its marks then sit in one line of their own. */
   readonly className: string;
   /** The chip's start time, in place of the board's. */
-  readonly time: (start: Date, hourFormat: HourFormat | undefined) => string;
+  readonly time: (start: Date, hourFormat: HourFormat) => string;
 }
 
 /** What the timeline hands an extension for a row decoration's content. */
@@ -485,6 +641,22 @@ export interface BoardExtension {
     resource: SchedulerResource,
     roster: Omit<ReviewRoster, "events">,
   ) => React.ReactNode;
+  /**
+   * True = the person's mark (`personMark`) also follows the name at the head of the person's column in the Top-down
+   * layout. Absent = a column's head is the name alone.
+   */
+  readonly personMarkOnColumns?: boolean;
+  /**
+   * The legend's entries for the extension's marks, each a glyph and its words, when the extension says them itself:
+   * such as one entry for the marks it draws on shifts, on people and in the side list alike. An empty list = no
+   * entry. Absent = the legend gathers its entries from the marks on the shifts in view, as before.
+   */
+  readonly legendMarks?: readonly Pick<ShiftMark, "glyph" | "label" | "tone">[];
+  /**
+   * A short notice at the legend's end, in its smallest soft text: such as a data provider's attribution while what it
+   * provides shows. Absent = no notice, the legend as before.
+   */
+  readonly legendNote?: React.ReactNode;
   /**
    * Preferences met on a roster (E4, A4): the review's tile counts
    * Optimize's window now and as Apply would leave it. Absent = no tile.
@@ -561,6 +733,12 @@ export interface BoardExtension {
    * board's period bar and of its Optimize entry.
    */
   readonly header?: Slot;
+  /**
+   * True: the extension shows the run button itself (in its toolbar items), so the board leaves out its own Auto
+   * Schedule button under the toolbar, with or without a header. The run's notes, errors and progress stay the board's.
+   * Absent = the board shows its button as before.
+   */
+  readonly ownsRun?: boolean;
   /** Dialogs and other layers, rendered after the board's own. */
   readonly overlays?: Slot;
   /** A notice of the extension's own at the top of the board, under the period bar. */
@@ -578,6 +756,12 @@ export interface BoardExtension {
     board: BoardState,
     panel: SidePanelControls,
   ) => { readonly label: string; readonly node: React.ReactNode } | undefined;
+  /**
+   * A panel of the extension's own beside the view, before the side
+   * panels and the Unscheduled list, in every layout (the board's map).
+   * Absent, or undefined = none.
+   */
+  readonly viewPanel?: (board: BoardState) => ViewPanel | undefined;
   /** The timeline's strips. */
   readonly timeline?: (board: BoardState) => TimelineExtension | undefined;
   readonly toolbar?: {

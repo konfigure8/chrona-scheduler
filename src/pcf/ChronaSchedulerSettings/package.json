@@ -1,0 +1,42 @@
+{
+  "name": "@chrona/scheduler-settings-pcf",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Scheduler settings - the PCF control that puts @chrona/scheduler-settings, with Chrona Data Wrangler inside it, on a scheduler's settings form",
+  "scripts": {
+    "build": "node scripts/strings.mjs && node ../../scripts/run-pcf.mjs build",
+    "build:production": "node scripts/strings.mjs && node ../../scripts/run-pcf.mjs build --buildMode production",
+    "clean": "pcf-scripts clean",
+    "lint": "node scripts/strings.mjs && node ../../scripts/run-pcf.mjs build",
+    "rebuild": "node scripts/strings.mjs && node ../../scripts/run-pcf.mjs rebuild",
+    "refreshTypes": "pcf-scripts refreshTypes",
+    "start": "node scripts/strings.mjs && pcf-scripts start",
+    "start:watch": "node scripts/strings.mjs && pcf-scripts start watch",
+    "strings": "node scripts/strings.mjs",
+    "test:unit": "node scripts/strings.mjs && tsc -p unit/tsconfig.json && node out-unit/ChronaSchedulerSettings/unit/settingsHost.spec.js && node out-unit/ChronaSchedulerSettings/unit/strings.spec.js"
+  },
+  "dependencies": {
+    "@chrona/data-wrangler": "workspace:*",
+    "@chrona/scheduler-settings": "workspace:*",
+    "@chrona/scheduler-ui": "workspace:*",
+    "@fluentui/react-components": "9.68.0",
+    "react": "16.14.0",
+    "react-dom": "16.14.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@microsoft/eslint-plugin-power-apps": "^0.2.51",
+    "@types/node": "^22.13.4",
+    "@types/powerapps-component-framework": "1.3.16",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
+    "eslint": "^9.39.4",
+    "eslint-plugin-promise": "^7.1.0",
+    "eslint-plugin-react": "^7.37.2",
+    "globals": "^15.15.0",
+    "pcf-scripts": "^1",
+    "pcf-start": "^1",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "8.44.0"
+  }
+}

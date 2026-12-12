@@ -44,7 +44,7 @@ assertEqual(formatDayLabel(monday, german), "Mo., 17. Aug.", "German weekday");
 assertEqual(formatDayLabel(new Date(2026, 2, 3), german), "Di., 3. März", "German month with umlaut, not abbreviated");
 assertEqual(formatDayLabel(new Date(2026, 4, 5), german), "Di., 5. Mai", "a short month takes no point");
 assertEqual(formatDateLabel(monday, german), "17. Aug.", "date only");
-assertEqual(formatDayTimeLabel(monday, german), "Mo., 17. Aug. 08:05", "day and time");
+assertEqual(formatDayTimeLabel(monday, german, "24"), "Mo., 17. Aug. 08:05", "day and time");
 assertEqual(formatDayShortLabel(monday, german), "Mo. 17.", "German day where space is short");
 assertEqual(formatDayShortLabel(monday, english), "Mon 17", "English day where space is short");
 assertEqual(formatDateLongLabel(monday, english), "17 August 2026", "English long date");
@@ -91,7 +91,7 @@ assertEqual(formatWindowLabel(week, "week", german), "Mo., 17. Aug. – So., 23.
 assertEqual(formatWindowLabel({ end: new Date(2026, 8, 1), start: new Date(2026, 7, 1) }, "month", german), "August 2026", "German month label");
 const ticks = buildTimeTicks(week, 40, 24, "24", german);
 assertEqual(ticks[0]?.label, "Mo., 17. Aug.", "German tick label");
-assertEqual(buildTimeTicks(week, 40, 24)[1]?.label, "Tue 18 Aug", "English tick label by default");
+assertEqual(buildTimeTicks(week, 40, 24, "24")[1]?.label, "Tue 18 Aug", "English tick label by default");
 
 // Legend labels come from the bundle too.
 const bands: readonly RowDecoration[] = [

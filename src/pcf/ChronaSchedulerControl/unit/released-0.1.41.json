@@ -1,0 +1,138 @@
+{
+  "namespace": "Chrona",
+  "constructor": "SchedulerControl",
+  "controlType": "virtual",
+  "version": "1.41.3897",
+  "properties": [
+    {
+      "name": "calendarConfigId",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false
+    }
+  ],
+  "typeGroups": [
+    {
+      "name": "text-or-choice",
+      "types": [
+        "SingleLine.Text",
+        "OptionSet"
+      ]
+    }
+  ],
+  "dataSets": [
+    {
+      "name": "workItems",
+      "propertySets": [
+        {
+          "name": "title",
+          "ofType": "SingleLine.Text",
+          "usage": "bound",
+          "required": true
+        },
+        {
+          "name": "code",
+          "ofType": "SingleLine.Text",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "start",
+          "ofType": "DateAndTime.DateAndTime",
+          "usage": "bound",
+          "required": true
+        },
+        {
+          "name": "end",
+          "ofType": "DateAndTime.DateAndTime",
+          "usage": "bound",
+          "required": true
+        },
+        {
+          "name": "resource",
+          "ofType": "Lookup.Simple",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "role",
+          "ofType": "Lookup.Simple",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "status",
+          "ofTypeGroup": "text-or-choice",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "group",
+          "ofTypeGroup": "text-or-choice",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "subgroup",
+          "ofTypeGroup": "text-or-choice",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "pinned",
+          "ofType": "TwoOptions",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "duration",
+          "ofType": "Whole.None",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "bundleId",
+          "ofType": "SingleLine.Text",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "publishState",
+          "ofTypeGroup": "text-or-choice",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "provenance",
+          "ofTypeGroup": "text-or-choice",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "windowStart",
+          "ofType": "DateAndTime.DateAndTime",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "windowEnd",
+          "ofType": "DateAndTime.DateAndTime",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "template",
+          "ofType": "Lookup.Simple",
+          "usage": "bound",
+          "required": false
+        },
+        {
+          "name": "origin",
+          "ofType": "Multiple",
+          "usage": "bound",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

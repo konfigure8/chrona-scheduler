@@ -224,6 +224,44 @@
   position: sticky;
 }
 
+/*
+ * The neighbouring day at an edge of the day strip (ChronaTimelineProps.edgeDays): it stays at the edge of the
+ * board while the days scroll under it, and says which day lies beyond. No width of its own, so the strip keeps its.
+ */
+.chrona-sched__edge-day {
+  flex: 0 0 0px;
+  height: 100%;
+  pointer-events: none;
+  position: sticky;
+  width: 0;
+  z-index: 1;
+}
+
+.chrona-sched__edge-day--after {
+  right: 0;
+}
+
+.chrona-sched__edge-day > span {
+  align-items: center;
+  background: var(--csui-bg);
+  color: var(--csui-text-soft);
+  display: flex;
+  font-size: 12px;
+  height: 100%;
+  padding: 0 8px;
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+
+.chrona-sched__edge-day--before > span {
+  left: 0;
+}
+
+.chrona-sched__edge-day--after > span {
+  right: 0;
+}
+
 .chrona-sched__tick--day {
   border-right: 1px solid var(--csui-stroke);
   color: var(--csui-text);
@@ -408,6 +446,15 @@
   color: inherit;
 }
 
+/* A side-list item filled with its colour (itemColors): its length, its time and its muted notes read in the item's own text. */
+.chrona-sched__unscheduled-item[data-on-color] .chrona-sched__unscheduled-duration,
+.chrona-sched__unscheduled-item[data-on-color] .chrona-sched__unscheduled-time,
+.chrona-sched__unscheduled-item[data-on-color] .chrona-sched__unscheduled-mark,
+.chrona-sched__unscheduled-item[data-on-color] .chrona-sched__unscheduled-mark--muted,
+.chrona-sched__unscheduled-item[data-on-color] .chrona-sched__unscheduled-mark-more {
+  color: inherit;
+}
+
 .chrona-sched__now {
   border-left: 2px solid var(--csui-now);
   bottom: 0;
@@ -470,6 +517,188 @@
   left: -3px;
 }
 
+/* A bar between an upper and a lower part (VerticalSplitter, orientation "horizontal"). */
+.chrona-sched__splitter--horizontal {
+  bottom: auto;
+  cursor: row-resize;
+  height: 7px;
+  left: 0;
+  right: 0;
+  top: -3px;
+  width: auto;
+}
+
+.chrona-sched__splitter--horizontal::after {
+  bottom: auto;
+  height: 3px;
+  left: 0;
+  right: 0;
+  top: 2px;
+  width: auto;
+}
+
+/*
+ * A divider with a grip (the panel beside the view): seen at rest, in the gap between the two parts it sizes. The
+ * whole gap takes the pointer; the grip darkens under it, takes the brand colour while dragged, and the divider
+ * shows the focus ring when the keyboard is on it.
+ */
+.chrona-sched__splitter--grip {
+  border-radius: var(--csui-radius);
+  left: -12px;
+  outline: none;
+  width: 12px;
+}
+
+.chrona-sched__splitter--grip::after {
+  background: var(--csui-stroke-strong);
+  border-radius: 2px;
+  bottom: auto;
+  height: 40px;
+  left: 4px;
+  top: calc(50% - 20px);
+  transition: background 0.1s ease, height 0.1s ease, top 0.1s ease;
+  width: 4px;
+}
+
+.chrona-sched__splitter--grip:hover::after,
+.chrona-sched__splitter--grip:focus-visible::after {
+  background: var(--csui-text-soft);
+  height: 56px;
+  top: calc(50% - 28px);
+}
+
+.chrona-sched__splitter--grip.chrona-sched__splitter--active::after {
+  background: var(--csui-brand);
+  height: 56px;
+  top: calc(50% - 28px);
+}
+
+.chrona-sched__splitter--grip:focus-visible {
+  outline: 2px solid var(--csui-text);
+  outline-offset: -2px;
+}
+
+.chrona-sched__splitter--grip.chrona-sched__splitter--horizontal {
+  height: 12px;
+  left: 0;
+  top: -12px;
+  width: auto;
+}
+
+.chrona-sched__splitter--grip.chrona-sched__splitter--horizontal::after {
+  height: 4px;
+  left: calc(50% - 20px);
+  right: auto;
+  top: 4px;
+  transition: background 0.1s ease, width 0.1s ease, left 0.1s ease;
+  width: 40px;
+}
+
+.chrona-sched__splitter--grip.chrona-sched__splitter--horizontal:hover::after,
+.chrona-sched__splitter--grip.chrona-sched__splitter--horizontal:focus-visible::after,
+.chrona-sched__splitter--grip.chrona-sched__splitter--horizontal.chrona-sched__splitter--active::after {
+  height: 4px;
+  left: calc(50% - 28px);
+  top: 4px;
+  width: 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrona-sched__splitter--grip::after {
+    transition: none;
+  }
+}
+
+/*
+ * A panel beside the view (BoardExtension.viewPanel). The area holds the view's slot and the panel: side by side as
+ * two items of the layout's row, or stacked on a narrow board. The slot keeps the view mounted while the panel has
+ * its place (--away): out of the flow at the size it had, not drawn, so its scrollers keep their offsets.
+ */
+.chrona-sched__view-area {
+  display: contents;
+}
+
+.chrona-sched__view-area--stacked {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.chrona-sched__view-slot {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.chrona-sched__view-slot > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.chrona-sched__view-slot--away {
+  flex: none;
+  pointer-events: none;
+  position: absolute;
+  visibility: hidden;
+}
+
+/* A day of the view's header while a panel shows one day: it takes a click, and the day shown is underlined. */
+.chrona-sched__day-pick {
+  cursor: pointer;
+}
+
+.chrona-sched__day-pick:hover {
+  background: var(--csui-surface-hover);
+}
+
+.chrona-sched__day-pick:focus-visible {
+  outline: 2px solid var(--csui-brand);
+  outline-offset: -2px;
+}
+
+/* The day shown has a pin before its name and its name underlined: a mark today's bar under the whole cell never is. */
+.chrona-sched__day-pick--marked {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.chrona-sched__day-pick-pin {
+  flex: none;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+/* In the Roster grid the button is inside the column's header cell, over its two lines. */
+th > .chrona-sched__day-pick {
+  display: block;
+}
+
+.chrona-sched__day-picker-button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.chrona-sched__day-picker-note {
+  color: var(--csui-text-soft);
+  font-size: 12px;
+  line-height: 16px;
+  max-width: 240px;
+  padding: 4px 12px 0;
+}
+
+.chrona-sched__view-panel-hint {
+  color: var(--csui-text-soft);
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 4px 2px 0;
+}
+
 .chrona-sched__bar--editable {
   cursor: grab;
 }
@@ -505,6 +734,14 @@
   background: color-mix(in srgb, var(--csui-brand) 18%, var(--csui-surface));
   border: 1px dashed var(--csui-brand);
   color: var(--csui-brand-fg);
+}
+
+.chrona-sched__preview--pending {
+  /* Aimed at and not checked yet (interactions.ts, RestingCheck): where the work would land, with no verdict's colour. */
+  background: var(--csui-surface);
+  /* The only mark of where the work lands while the pointer moves: a stroke that reads on the grid (3:1), in both themes. */
+  border: 1px dashed var(--csui-text-soft);
+  color: var(--csui-text);
 }
 
 .chrona-sched__preview--warn {
@@ -550,8 +787,103 @@
   right: calc(100% + 4px);
 }
 
+/* A host that places the label in free space (its left edge set on the label): above the preview when its lane is taken on both sides. */
+.chrona-sched__preview-label--above {
+  bottom: calc(100% + 4px);
+  top: auto;
+  transform: none;
+}
+
+/* Below the preview, where the lane above is taken under the label and the lane below is not. */
+.chrona-sched__preview-label--below {
+  top: calc(100% + 4px);
+  transform: none;
+}
+
+/* Top-down (previewLabelInFreeSpace): the label floats beside the preview's column on one line, over the next column. */
+.chrona-sched__preview-label--column {
+  white-space: nowrap;
+  z-index: 5;
+}
+
+/* A floated label too long for either side wraps within its width (set on it), its parts stacked, inside the board. */
+.chrona-sched__preview-label--column.chrona-sched__preview-label--wrap {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+/* A drop's reason on the Roster cell it is aimed at: the timeline label's look, under the cell (over it near the bottom). */
+.chrona-sched__roster-drop-label {
+  background: var(--csui-surface);
+  border: 1px solid currentColor;
+  border-radius: var(--csui-radius);
+  box-shadow: var(--csui-shadow);
+  font-size: 12px;
+  font-weight: 600;
+  left: 0;
+  line-height: 16px;
+  padding: 2px 8px;
+  pointer-events: none;
+  position: absolute;
+  top: calc(100% + 2px);
+  /* One line while it is short; a day's several reasons wrap inside a readable width. */
+  max-width: 420px;
+  white-space: normal;
+  width: max-content;
+  z-index: 6;
+}
+
+.chrona-sched__roster-drop-label--allow {
+  color: var(--csui-brand-fg);
+}
+
+.chrona-sched__roster-drop-label--asks {
+  border-color: var(--csui-stroke-strong);
+  color: var(--csui-text);
+  font-weight: 400;
+}
+
+.chrona-sched__roster-drop-label--warn {
+  color: var(--csui-warn);
+}
+
+.chrona-sched__roster-drop-label--block {
+  color: var(--csui-danger);
+}
+
+/* A day no time fits on: the sentence, then each reason on a line of its own. */
+.chrona-sched__roster-drop-label-line {
+  display: block;
+}
+
+/* The sentence carries the status colour; its reasons are read as text, as the dialog's list writes them. */
+.chrona-sched__roster-drop-label-reason {
+  color: var(--csui-text);
+  font-weight: 400;
+}
+
+/* In the right half of what is in view, from the cell's right edge. */
+.chrona-sched__roster-drop-label--end {
+  left: auto;
+  right: 0;
+}
+
+/* Near the bottom of what is in view, over the cell. */
+.chrona-sched__roster-drop-label--above {
+  bottom: calc(100% + 2px);
+  top: auto;
+}
+
 .chrona-sched__preview-reason {
   font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* An extension's opt-in (TimelineExtension.titleEllipsis): a bar's title too long for it ends in an ellipsis. */
+.chrona-sched__bar-title--ellipsis {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -624,6 +956,25 @@
   margin-left: 4px;
 }
 
+/*
+ * A mark that leads its shift (ShiftMark.leads): before the title, with no gap of its own before it. On a bar it
+ * sits close to the bar's edge, so a bar an hour wide in a week still shows it whole.
+ */
+.chrona-sched__shift-mark--leads {
+  margin-left: 0;
+}
+
+.chrona-sched__bar > .chrona-sched__shift-mark--leads,
+.chrona-sched__lane-bar > .chrona-sched__shift-mark--leads {
+  margin-left: -5px;
+  margin-right: -2px;
+}
+
+/* In a column's bar the title follows the glyph on the same line. */
+.chrona-sched__vertical-event-title > .chrona-sched__shift-mark--leads {
+  margin-right: 4px;
+}
+
 /* A state that wants the planner's action: the board's warm tone, as Needs cover (red stays for breaches). */
 .chrona-sched__shift-mark--attention {
   color: var(--csui-warn);
@@ -640,6 +991,439 @@
 
 .chrona-sched__hover-card-mark {
   margin: 0 0 8px;
+}
+
+/* A mark's own title and lines (ShiftMark.details): the title is the note's one accent, each line reads under it. */
+.chrona-sched__shift-mark-details .chrona-sched__shift-mark-note {
+  margin: 0;
+}
+
+.chrona-sched__shift-mark-details-title {
+  font-weight: 600;
+}
+
+.chrona-sched__shift-mark-lines {
+  color: var(--csui-text);
+  font-size: 12px;
+  line-height: 16px;
+  list-style: none;
+  margin: 4px 0 0;
+  /* Under the title's words, clear of the glyph: its 12px and the 4px gap. */
+  padding: 0 0 0 16px;
+}
+
+.chrona-sched__shift-mark-lines li + li {
+  margin-top: 4px;
+}
+
+/* The details' closing line (ShiftMark.details.closing): muted, under the lines and in line with them. */
+.chrona-sched__shift-mark-closing {
+  color: var(--csui-text-soft);
+  font-size: 12px;
+  line-height: 16px;
+  margin: 8px 0 0;
+  padding: 0 0 0 16px;
+}
+
+/* A mark on an item of the side list (ShiftMark.inOpenWork): the glyph and its words, under the item's time. */
+.chrona-sched__unscheduled-mark {
+  align-items: flex-start;
+  color: var(--csui-text);
+  display: flex;
+  font-size: 12px;
+  gap: 4px;
+  line-height: 16px;
+  margin-top: 4px;
+  white-space: normal;
+}
+
+.chrona-sched__unscheduled-mark .chrona-sched__shift-mark {
+  margin-left: 0;
+  /* The glyph sits on the first line of its words. */
+  margin-top: 2px;
+}
+
+/* A note that is no warning (ShiftMark.list.muted), and the count of further reasons on its own line (ShiftMark.list.more). */
+.chrona-sched__unscheduled-mark--muted,
+.chrona-sched__unscheduled-mark-more {
+  color: var(--csui-text-soft);
+}
+
+.chrona-sched__unscheduled-mark-more {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  /* Under the mark's words, clear of the glyph: its 12px and the 4px gap. */
+  padding-left: 16px;
+  white-space: normal;
+}
+
+/*
+ * The pencil that opens a record (SchedulerSurfaceProps.recordPencil): Fluent's subtle icon button, small. In a
+ * resource's name cell it sits in the top right corner. Beside a bar or a side-list item it sits over the item's top
+ * right corner, on the board's surface so it reads on any bar colour. The element that holds it makes room, so the
+ * pencil covers no name and no mark.
+ */
+.chrona-sched__pencil.chrona-sched__pencil--corner {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  z-index: 1;
+}
+
+.chrona-sched__pencil.chrona-sched__pencil--beside {
+  background: var(--csui-bg);
+  box-shadow: var(--csui-shadow);
+  position: absolute;
+  z-index: 3;
+}
+
+.chrona-sched__pencil.chrona-sched__pencil--beside:hover {
+  background: color-mix(in srgb, var(--csui-text) 8%, var(--csui-bg));
+}
+
+/* In a hover card: at the end of the heading's line, in the card's top right corner. */
+.chrona-sched__hover-card-pencil {
+  margin: -4px 0 -4px auto;
+}
+
+.chrona-sched__shell--pencil .chrona-sched__resource-label[data-pencil],
+.chrona-sched__shell--pencil .chrona-sched__roster-table td.chrona-sched__roster-resource[data-pencil],
+.chrona-sched__shell--pencil .chrona-sched__vertical-title[data-pencil] {
+  padding-right: 28px;
+}
+
+/* A side-list item: the pencil sits in the item's corner, and the item's first line (its name and length) makes room. */
+.chrona-sched__shell--pencil .chrona-sched__unscheduled-list > li {
+  position: relative;
+}
+
+.chrona-sched__shell--pencil .chrona-sched__unscheduled-item[data-pencil] .chrona-sched__unscheduled-head {
+  margin-right: 24px;
+  width: calc(100% - 24px);
+}
+
+/* Inside the item, 4px from its top and its right edge: clear of its border. */
+.chrona-sched__unscheduled-list .chrona-sched__pencil.chrona-sched__pencil--beside {
+  margin: 2px 0 0 -2px;
+}
+
+/*
+ * A resource's card (ResourceHoverCard): one width in every state, the frame's widest, so it does not change size
+ * when its facts arrive.
+ */
+.chrona-sched__hover-card.chrona-sched__hover-card--resource {
+  width: 340px;
+}
+
+/* A card that grows (a resource's): its content scrolls inside the card where the board has no room for all of it. */
+.chrona-sched__hover-card-body {
+  /* Room for a focus ring at the content's edge, inside what scrolls. */
+  margin: -2px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+/*
+ * A resource's card reads as a shift's (Matt 2026-11-18: "the headings stand out less than the text ... look at the
+ * workforce shift hover card design - follow that design patterns"): short facts side by side, lists as tags, and
+ * each row's label as the row's heading, in the title's weight, so it leads the values under it.
+ */
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-grid dt {
+  align-items: center;
+  color: var(--csui-text);
+  display: flex;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 8px;
+  line-height: 20px;
+  margin-bottom: 4px;
+}
+
+/*
+ * The card in sections (HoverCardFrame's `sections`), after Matt's design study of a resource's card (2026-11-18:
+ * "see attached design study and implement the concept while keeping fluent2 styling"; then, of the work card,
+ * "align the work record card with that new design"): a tinted head with an avatar, the mark as a message bar, each
+ * section under its icon and heading with its values in line with the heading's words, and the working hours as a
+ * ruled table. A resource's card is always in sections; an item's card is when the host asks (cardDesign).
+ */
+/* The card keeps its sides and its foot; the head reaches its top and its edges. */
+.chrona-sched__hover-card.chrona-sched__hover-card--sections {
+  padding: 0 16px 12px;
+}
+
+/* The head's tint ends at the card's own corners; the card's beak, where it points up into the head, takes the tint. */
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-body {
+  border-radius: inherit;
+}
+
+.chrona-sched__hover-card--sections.chrona-sched__hover-card--below .chrona-sched__hover-card-beak {
+  background: var(--csui-brand-bg);
+}
+
+/* A mark with no lines of its own (a plain note) is the message bar too. */
+.chrona-sched__hover-card--sections p.chrona-sched__hover-card-mark {
+  background: var(--csui-warn-bg);
+  border: 1px solid var(--csui-warn-stroke);
+  border-radius: var(--csui-radius);
+  padding: 8px 12px;
+}
+
+/* A note that is no warning (ShiftMark.note "info"): Fluent's neutral info message bar, its glyph in the soft tone. */
+.chrona-sched__hover-card--sections p.chrona-sched__hover-card-mark.chrona-sched__shift-mark-note--info {
+  background: var(--csui-badge);
+  border-color: var(--csui-stroke);
+}
+
+.chrona-sched__shift-mark-note--info .chrona-sched__shift-mark {
+  color: var(--csui-text-soft);
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-chips {
+  margin: -4px 0 12px;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-action {
+  margin: -4px 0 12px;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-note {
+  margin: 12px 0 0;
+}
+
+/* The pencil at the end of the head, clear of the tint's edge. */
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-pencil {
+  margin: 0 0 0 auto;
+}
+
+/* What scrolls (a card that grows) spans the card, so the head still reaches its edges. */
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-body {
+  margin: 0 -16px -12px;
+  padding: 0 16px 12px;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-head {
+  background: var(--csui-brand-bg);
+  border-radius: var(--csui-radius) var(--csui-radius) 0 0;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin: 0 -16px 12px;
+  padding: 12px 16px;
+}
+
+/*
+ * A card that scrolls inside itself (taller than the room the board has) keeps its head in view: the head stays at
+ * the top of what scrolls, over the rows, so the planner still reads whose card it is.
+ */
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-body > .chrona-sched__hover-card-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-title {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+/* Fluent's Avatar at 32px, in the brand colour: the icon of a resource with no picture. */
+.chrona-sched__hover-card-avatar {
+  align-items: center;
+  background: color-mix(in srgb, var(--csui-brand-fg) 16%, var(--csui-bg));
+  border-radius: 9999px;
+  color: var(--csui-brand-fg);
+  display: inline-flex;
+  flex: none;
+  height: 32px;
+  justify-content: center;
+  width: 32px;
+}
+
+/* The mark as Fluent's warning message bar: the heading and its reasons in the bar, the closing line under it. */
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-mark {
+  margin: 0 0 12px;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__shift-mark-details-title {
+  align-items: center;
+  background: var(--csui-warn-bg);
+  border: 1px solid var(--csui-warn-stroke);
+  border-bottom: 0;
+  border-radius: var(--csui-radius) var(--csui-radius) 0 0;
+  font-size: 14px;
+  gap: 8px;
+  line-height: 20px;
+  padding: 8px 12px 0;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__shift-mark-details-title svg {
+  height: 16px;
+  width: 16px;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__shift-mark-lines {
+  background: var(--csui-warn-bg);
+  border: 1px solid var(--csui-warn-stroke);
+  border-radius: 0 0 var(--csui-radius) var(--csui-radius);
+  border-top: 0;
+  margin: 0;
+  /* Under the heading's words: the bar's 12px, the glyph's 16px and the 8px gap. */
+  padding: 2px 12px 8px 36px;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__shift-mark-closing {
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-grid {
+  gap: 12px 16px;
+  padding-top: 12px;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-grid + .chrona-sched__hover-card-grid {
+  margin-top: 12px;
+}
+
+/* Straight under the head, a block needs no rule: the head's tint parts them. */
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-head + .chrona-sched__hover-card-grid {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.chrona-sched__hover-card-icon {
+  color: var(--csui-text-soft);
+  display: inline-flex;
+  flex: none;
+}
+
+.chrona-sched__hover-card-icon svg {
+  height: 16px;
+  width: 16px;
+}
+
+/* A section's values start under its heading's words: the icon's 16px and the 8px gap. */
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-grid div[data-icon] > dd {
+  padding-left: 24px;
+}
+
+/* A rule above a row (HoverCardEntry.rule), across the card: the row and the one beside it start under it. */
+.chrona-sched__hover-card-grid > .chrona-sched__hover-card-ruled {
+  position: relative;
+}
+
+.chrona-sched__hover-card-grid > .chrona-sched__hover-card-ruled,
+.chrona-sched__hover-card-grid > .chrona-sched__hover-card-ruled:not(.chrona-sched__hover-card-wide) + div:not(.chrona-sched__hover-card-wide) {
+  padding-top: 12px;
+}
+
+/* A ruled row starts a line of the card, whatever stands before it: its rule runs from the card's first column. */
+.chrona-sched__hover-card-grid > .chrona-sched__hover-card-ruled {
+  grid-column-start: 1;
+}
+
+.chrona-sched__hover-card-grid > .chrona-sched__hover-card-ruled::before {
+  border-top: 1px solid var(--csui-stroke);
+  content: "";
+  left: 0;
+  position: absolute;
+  top: 0;
+  /* Across both columns and the gap between them, from the first column. */
+  width: calc(200% + 16px);
+}
+
+.chrona-sched__hover-card-grid > .chrona-sched__hover-card-ruled.chrona-sched__hover-card-wide::before {
+  width: 100%;
+}
+
+/* Fluent's small tag: a long one (a skill with its dates) breaks inside the card; it is never cut. */
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-tags {
+  gap: 6px;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-tags .chrona-sched__tag {
+  background: var(--csui-surface-hover);
+  border-color: var(--csui-stroke);
+  line-height: 18px;
+  padding: 2px 8px;
+  white-space: normal;
+}
+
+/* The working hours as a ruled table: a day to a row, a hairline between the rows. */
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-grid dd.chrona-sched__hover-card-pairs {
+  column-gap: 0;
+  font-size: 14px;
+  line-height: 20px;
+  padding-top: 0;
+  row-gap: 0;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-pair-label,
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-pair-value {
+  border-bottom: 1px solid var(--csui-stroke);
+  padding: 4px 0;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-pair-label {
+  padding-right: 24px;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-pair-label:nth-last-child(2),
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-pair-value:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.chrona-sched__hover-card--sections .chrona-sched__hover-card-pair-value:not([data-tone="muted"]) {
+  font-weight: 600;
+}
+
+/* A row's small table (HoverCardEntry.pairs): the labels in a column of their own, muted, the values beside them. */
+.chrona-sched__hover-card-grid dd.chrona-sched__hover-card-pairs {
+  column-gap: 12px;
+  display: grid;
+  font-size: 12px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  line-height: 16px;
+  padding-top: 2px;
+  row-gap: 4px;
+}
+
+.chrona-sched__hover-card-pair-label,
+.chrona-sched__hover-card-pair-value[data-tone="muted"] {
+  color: var(--csui-text-soft);
+}
+
+.chrona-sched__hover-card-pair-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A line's note (HoverCardPair.note): under its value, small and muted. */
+.chrona-sched__hover-card-pair-note {
+  color: var(--csui-text-soft);
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.chrona-sched__hover-card-pair-value[data-tone="attention"] {
+  color: var(--csui-warn);
+}
+
+/* A row that is a link (HoverCardEntry.link): Fluent's Link in the row's own text size, on one line. */
+.chrona-sched__hover-card-link .fui-Link {
+  font-size: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+/* A link that leaves the app (HoverCardLink.external): Fluent's Open icon after its words, in the link's colour. */
+.chrona-sched__hover-card-link-open {
+  display: inline-flex;
+  margin-left: 4px;
+  vertical-align: text-bottom;
 }
 
 /* A mark's action in the hover card (ShiftMark.action): the card takes the pointer, and the action is a Fluent link. */
@@ -859,6 +1643,16 @@
   box-shadow: inset 0 0 0 2px var(--csui-brand);
 }
 
+.chrona-sched__cell-drop--pending {
+  /* Aimed at and not checked yet: the outline alone, in no verdict's colour. */
+  box-shadow: inset 0 0 0 2px var(--csui-text-soft);
+}
+
+/* Work with no time yet is aimed at the cell: the drop asks for its start, so the cell shows no verdict's colour. */
+.chrona-sched__cell-drop--asks {
+  box-shadow: inset 0 0 0 2px var(--csui-text-soft);
+}
+
 .chrona-sched__cell-drop--warn {
   box-shadow: inset 0 0 0 2px var(--csui-warn);
 }
@@ -943,6 +1737,11 @@
   box-shadow: inset 0 0 0 1px var(--csui-brand-stroke);
 }
 
+/* A read-only board whose host says why it takes no drag (SchedulerSurfaceProps.readOnlyNote). */
+.chrona-sched__bar--read-only-note {
+  cursor: not-allowed;
+}
+
 .chrona-sched__row-canvas--drop-hover {
   background: color-mix(in srgb, var(--csui-brand) 10%, transparent);
   box-shadow: inset 0 0 0 2px var(--csui-brand);
@@ -962,6 +1761,14 @@
   align-items: center;
   display: inline-flex;
   gap: 6px;
+}
+
+/* An extension's notice at the legend's end (BoardExtension.legendNote): Fluent's smallest text, soft. */
+.chrona-sched__legend-note {
+  color: var(--colorNeutralForeground3, var(--csui-text-soft));
+  font-size: var(--fontSizeBase100, 10px);
+  line-height: var(--lineHeightBase100, 14px);
+  margin-left: auto;
 }
 
 .chrona-sched__legend-item .chrona-sched__night {
@@ -1027,6 +1834,14 @@
 .chrona-sched__entitlement-action:focus-visible {
   outline: 2px solid var(--csui-text);
   outline-offset: 1px;
+}
+
+/* A resource's name that opens its record takes focus (only for a host that opens one): Fluent's focus stroke, inside the cell. */
+.chrona-sched__resource-label:focus-visible,
+.chrona-sched__roster-resource:focus-visible,
+.chrona-sched__vertical-title:focus-visible {
+  outline: 2px solid var(--csui-text);
+  outline-offset: -2px;
 }
 
 /* Flat navigation: text Today, bare chevrons, flat date. */
@@ -1655,6 +2470,8 @@
   min-width: 180px;
   padding: 4px;
   position: absolute;
+  /* As wide as its longest item: a menu near its containing block's end never wraps an item to fit. */
+  width: max-content;
   z-index: 20;
 }
 
@@ -1683,6 +2500,23 @@
 
 .chrona-sched__menu-item--danger {
   color: var(--csui-danger);
+}
+
+/* A menu whose host gives its items icons (SchedulerSurfaceProps.eventMenu): Fluent's MenuItem, a 20 px icon before the label. */
+.chrona-sched__menu-item--iconed {
+  align-items: center;
+  column-gap: 6px;
+  display: flex;
+  padding-left: 6px;
+}
+
+.chrona-sched__menu-icon {
+  display: inline-flex;
+  flex: none;
+  font-size: 20px;
+  height: 20px;
+  justify-content: center;
+  width: 20px;
 }
 
 /*
@@ -1852,6 +2686,40 @@
 }
 
 /* A row across both columns (HoverCardEntry.wide): an extension's long line. */
+/* Rows that are not there yet: a spinner with its label while they are read; the label in the danger tone when the read failed. */
+.chrona-sched__hover-card-failed {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--spacingHorizontalS);
+  justify-content: space-between;
+}
+
+.chrona-sched__hover-card-failed > dt,
+.chrona-sched__hover-card-failed > dt .chrona-sched__hover-card-icon {
+  color: var(--colorStatusDangerForeground1);
+}
+
+.chrona-sched__hover-card-failed > dt {
+  align-items: flex-start;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The glyph sits on the sentence's first line, as every row's icon sits on its label's line. */
+.chrona-sched__hover-card-failed > dt .chrona-sched__hover-card-icon {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.chrona-sched__hover-card-failed > dd {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.chrona-sched__hover-card-failed > dd .fui-Button {
+  white-space: nowrap;
+}
+
 .chrona-sched__hover-card-wide {
   grid-column: 1 / -1;
 }
@@ -1894,6 +2762,11 @@
   inset: 0;
   position: fixed;
   z-index: 1000000;
+}
+
+/* The app's own dialog is open over this one (a record's form): the layer is hidden until it closes. */
+.chrona-sched.chrona-sched__dialog-layer--aside {
+  visibility: hidden;
 }
 
 .chrona-sched__dialog-backdrop {
@@ -2027,6 +2900,236 @@
   padding: 8px 10px;
 }
 
+/* Move to and Reassign keep the place of their reason line, so the dialog is as tall with a refusal or a note
+   as with none (Matt 2026-12-09). The place holds a line that wraps once, which a single reason needs in every
+   language: two 20px lines, 16px padding and 2px border. A longer line (several reasons joined, long names)
+   makes the dialog taller; its text is never cut. */
+.chrona-sched__dialog-reason {
+  min-height: 58px;
+}
+
+/* A note starts where a refusal does, so the line stays put as the verdict changes. */
+.chrona-sched__dialog-reason > .chrona-sched__dialog-warn {
+  margin: 0;
+}
+
+/*
+ * The Roster grid's start time dialog (GridTimeDialog; Matt 2026-12-10: "revisit and polish the design of the popup";
+ * the design is agent design, not ruled). The dialog pattern's single-column form, 560 px wide, its body as tall as
+ * its content. One grid of two equal columns runs through it: a quiet band with what the cell gave (the resource and
+ * the date), then Start with End beside it. The field's message has the whole width under both and keeps its place,
+ * so the dialog is as tall with a refusal as with none.
+ */
+.chrona-sched__dialog.chrona-sched__grid-time {
+  width: 560px;
+}
+
+.chrona-sched__grid-time > .chrona-sched__dialog-header {
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px 12px;
+}
+
+.chrona-sched__grid-time-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.chrona-sched__grid-time-heading > .chrona-sched__dialog-title {
+  font-weight: 600;
+  line-height: 22px;
+}
+
+/* The work the dialog acts on: at most two lines, its whole text in its title. */
+.chrona-sched__grid-time-context {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--csui-text-soft);
+  display: -webkit-box;
+  font-size: 12px;
+  line-height: 16px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.chrona-sched__grid-time > .chrona-sched__dialog-body {
+  gap: 20px;
+  padding: 0 20px 12px;
+}
+
+/* What the cell gave, from edge to edge under the header: read, not entered. Its columns are the form's. */
+.chrona-sched__grid-time-facts {
+  background: var(--csui-surface);
+  border-bottom: 1px solid var(--csui-stroke);
+  column-gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 0 -20px;
+  padding: 12px 20px;
+}
+
+.chrona-sched__grid-time-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chrona-sched__grid-time-facts dt {
+  color: var(--csui-text-soft);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* A long name keeps to two lines; its title holds the whole. */
+.chrona-sched__grid-time-facts dd {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  line-height: 20px;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* The labels' line, the box's line and the message's place: three lines of a message, so most refusals move nothing. */
+.chrona-sched__grid-time-form {
+  column-gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 32px minmax(64px, auto);
+  position: relative;
+}
+
+/* Fluent's Field and the End beside it give their parts to the form's grid. */
+.chrona-sched__grid-time-start.chrona-sched__grid-time-start,
+.chrona-sched__grid-time-end {
+  display: contents;
+}
+
+/* Fluent's Field label: 14px on a 20px line, 2px over and under it, 2px to its control. */
+.chrona-sched__grid-time-label {
+  color: var(--csui-text);
+  font-size: 14px;
+  grid-row: 1;
+  line-height: 20px;
+  margin-bottom: 2px;
+  padding: 2px 0;
+}
+
+.chrona-sched__grid-time-start > .chrona-sched__grid-time-label {
+  grid-column: 1;
+}
+
+.chrona-sched__grid-time-end > .chrona-sched__grid-time-label {
+  grid-column: 2;
+}
+
+/* The box takes its column: Fluent's Combobox keeps a 250px minimum, and the column is the measure here. */
+.chrona-sched__grid-time-picker.chrona-sched__grid-time-picker {
+  box-sizing: border-box;
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  width: 100%;
+}
+
+/* The box's text gives way to the box's width, so its arrow stays inside it. */
+.chrona-sched__grid-time-input.chrona-sched__grid-time-input {
+  min-width: 0;
+  width: 100%;
+}
+
+/* When it ends, level with the box's text, and how long it is, soft, beside it. */
+.chrona-sched__grid-time-end-value {
+  align-items: baseline;
+  align-self: center;
+  column-gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  grid-row: 2;
+  line-height: 20px;
+  min-width: 0;
+}
+
+.chrona-sched__grid-time-length {
+  color: var(--csui-text-soft);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* The field's message, under Start and End alike. */
+.chrona-sched__grid-time-message.chrona-sched__grid-time-message {
+  align-self: start;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  line-height: 16px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* A day no time fits on: each reason on its own line under the sentence, then what to do. */
+.chrona-sched__grid-time-reasons {
+  color: var(--csui-text);
+  list-style: disc;
+  margin: 4px 0;
+  padding: 0 0 0 16px;
+}
+
+.chrona-sched__grid-time-todo {
+  color: var(--csui-text-soft);
+  display: block;
+}
+
+/* The wait over the times, which is what waits: the band, the header and the buttons stay readable and in reach. */
+.chrona-sched__grid-time-wait {
+  align-items: center;
+  background: color-mix(in srgb, var(--csui-bg) 92%, transparent);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+  z-index: 2;
+}
+
+/* A check that did not end, in the message's place. */
+.chrona-sched__grid-time-failed {
+  align-items: center;
+  align-self: start;
+  display: flex;
+  gap: 8px;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 6px 0 0;
+}
+
+.chrona-sched__grid-time-failed > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* What failed, as the host says it, under what the dialog could not do. */
+.chrona-sched__grid-time-failed-cause {
+  color: var(--csui-text-soft);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.chrona-sched__grid-time-failed-glyph {
+  color: var(--csui-danger);
+  flex: none;
+}
+
+.chrona-sched__grid-time > .chrona-sched__dialog-actions {
+  padding: 12px 20px 16px;
+}
+
 .chrona-sched__dialog-actions {
   border-top: 1px solid var(--csui-stroke);
   display: flex;
@@ -2124,6 +3227,26 @@
   display: flex;
   justify-content: space-between;
   width: 100%;
+}
+
+/*
+ * A host that asks (listCardsWrapTitle; ui-gate round 5, finding 2): a title and its length keep a gap; where both do
+ * not fit on one line the length, whole, moves under the title at the right, and a title wider than the card wraps.
+ */
+.chrona-sched__shell--list-wrap .chrona-sched__unscheduled-head {
+  flex-wrap: wrap;
+  gap: 0 var(--spacingHorizontalS);
+}
+
+.chrona-sched__shell--list-wrap .chrona-sched__unscheduled-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chrona-sched__shell--list-wrap .chrona-sched__unscheduled-duration {
+  flex: none;
+  margin-inline-start: auto;
+  white-space: nowrap;
 }
 
 .chrona-sched__unscheduled-duration {
@@ -2229,6 +3352,13 @@
   opacity: 0.45;
 }
 
+/* A selected item of the side list, the Roster grid and the Top-down layout (selectedIds): the ring a selected bar has. */
+.chrona-sched__chip--selected,
+.chrona-sched__vertical-event--selected,
+.chrona-sched__unscheduled-item--selected {
+  box-shadow: 0 0 0 2px var(--csui-brand);
+}
+
 /* F24 Repair mode: an open on-call shift is backup cover: a neutral edge, not the warm one of open work. */
 .chrona-sched__unscheduled-item--on-call {
   border-left-color: var(--csui-stroke-strong);
@@ -2276,6 +3406,34 @@
     color-mix(in srgb, var(--csui-danger) 5%, transparent) 6px,
     color-mix(in srgb, var(--csui-danger) 9%, transparent) 6px,
     color-mix(in srgb, var(--csui-danger) 9%, transparent) 12px
+  );
+}
+
+/*
+ * A row the dragged item breaks a rule on that the planner can take anyway (decorations.ts, againstRules): the
+ * unavailable hatch in the warning tone the drop's target shows there (preview--warn), never the refusal's red.
+ */
+.chrona-sched__decoration--againstRules {
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--csui-warn) 6%, transparent),
+    color-mix(in srgb, var(--csui-warn) 6%, transparent) 6px,
+    color-mix(in srgb, var(--csui-warn) 12%, transparent) 6px,
+    color-mix(in srgb, var(--csui-warn) 12%, transparent) 12px
+  );
+}
+
+/*
+ * A resource's own not-available time (leave, training), at rest: neutral, since it is no violation; its lines run
+ * the other way and closer than the non-working hatch's, so the two read apart, also where they cross.
+ */
+.chrona-sched__decoration--notAvailable {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--csui-text-soft) 8%, transparent),
+    color-mix(in srgb, var(--csui-text-soft) 8%, transparent) 4px,
+    color-mix(in srgb, var(--csui-text-soft) 18%, transparent) 4px,
+    color-mix(in srgb, var(--csui-text-soft) 18%, transparent) 8px
   );
 }
 
@@ -2509,6 +3667,15 @@
   min-width: 120px;
 }
 
+/*
+ * A column is as tall as the view and never shorter than its hours: where the hours run past the view, the column's
+ * line and the hours' own background run with them to the last hour's end, not only to the view's first height.
+ */
+.chrona-sched__vertical-hours,
+.chrona-sched__vertical-column {
+  min-height: min-content;
+}
+
 .chrona-sched__vertical-canvas {
   position: relative;
 }
@@ -2719,6 +3886,73 @@
 }
 
 /*
+ * A view whose rows the host scrolls (rowsFollow.ts; a host that asks, no other): its scroller draws no scrollbar up
+ * and down and takes no wheel that way, so the wheel moves the host's scroller; side to side it scrolls as before.
+ * The timeline's time axis then stays at the view's top while the rows move under it, as the Roster grid's day header
+ * and the top-down layout's titles do.
+ */
+.chrona-sched [data-rows-follow] {
+  overflow-y: hidden;
+}
+
+.chrona-sched__timeline[data-rows-follow] .chrona-sched__corner,
+.chrona-sched__timeline[data-rows-follow] .chrona-sched__axis {
+  position: sticky;
+  top: 0;
+}
+
+/*
+ * The rows move under the time axis: it lies over everything a row draws (a work item's pencil beside it at 3, a
+ * drag's preview and its labels up to 6), and under the hover card and the menus (15 and up). The corner lies over
+ * the axis, as it does where the rows do not move.
+ */
+.chrona-sched__timeline[data-rows-follow] .chrona-sched__axis {
+  background: var(--csui-bg);
+  z-index: 7;
+}
+
+.chrona-sched__timeline[data-rows-follow] .chrona-sched__corner {
+  z-index: 8;
+}
+
+/*
+ * Fewer rows than the board is tall, in a view whose rows the host scrolls: the room under the last row carries the
+ * grid on to the view's foot (ChronaTimeline, timeline-rest). The resource column keeps its own background and line,
+ * the time side its grid lines, today's column, the non-working time of every row, the line of now and the period
+ * lines. Other hosts do not show it.
+ */
+.chrona-sched__timeline-rest {
+  display: none;
+}
+
+.chrona-sched__timeline[data-rows-follow] {
+  display: flex;
+  flex-direction: column;
+}
+
+.chrona-sched__timeline[data-rows-follow] > .chrona-sched__timeline-grid {
+  flex: none;
+}
+
+.chrona-sched__timeline[data-rows-follow] > .chrona-sched__timeline-rest {
+  display: grid;
+  flex: 1 0 0;
+  pointer-events: none;
+}
+
+.chrona-sched__timeline-rest-label {
+  background: var(--csui-surface);
+  border-right: 1px solid var(--csui-stroke-strong);
+  left: 0;
+  position: sticky;
+  z-index: 2;
+}
+
+.chrona-sched__timeline-rest-canvas {
+  position: relative;
+}
+
+/*
  * Roster. F31 rework, batch 2: the Roster grid shows as much as
  * possible - sizes, spacing and weights follow the Workforce
  * prototype (the benchmark Matt set 2026-09-30), colours come from
@@ -2818,6 +4052,28 @@
   background: color-mix(in srgb, var(--csui-danger) 55%, transparent);
 }
 
+/*
+ * Not available for part of a day: the hatch's lines on the strip inside a hairline frame, apart from a break's solid
+ * strip and a skipped break's dotted one; never narrower than a break's strip, so a short span still shows.
+ */
+.chrona-sched__roster-mark--part.chrona-sched__decoration--notAvailable {
+  background: repeating-linear-gradient(135deg, var(--csui-text-soft), var(--csui-text-soft) 2px, transparent 2px, transparent 4px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--csui-text-soft) 70%, transparent);
+  height: 6px;
+  min-width: 12px;
+}
+
+/* Its legend swatch: the same lines, finer and stronger, so the small square shows the pattern. */
+.chrona-sched__legend-swatch.chrona-sched__decoration--notAvailable {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--csui-text-soft) 45%, transparent),
+    color-mix(in srgb, var(--csui-text-soft) 45%, transparent) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
 .chrona-sched__roster-mark--part.chrona-sched__decoration--preferred {
   background: color-mix(in srgb, var(--csui-success) 60%, transparent);
 }
@@ -2828,6 +4084,140 @@
 
 .chrona-sched__roster-mark--part.chrona-sched__decoration--busyElsewhere {
   background: color-mix(in srgb, var(--csui-text-soft) 55%, transparent);
+}
+
+/*
+ * A break (brief S21). Top-down: a band across the resource's column at the break's time, the neutral subtle fill with
+ * hairline edges and the cup, behind the work; a flexible break's window a hairline bracket down the column's right
+ * edge; no room the bracket in the warning tone, over the work, with the warning glyph at its top. Roster grid: the
+ * strip along the day cell's foot; no room the strip in the warning tone with the warning glyph at its left end. The
+ * glyphs are masks filled with the board's tokens. Background, never data: the work stays the strongest thing.
+ */
+.chrona-sched__decoration--break {
+  background: color-mix(in srgb, var(--csui-text-soft) 10%, var(--csui-bg));
+  border-block: 1px solid var(--csui-stroke);
+}
+
+.chrona-sched__decoration--break::after {
+  background: var(--csui-text-soft);
+  content: "";
+  inset: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4h6v3.5A2.5 2.5 0 0 1 5.5 10h-1A2.5 2.5 0 0 1 2 7.5V4Zm6 .75h.75a1.25 1.25 0 0 1 0 2.5H8' fill='none' stroke='black' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  position: absolute;
+}
+
+.chrona-sched__decoration--breakWindow,
+.chrona-sched__decoration--breakNoRoom {
+  border: 1px solid var(--csui-stroke-strong);
+  border-inline-start: 0;
+  box-sizing: border-box;
+  width: 6px;
+}
+
+.chrona-sched__decoration--breakNoRoom {
+  border-color: var(--csui-warn);
+  width: 8px;
+  z-index: 2;
+}
+
+.chrona-sched__decoration--breakNoRoom::before,
+.chrona-sched__roster-mark--part.chrona-sched__decoration--breakNoRoom::before {
+  background: var(--csui-bg);
+  border-radius: 9999px;
+  content: "";
+  height: 14px;
+  position: absolute;
+  width: 14px;
+}
+
+.chrona-sched__decoration--breakNoRoom::after,
+.chrona-sched__roster-mark--part.chrona-sched__decoration--breakNoRoom::after {
+  background: var(--csui-warn);
+  content: "";
+  height: 12px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill-rule='evenodd' d='M6 1 11.5 11H.5L6 1Zm-.6 3.5h1.2v3.2H5.4V4.5Zm0 4.3h1.2V10H5.4V8.8Z' fill='black'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+  position: absolute;
+  width: 12px;
+}
+
+.chrona-sched__decoration--breakNoRoom::before { right: -4px; top: -8px; }
+.chrona-sched__decoration--breakNoRoom::after { right: -3px; top: -7px; }
+
+.chrona-sched__roster-mark--part.chrona-sched__decoration--break,
+.chrona-sched__roster-mark--part.chrona-sched__decoration--breakNoRoom {
+  border: 0;
+  min-width: 12px;
+  width: auto;
+}
+
+.chrona-sched__roster-mark--part.chrona-sched__decoration--break {
+  background: color-mix(in srgb, var(--csui-text-soft) 70%, transparent);
+}
+
+.chrona-sched__roster-mark--part.chrona-sched__decoration--break::after {
+  content: none;
+}
+
+.chrona-sched__roster-mark--part.chrona-sched__decoration--breakNoRoom {
+  background: color-mix(in srgb, var(--csui-warn) 70%, transparent);
+  overflow: visible;
+  z-index: 3;
+}
+
+/* Its glyph beside the strip's left end, level with it, over the chips. */
+.chrona-sched__roster-mark--part.chrona-sched__decoration--breakNoRoom::before { left: -16px; top: -5px; }
+.chrona-sched__roster-mark--part.chrona-sched__decoration--breakNoRoom::after { left: -15px; top: -4px; }
+
+/*
+ * A fixed break skipped because work that had already happened ran into it (brief S21): quiet, in the soft text tone,
+ * never the warning's (no rule is broken), and no band (the break was not taken). Top-down: a dotted line down the
+ * column's right edge, inside the column, at the break's time, over the work, with the step-over glyph just after its
+ * end, as the Timeline's dotted line along the row's top. Roster grid: a dotted strip at the day cell's foot, with no
+ * glyph: the cell has no room for one beside the work.
+ */
+.chrona-sched__decoration--breakSkipped {
+  border: 0;
+  border-inline-end: 2px dotted var(--csui-text-soft);
+  box-sizing: border-box;
+  /* Inside its own column, clear of the column's edge and the next column's marks. */
+  margin-inline-end: 4px;
+  width: 6px;
+  z-index: 2;
+}
+
+.chrona-sched__decoration--breakSkipped::before {
+  background: var(--csui-bg);
+  border-radius: 9999px;
+  content: "";
+  height: 14px;
+  position: absolute;
+  width: 14px;
+}
+
+.chrona-sched__decoration--breakSkipped::after {
+  background: var(--csui-text-soft);
+  content: "";
+  height: 12px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10.15 2.15a.5.5 0 0 0 0 .7L12.29 5H9.96c-1.47 0-2.9 0-4.23.4a6.5 6.5 0 0 0-3.65 2.82.5.5 0 0 0 .84.56 5.5 5.5 0 0 1 3.1-2.43C7.19 6 8.48 6 10 6h2.3l-2.15 2.15a.5.5 0 1 0 .7.7l3-3a.5.5 0 0 0 0-.7l-3-3a.5.5 0 0 0-.7 0M8 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4m0-1a1 1 0 1 1 0-2 1 1 0 0 1 0 2' fill='black'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+  position: absolute;
+  width: 12px;
+}
+
+/* Top-down: the glyph just after the line's end, below it, as the Timeline's comes after its end. */
+.chrona-sched__decoration--breakSkipped::before { bottom: -16px; right: -6px; }
+.chrona-sched__decoration--breakSkipped::after { bottom: -15px; right: -5px; }
+
+.chrona-sched__roster-mark--part.chrona-sched__decoration--breakSkipped {
+  background: repeating-linear-gradient(90deg, var(--csui-text-soft) 0 2px, transparent 2px 4px);
+  border: 0;
+  min-width: 14px;
+  width: auto;
+}
+
+/* The Roster grid's cell has no room for a glyph beside the strip: the dotted strip alone, its hover the lines. */
+.chrona-sched__roster-mark--part.chrona-sched__decoration--breakSkipped::before,
+.chrona-sched__roster-mark--part.chrona-sched__decoration--breakSkipped::after {
+  content: none;
 }
 
 /* A mark's word in an empty cell, such as the leave's type on its first day. */
@@ -3499,6 +4889,10 @@
 .chrona-sched__score-note--worse {
   color: var(--csui-warn);
 }
+/* A broken Must rule the list does not hold: an error, as the bar's "Must rules broken" is. */
+.chrona-sched__score-note--bad {
+  color: var(--csui-danger);
+}
 /* Who the Must report does not check: attention, never error. */
 .chrona-sched__score-note--attention {
   color: var(--csui-warn);
@@ -3678,6 +5072,9 @@
 .chrona-sched__breakdown-foot-icon {
   color: var(--csui-warn);
   flex: none;
+}
+.chrona-sched__breakdown-foot-icon--bad {
+  color: var(--csui-danger);
 }
 .chrona-sched__breakdown-more {
   color: var(--csui-text-soft);
@@ -4599,6 +5996,14 @@
 .chrona-sched__data-notice-icon {
   color: var(--csui-danger);
   flex: none;
+}
+/* BoardFailure: the board's danger notice alone, in the board's place and on its background. */
+.chrona-sched__board-failure {
+  background: var(--csui-bg);
+  box-sizing: border-box;
+  color: var(--csui-text);
+  font-family: var(--csui-font);
+  padding: 12px 8px;
 }
 
 /* Above 24 changes: one line per person, with their shifts and hours. */

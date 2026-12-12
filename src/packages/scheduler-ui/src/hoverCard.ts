@@ -10,7 +10,7 @@
  *   end day. Time worked and the span both show when breaks make them differ.
  * - Breaks as tags, paid or unpaid in brackets; the board's time zone.
  */
-import { formatClock } from "./clock";
+import { formatClock, formatClockRange } from "./clock";
 import { formatDayLabel, type DateNames } from "./dateNames";
 import { showsPin } from "./locks";
 import { normalizeGaps, spanMinutes, workedMinutes } from "./spans";
@@ -26,6 +26,36 @@ export interface HoverCardTag {
   readonly look?: "filled";
 }
 
+/** The icons a row's label can carry (HoverCardEntry.icon). */
+export type HoverCardIcon = "calendar" | "clock" | "person" | "pin" | "place" | "prefers" | "priority" | "prohibited" | "skills" | "territory" | "window";
+
+/**
+ * A link in a row (HoverCardEntry.link): its words, and what a click does. The host opens the target itself (a new
+ * tab, through its platform), so the card asks nothing of the target until the click.
+ */
+export interface HoverCardLink {
+  readonly label: string;
+  readonly onOpen: () => void;
+  /**
+   * The link's accessible name, where its words alone do not tell it from another link of the card: the words with
+   * the section's heading before them ("Start location: Open in Google Maps"). It holds the link's words, so a
+   * speech user can still say them. Absent = the link is named by its words, as before.
+   */
+  readonly name?: string;
+  /** The link leaves the app (a new tab): Fluent's Open icon stands after its words. Absent = the words alone, as before. */
+  readonly external?: boolean;
+}
+
+/** One line of a row's small table (HoverCardEntry.pairs). */
+export interface HoverCardPair {
+  readonly label: string;
+  readonly value: string;
+  /** Under the value, in the muted tone: why the value is what it is (a day's time off). Absent = none. */
+  readonly note?: string;
+  /** Absent = the card's text. "muted": nothing to say of this line (not available). "attention": the value could not be read. */
+  readonly tone?: "attention" | "muted";
+}
+
 /** A line of a shift's hover card. */
 export interface HoverCardEntry {
   readonly label: string;
@@ -35,6 +65,30 @@ export interface HoverCardEntry {
   readonly wide?: boolean;
   /** Shown as tags in place of the value. */
   readonly tags?: readonly HoverCardTag[];
+  /**
+   * Shown in place of the value, as a small table: each pair's label in the muted tone, its value beside it, such as a
+   * resource's working hours, a day to a line. Absent = the value.
+   */
+  readonly pairs?: readonly HoverCardPair[];
+  /**
+   * Shown in place of the value, as Fluent's Link: a place on the map a click opens (Matt 2026-11-18). The row's
+   * value is its words for a reader that draws no link. A card that holds one takes the pointer and stays while the
+   * pointer is on it, as a card with a pencil does, and Tab reaches the link as it reaches the card's buttons
+   * (hoverCardKey). Absent = the value, as before.
+   */
+  readonly link?: HoverCardLink;
+  /** A Fluent icon before the label, where a card's rows are its sections (a resource's card). Absent = no icon. */
+  readonly icon?: HoverCardIcon;
+  /** A rule across the card above this row, where one block of rows holds more than one section. Absent = none. */
+  readonly rule?: boolean;
+  /**
+   * The row stands for rows that are not there yet: `busy` while they are read (a spinner in the icon column), `failed`
+   * when the read failed (an error glyph there, the label in the danger tone, and `action` as a small button beside
+   * it). The label is the whole row: it has no value. Said as a status. Absent = an ordinary row.
+   */
+  readonly state?: "busy" | "failed";
+  /** With `state: "failed"`: what the planner can do about it, as a small button on the row (Try again). */
+  readonly action?: { readonly label: string; readonly onSelect: () => void };
   /**
    * Shown as the card's chip of this kind, in its own words (the value), in place of a row: a Workforce duty ("On call
    * from home") is the On call chip.
@@ -62,6 +116,15 @@ export interface HoverCardModel {
   readonly details: readonly HoverCardEntry[];
 }
 
+/**
+ * A host's own words for a length under an hour, such as "{minutes} min" (SchedulerSurfaceProps.minutesLength). Absent
+ * = such a length is written with its hours, "0 h 45 min", as before.
+ */
+export interface MinutesWords {
+  readonly hoverMinutes?: string;
+}
+type LengthWords = Pick<SchedulerStrings, "hoverHours" | "hoverHoursMinutes"> & MinutesWords;
+
 export type HoverCardStrings = Pick<
   SchedulerStrings,
   | "assignedTo"
@@ -73,7 +136,6 @@ export type HoverCardStrings = Pick<
   | "hoverHours"
   | "hoverHoursMinutes"
   | "hoverSplitShift"
-  | "hoverTimeRange"
   | "hoverTimes"
   | "hoverTimesLength"
   | "hoverWorkedAndSpan"
@@ -84,7 +146,8 @@ export type HoverCardStrings = Pick<
   | "requiredSkills"
   | "timeZoneChip"
   | "unassigned"
->;
+> &
+  MinutesWords;
 
 export interface HoverCardInput {
   readonly strings: HoverCardStrings;
@@ -98,6 +161,10 @@ export interface HoverCardInput {
   readonly openWork: boolean;
   /** An extension's own rows, in place of the shift's fields (BoardExtension.hoverEntries). Absent = the fields. */
   readonly extensionEntries?: readonly HoverCardEntry[];
+  /** What the Times row says for an item with no date yet (`undated`), such as "No date". Absent = such an item's row is written from its dates, as before. */
+  readonly undatedText?: string;
+  /** The rows carry their sections' icons (the card in sections). Absent = no icon, as before. */
+  readonly icons?: boolean;
 }
 
 /** The field the status chip shows. */
@@ -110,11 +177,31 @@ const SPLIT_BREAK_MINUTES = 60;
  * Hours and minutes in the board's language (W2-P12: never the component's own "h" and "m"). One amount never splits
  * over two lines ("8 Std. 30 Min."): its spaces are no-break spaces. The Unscheduled panel uses it too.
  */
-export function formatHoursMinutes(totalMinutes: number, words: Pick<SchedulerStrings, "hoverHours" | "hoverHoursMinutes">): string {
+/**
+ * An item's length in the unscheduled list: its hours and minutes from start to end. Empty for an undated item whose
+ * host knows no length (SchedulerUiEvent.lengthUnknown): its placeholder start and end are not a length to show.
+ */
+export function listLengthText(
+  event: Pick<SchedulerUiEvent, "end" | "lengthUnknown" | "start" | "undated">,
+  words: LengthWords,
+): string {
+  if (event.undated === true && event.lengthUnknown === true) {
+    return "";
+  }
+  return formatHoursMinutes(clockMinutesBetween(event.start, event.end), words);
+}
+
+export function formatHoursMinutes(totalMinutes: number, words: LengthWords): string {
   const minutes = Math.round(totalMinutes);
   const hours = String(Math.floor(minutes / 60));
   const rest = minutes % 60;
-  const amount = rest === 0 ? formatString(words.hoverHours, { hours }) : formatString(words.hoverHoursMinutes, { hours, minutes: String(rest) });
+  // A host's own words for a length under an hour (MinutesWords); without them the hours are written.
+  const amount =
+    rest === 0
+      ? formatString(words.hoverHours, { hours })
+      : words.hoverMinutes !== undefined && minutes > 0 && minutes < 60
+        ? formatString(words.hoverMinutes, { minutes: String(rest) })
+        : formatString(words.hoverHoursMinutes, { hours, minutes: String(rest) });
   return amount.replace(/ /g, " ");
 }
 
@@ -122,8 +209,8 @@ const sameDay = (first: Date, second: Date): boolean =>
   first.getFullYear() === second.getFullYear() && first.getMonth() === second.getMonth() && first.getDate() === second.getDate();
 
 /**
- * The Times row's value: "Tue 3 Nov, 1pm – 9:30pm (8 h)". A shift past midnight names its end day ("Tue 3 Nov, 8pm –
- * Wed 4 Nov, 6am (10 h)"). The length is TIME WORKED; when breaks make the span differ, both show ("(8 h worked, 9 h
+ * The Times row's value: "Tue 3 Nov, 1pm-9:30pm (8 h)". A shift past midnight names its end day ("Tue 3 Nov,
+ * 8pm-Wed 4 Nov, 6am (10 h)"). The length is TIME WORKED; when breaks make the span differ, both show ("(8 h worked, 9 h
  * span)"): a chef on 9-2 then 5-10 works 10 h across a 13 h span, and the span is what span-of-hours rules count
  * (Docs/domain_model.md section 4).
  */
@@ -132,12 +219,10 @@ export function formatShiftTimes(event: Pick<SchedulerUiEvent, "end" | "gaps" | 
   const start = formatClock(event.start, hourFormat);
   const end = formatClock(event.end, hourFormat);
   const startDay = formatDayLabel(event.start, dateNames);
+  // Every time range on the board is compact, a hyphen and no spaces (Matt 2026-11-20, "compact is better").
   const times = sameDay(event.start, event.end)
-    ? formatString(strings.hoverDayTime, { day: startDay, time: formatString(strings.hoverTimeRange, { end, start }) })
-    : formatString(strings.hoverTimeRange, {
-        end: formatString(strings.hoverDayTime, { day: formatDayLabel(event.end, dateNames), time: end }),
-        start: formatString(strings.hoverDayTime, { day: startDay, time: start }),
-      });
+    ? formatString(strings.hoverDayTime, { day: startDay, time: formatClockRange(event.start, event.end, hourFormat) })
+    : `${formatString(strings.hoverDayTime, { day: startDay, time: start })}-${formatString(strings.hoverDayTime, { day: formatDayLabel(event.end, dateNames), time: end })}`;
   const shift = event as SchedulerUiEvent;
   const worked = workedMinutes(shift);
   const span = spanMinutes(shift);
@@ -176,20 +261,29 @@ export function hoverCardModel(event: SchedulerUiEvent, input: HoverCardInput): 
     ...(event.elsewhere === true ? [{ kind: "elsewhere" as const, label: strings.legendBusyElsewhere }] : []),
   ];
   const breaks = breakTags(event, strings);
+  // An item with no date yet has no times to write: the row says so, with its length where it has one.
+  const length = event.undated === true && input.undatedText !== undefined ? listLengthText(event, strings) : undefined;
+  const times =
+    length === undefined || input.undatedText === undefined
+      ? formatShiftTimes(event, input)
+      : length === ""
+        ? input.undatedText
+        : formatString(strings.hoverTimesLength, { length, times: input.undatedText });
   const when: HoverCardEntry[] = [
-    { label: strings.hoverTimes, value: formatShiftTimes(event, input), wide: true },
+    { ...(input.icons ? { icon: "calendar" as const } : {}), label: strings.hoverTimes, value: times, wide: true },
     ...(breaks.length > 0 ? [{ label: strings.hoverBreaks, tags: breaks, value: breaks.map((tag) => tag.label).join(", "), wide: true }] : []),
-    // A full row: "Your time zone (UTC-08:00)" never breaks inside its offset.
-    ...(input.timeZoneLabel ? [{ label: strings.timeZoneChip, value: input.timeZoneLabel, wide: true }] : []),
+    // A full row: "Your time zone (UTC-08:00)" never breaks inside its offset. An item with no date has no clock to name.
+    ...(input.timeZoneLabel && length === undefined ? [{ ...(input.icons ? { icon: "clock" as const } : {}), label: strings.timeZoneChip, value: input.timeZoneLabel, wide: true }] : []),
   ];
   // The status is the chip's: its field never shows again as a row.
   const fields = (event.fields ?? []).filter((field: SchedulerEventField) => field.key !== STATUS_FIELD_KEY);
   const details: HoverCardEntry[] = [
     {
+      ...(input.icons ? { icon: "person" as const } : {}),
       label: strings.assignedTo,
       value: event.status === "needsCover" ? (input.openWork ? strings.unassigned : strings.needsCover) : (input.resourceName ?? event.resourceId),
     },
-    ...(event.requiredTags && event.requiredTags.length > 0 ? [{ label: strings.requiredSkills, value: event.requiredTags.join(", ") }] : []),
+    ...(event.requiredTags && event.requiredTags.length > 0 ? [{ ...(input.icons ? { icon: "skills" as const } : {}), label: strings.requiredSkills, value: event.requiredTags.join(", ") }] : []),
     ...(input.extensionEntries?.filter((entry) => entry.chip === undefined) ?? fields),
   ];
   return {

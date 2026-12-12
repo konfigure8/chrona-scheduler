@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "fs";
+import { join } from "path";
 import {
   defaultSchedulerStrings,
   formatString,
@@ -64,5 +66,32 @@ for (const [locale, { strings }] of Object.entries(schedulerLanguages)) {
     if (strings[key].length > 16) throw new Error(`${locale}:${key} exceeds the compact label budget`);
   }
 }
+
+/**
+ * The scheduler's resx (packages/scheduler-ui/strings, one per language) carries every board string with text and
+ * the English placeholders, and its English file is the code's English, so a control that reads it never shows a
+ * key or an older English text.
+ */
+function resxCarriesEveryBoardString(): void {
+  const folder = join(__dirname, "..", "..", "..", "strings");
+  const files = readdirSync(folder).filter((name) => /^SchedulerControl\.\d+\.resx$/.test(name)).sort();
+  assertEqual(files.join(","), [1031, 1033, 1036, 1040, 1043, 1046, 2070, 3082].map((id) => `SchedulerControl.${id}.resx`).join(","));
+  const placeholders = (value: string): string => [...value.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort().join(",");
+  for (const file of files) {
+    const entries = new Map<string, string>();
+    for (const match of readFileSync(join(folder, file), "utf8").matchAll(/<data name="([^"]+)"[^>]*>\s*<value>([\s\S]*?)<\/value>/g)) {
+      const value = (match[2] as string).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&");
+      entries.set(match[1] as string, value);
+    }
+    for (const [key, english] of Object.entries(defaultSchedulerStrings)) {
+      const value = entries.get(key);
+      if (value === undefined || !value.trim()) throw new Error(`${file}: ${key} has no text`);
+      assertEqual(placeholders(value), placeholders(english));
+      if (file === "SchedulerControl.1033.resx") assertEqual(value, english);
+    }
+  }
+}
+
+resxCarriesEveryBoardString();
 
 console.log("strings tests passed");

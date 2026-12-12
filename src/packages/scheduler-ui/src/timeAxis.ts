@@ -53,7 +53,7 @@ export function windowWidth(window: TimeWindow, pxPerHour: number): number {
 export type HourFormat = "12" | "24";
 
 
-export function formatHourLabel(date: Date, format: HourFormat = "24"): string {
+export function formatHourLabel(date: Date, format: HourFormat): string {
   if (format === "24") {
     return `${date.getHours().toString().padStart(2, "0")}:00`;
   }
@@ -125,8 +125,8 @@ export function buildWeekSpans(
 export function buildTimeTicks(
   window: TimeWindow,
   pxPerHour: number,
-  stepHours = 1,
-  hourFormat: HourFormat = "24",
+  stepHours: number,
+  hourFormat: HourFormat,
   names: DateNames = englishDateNames,
 ): readonly TimeTick[] {
   return buildTimeTicksEvery(window, pxPerHour, stepHours * 60, hourFormat, names);
@@ -137,7 +137,7 @@ export function buildTimeTicksEvery(
   window: TimeWindow,
   pxPerHour: number,
   stepMinutes: number,
-  hourFormat: HourFormat = "24",
+  hourFormat: HourFormat,
   names: DateNames = englishDateNames,
 ): readonly TimeTick[] {
   const ticks: TimeTick[] = [];

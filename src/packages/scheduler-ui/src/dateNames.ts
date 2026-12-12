@@ -143,6 +143,6 @@ export function formatDayRange(first: Date, last: Date, names: DateNames = engli
 }
 
 /** "Mon 17 Aug 08:00", or "Mon 17 Aug 8am" in the 12-hour format */
-export function formatDayTimeLabel(date: Date, names: DateNames = englishDateNames, format: HourFormat = "24"): string {
+export function formatDayTimeLabel(date: Date, names: DateNames, format: HourFormat): string {
   return `${formatDayLabel(date, names)} ${formatClock(date, format)}`;
 }

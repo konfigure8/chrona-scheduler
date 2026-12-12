@@ -1,0 +1,40 @@
+{
+  "name": "@chrona/scheduler-settings",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Scheduler settings: one surface for every setting of a Chrona scheduler, with Chrona Data Wrangler inside it, as React and Fluent v9 modules behind one host seam. The PCF control pcf/ChronaSchedulerSettings wraps it for Dataverse binding.",
+  "main": "dist/index.js",
+  "module": "dist-esm/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist-esm/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.build.esm.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test tests/settings-logic.test.mjs tests/fluent-imports.test.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=16.14.0 <20",
+    "react-dom": ">=16.14.0 <20"
+  },
+  "devDependencies": {
+    "@fluentui/react-components": "9.68.0",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
+    "react": "16.14.0",
+    "react-dom": "16.14.0",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@chrona/data-wrangler": "workspace:*",
+    "@fluentui/react-icons": "2.0.339"
+  }
+}

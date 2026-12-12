@@ -35,7 +35,6 @@ export interface SchedulerStrings {
   /** The hover card's Times row (Matt 2026-11-13): its label, a day with its time, start to end, and the length in brackets. */
   readonly hoverTimes: string;
   readonly hoverDayTime: string;
-  readonly hoverTimeRange: string;
   readonly hoverTimesLength: string;
   /** The length when breaks make time worked and the span differ (decision 2026-11-16). */
   readonly hoverWorkedAndSpan: string;
@@ -61,6 +60,22 @@ export interface SchedulerStrings {
   readonly flagCausePinned: string;
   readonly flagReason: string;
   readonly goToDate: string;
+  /** The Roster grid's start time dialog, for work with no time dropped on a cell (GridTimeDialog): its title, the cell's hint while such work is dragged, its labels, its field's messages ({example} is a time in the board's format) and its wait. */
+  readonly gridTimeCheckFailed: string;
+  readonly gridTimeChecking: string;
+  readonly gridTimeDate: string;
+  readonly gridTimeDropHint: string;
+  readonly gridTimeEnd: string;
+  readonly gridTimeInvalid: string;
+  readonly gridTimeNoFit: string;
+  /** The cell's line while work with no time is held over a day no time fits on: the day's reasons in one line ({reason}). */
+  readonly gridTimeNoFitReason: string;
+  /** The day's reasons in one line: the line so far ({reasons}), then the next one ({reason}). */
+  readonly gridTimeReasons: string;
+  readonly gridTimeRequired: string;
+  readonly gridTimeTitle: string;
+  /** What to do when no time of the day fits. A host that knows what its rows are called says it with that name. */
+  readonly gridTimeTry: string;
   readonly interval: string;
   readonly intervalDay: string;
   readonly itemsCount: string;
@@ -243,6 +258,8 @@ export interface SchedulerStrings {
   readonly scoreSearchUnit: string;
   /** The Must tile without counts or a verdict: the run was not analysed. */
   readonly scoreNotCounted: string;
+  /** The Must tile's line and its breakdown's foot when the run breaks a Must rule that no row counts (AGENTS.md 0.1). */
+  readonly mustUncounted: string;
   /** The Must tile's breakdown (design Pass 1 call 2, DR2 call 6). */
   readonly mustBreakdownTitle: string;
   readonly mustRowRest: string;
@@ -421,6 +438,14 @@ export interface SchedulerStrings {
   readonly nextMonth: string;
   readonly previousMonth: string;
   readonly schedulerSettings: string;
+  /** BoardFailure when the user's Power Apps time format could not be read (resolveHourFormat), for a viewer who can open Scheduler settings. */
+  readonly timeFormatPatternUnread: string;
+  /** The same, for a viewer who cannot open Scheduler settings: what they can do, and whom to ask. */
+  readonly timeFormatPatternUnreadAskAdmin: string;
+  /** BoardFailure when the scheduler's Time format is a code the board does not know, for a viewer who can open Scheduler settings. */
+  readonly timeFormatSettingUnread: string;
+  /** The same, for a viewer who cannot open Scheduler settings. */
+  readonly timeFormatSettingUnreadAskAdmin: string;
   /** The toolbar's full-screen button, and its name while full screen. */
   readonly fullScreen: string;
   readonly fullScreenExit: string;
@@ -452,8 +477,7 @@ export const defaultSchedulerStrings: SchedulerStrings = {
   hoverHours: "{hours} h",
   hoverHoursMinutes: "{hours} h {minutes} min",
   hoverTimes: "Times",
-  hoverDayTime: "{day}, {time}",
-  hoverTimeRange: "{start} – {end}",
+  hoverDayTime: "{day} {time}",
   hoverTimesLength: "{times} ({length})",
   hoverWorkedAndSpan: "{worked} worked, {span} span",
   hoverBreaks: "Breaks",
@@ -476,6 +500,18 @@ export const defaultSchedulerStrings: SchedulerStrings = {
   flagReason:
     "No longer required by demand: {required} needed, {existing} exist. Kept because it is {cause}.",
   goToDate: "Go to date",
+  gridTimeCheckFailed: "The times couldn’t be checked.",
+  gridTimeChecking: "Checking times…",
+  gridTimeDate: "Date",
+  gridTimeDropHint: "Drop to set the start time",
+  gridTimeEnd: "End",
+  gridTimeInvalid: "Enter a time, such as {example}.",
+  gridTimeNoFit: "No time fits this day.",
+  gridTimeNoFitReason: "No time fits this day: {reason}",
+  gridTimeReasons: "{reasons} · {reason}",
+  gridTimeRequired: "Enter a start time.",
+  gridTimeTitle: "Set start time",
+  gridTimeTry: "Try another day or resource.",
   interval: "Interval",
   intervalDay: "Day",
   itemsCount: "{count} items",
@@ -643,6 +679,7 @@ export const defaultSchedulerStrings: SchedulerStrings = {
   scoreSearchNoteOne: "1 improvement · {seconds} s",
   scoreSearchUnit: "versions",
   scoreNotCounted: "Not counted this run",
+  mustUncounted: "A broken Must rule isn't listed here.",
   mustBreakdownTitle: "Must rules",
   mustRowRest: "Rest between shifts",
   mustRowDaysInARow: "Days in a row",
@@ -793,6 +830,10 @@ export const defaultSchedulerStrings: SchedulerStrings = {
   nextMonth: "Next month",
   previousMonth: "Previous month",
   schedulerSettings: "Scheduler settings",
+  timeFormatPatternUnread: "Can't show times: Chrona couldn't read your Power Apps time format. Set it in Power Apps (Settings > Personal settings > Formats), or pick 12-hour or 24-hour in Scheduler settings.",
+  timeFormatPatternUnreadAskAdmin: "Can't show times: Chrona couldn't read your Power Apps time format. Set it in Power Apps (Settings > Personal settings > Formats), or ask your admin to pick 12-hour or 24-hour in Scheduler settings.",
+  timeFormatSettingUnread: "Can't show times: this scheduler's Time format isn't one Chrona knows. Pick a Time format in Scheduler settings.",
+  timeFormatSettingUnreadAskAdmin: "Can't show times: this scheduler's Time format isn't one Chrona knows. Ask your admin to pick a Time format in Scheduler settings.",
   fullScreen: "Full screen",
   fullScreenExit: "Exit full screen",
   weekdaysLong: "Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday",

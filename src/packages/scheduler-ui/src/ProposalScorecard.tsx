@@ -4,6 +4,7 @@ import {
   ChevronDown12Regular,
   ChevronRight16Regular,
   ChevronUp12Regular,
+  ErrorCircle16Regular,
   Heart16Regular,
   People16Regular,
   Search16Regular,
@@ -100,7 +101,7 @@ export interface ScoreTileProps {
   /** The label's tip. */
   readonly title?: string;
   readonly note: string;
-  readonly noteTone?: "good" | "worse";
+  readonly noteTone?: "bad" | "good" | "worse";
   /** A second note line, in the warning tone: who is not checked. */
   readonly attention?: string;
   readonly testId: string;
@@ -407,6 +408,8 @@ export function ProposalScorecard(props: ProposalScorecardProps): JSX.Element {
   const mustTile = (): JSX.Element => {
     if (proposed) {
       const total = mustBreachTotal(proposed);
+      // The Must guard (MustReport.uncounted): the solver's broken verdict over counts of 0 shows as broken, with why.
+      const uncounted = mustReport?.uncounted === true;
       return (
         <Score
           attention={attention}
@@ -418,10 +421,14 @@ export function ProposalScorecard(props: ProposalScorecardProps): JSX.Element {
           }}
           icon={<ShieldCheckmark16Regular aria-hidden="true" className="chrona-sched__score-icon" />}
           label={strings.scoreMustBroken}
-          {...(now ? deltaNote(strings, total - mustBreachTotal(now), true) : { note: "" })}
+          {...(uncounted
+            ? { note: strings.mustUncounted, noteTone: "bad" as const }
+            : now
+              ? deltaNote(strings, total - mustBreachTotal(now), true)
+              : { note: "" })}
           testId="score-must"
-          tone={total > 0 ? "bad" : "good"}
-          value={String(total)}
+          tone={uncounted || total > 0 ? "bad" : "good"}
+          value={uncounted ? strings.scoreSome : String(total)}
         />
       );
     }
@@ -510,6 +517,15 @@ export function ProposalScorecard(props: ProposalScorecardProps): JSX.Element {
             );
           })}
         </ul>
+        {mustReport.uncounted ? (
+          <div className="chrona-sched__breakdown-foot" data-testid="must-uncounted">
+            <ErrorCircle16Regular
+              aria-hidden="true"
+              className="chrona-sched__breakdown-foot-icon chrona-sched__breakdown-foot-icon--bad"
+            />
+            <span>{strings.mustUncounted}</span>
+          </div>
+        ) : null}
         {foot ? (
           <div className="chrona-sched__breakdown-foot" data-testid="must-unchecked">
             <Warning16Regular aria-hidden="true" className="chrona-sched__breakdown-foot-icon" />

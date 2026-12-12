@@ -1,5 +1,6 @@
 import {
   computeVisibleEntryRange,
+  resourcesInRange,
   type VirtualEntry,
 } from "../src/rowVirtualization";
 
@@ -65,8 +66,19 @@ function assertEqual<T>(actual: T, expected: T): void {
   }
 }
 
+/** The host hears the resources of the rows a range draws: each once, in the order drawn, and nothing for a header. */
+function namesTheResourcesOfTheRowsDrawn(): void {
+  const entries = [{ id: undefined }, { id: "a" }, { id: "a" }, { id: "b" }, { id: undefined }, { id: "c" }, { id: "d" }];
+  const ids = (startIndex: number, endIndex: number): string => resourcesInRange(entries, { endIndex, startIndex }, (entry) => entry.id).join(",");
+  assertEqual(ids(0, 5), "a,b");
+  assertEqual(ids(3, 7), "b,c,d");
+  assertEqual(ids(4, 5), "");
+  assertEqual(ids(5, 99), "c,d");
+}
+
 windowsAroundTheScrollPosition();
 rendersEverythingWhenItFits();
 handlesVariableHeightsAndEdges();
+namesTheResourcesOfTheRowsDrawn();
 
 console.log("rowVirtualization tests passed");
