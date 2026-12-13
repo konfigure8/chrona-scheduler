@@ -1,133 +1,142 @@
 # Chrona Scheduler
 
-**Scheduling shouldn't need code or a data copy, so Chrona Scheduler plans your own tables in your app.**
+Chrona Scheduler's Auto Schedule plans field service work and road travel on your Dataverse tables, in Power Apps model-driven apps.
 
-A scheduling board and Auto Schedule with road-travel planning, for Power Apps model-driven apps. Built for Power Platform builders, solution architects and professional services teams. Drag and drop with the board rules is free forever. Auto Schedule is free forever for up to five resources a month, with full functionality. [See pricing](https://chrona365.com/scheduler/pricing).
+**Planners place work by hand, so Chrona Scheduler plans it on your Power Apps tables and planners check the plan.**
+
+It adds planning inside your Power Apps or Dynamics 365 app. Chrona Data Wrangler links your tables with no code. Auto Schedule plans the work and the routes in one run. The map shows every route.
 
 [**Download the latest release**](https://github.com/konfigure8/chrona-scheduler/releases) · also on [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/konfigure8ptyltd1710224923773.scheduler) · [See how Chrona Data Wrangler links your tables](https://chrona365.com/docs/scheduler/data-wrangler)
 
-![Each resource's day on the map: the board beside the map, with routes on real roads, stops numbered in visit order, and the work still to schedule](docs/images/020-board-top-down-map.png)
+![Each resource's day on the map, with the board beside it, routes on real roads, stops numbered in visit order, and the work still to schedule](docs/images/020-board-top-down-map.png)
 
-## Scheduling usually means code or a copy of your data
+## You're building the app that plans field service work
 
-Your resources and work already sit in Dataverse, shaped your way. Adding scheduling usually means custom code or a second copy of that data. Then you own the bridge, and you wonder if it will hold. Why reshape the tables a team already keeps? A scheduler should read them where they are. Without rules at the drop, planners find a missing skill or an impossible drive after the work is placed.
+The app is for field service work, such as installations, repairs, quote visits, pool cleaning, HVAC installs, maintenance and inspections. Whether you're a maker, builder or partner, the jobs, technicians and crews already sit in Dataverse tables. Your Power Apps or Dynamics 365 app may already run the rest. You want planners to open a board in it. They should check a good plan for the day, built on those tables.
 
-## Chrona Data Wrangler links your tables with no code
+## Planners place work by hand when nothing in your app plans it
 
-You know your tables best, so Chrona reads them where they are and copies nothing. Chrona Data Wrangler brings:
+Calendar controls and free boards show your jobs. At best, they let you drag them. None plans them. So what do you do? You write custom code, sync your data to a separate scheduling tool, or keep the schedule in a spreadsheet. None is something you want to own. Meanwhile planners place each job by hand. Software should place the work, and a planner should check the plan.
 
-- Filters and conditions on what is planned
-- A picker for any table in your environment
-- A relationship walker that follows lookups
-- Modifiers for a column in the wrong shape
-- A live preview of the value read for a sample record
+## Chrona Scheduler plans the work and optimizes routes on your own tables
 
-Auto Schedule runs on Timefold's constraint solver and plans road travel, with every route on a map.
+Nobody wants to maintain planning code, a sync or a spreadsheet. Chrona adds the planning inside your app, on tables that already hold what a plan needs.
 
-| ![Filter conditions](docs/images/020-data-wrangler-filter-conditions.png) | ![Table picker](docs/images/020-data-wrangler-table-picker.png) |
-| --- | --- |
-| A filter on an availability source: only Roster shifts rows whose Status equals "2 Published" count, with conditions and groups. | The table picker lists every table in the environment and shows the ones that fit the assignment: those with a lookup to the resource table. |
-| ![Relationship walker](docs/images/020-data-wrangler-relationship-walker.png) | ![Modifier](docs/images/020-data-wrangler-modifier.png) |
-| The relationship walker two lookups deep, with search: Work order › Customer › Account, ending on the Key technician lookup. | A modifier on a field: Estimated minutes read as a length of time, so 90 becomes 1 h 30 min, checked against all 127 work orders. |
-| ![Live values](docs/images/020-data-wrangler-work-fields-live-values.png) | |
-| Work fields: each thing Chrona needs, your column for it, and the value read live for the sample work order. | |
+- **Chrona Data Wrangler** links your resource table and any work table with a lookup to it, with no code. Each field shows its live value.
+- **Auto Schedule** assigns open jobs (work items) to resources with the right skills, hours and territory. Timefold solver, not generative AI.
+- **Routes and map** plan the road travel between jobs and draw each route, with stops in visit order.
+- **Skills, rules, territory and preferences** come from your own tables. Auto Schedule follows them and the board rules.
 
-**One example run, on sample data.** A plan made without travel planning took 11 h 5 min and 438 km. Auto Schedule's plan for the same 25 stops took 6 h 40 min and 236 km. That is 4 h 25 min and 202 km less travel.
+**One example run, on sample data.** The real solver planned the same 25 stops twice, once with travel planning off and once on. The first plan took 11 h 5 min and 438 km. The second took 6 h 40 min and 236 km. That is 4 h 25 min and 202 km less travel.
 
-![Auto Schedule's review on the Timeline: proposed changes outlined on each row, the map beside it, and the whole day's travel before and proposed](docs/images/020-auto-schedule-review-timeline.png)
+![Auto Schedule's review on the Timeline, with proposed changes outlined on each row, the map beside it, and the whole day's travel before and proposed](docs/images/020-auto-schedule-review-timeline.png)
 
-## Install, link your tables, then plan
+![The map made large, with five technicians' routes for the day on real roads, numbered in visit order](docs/images/020-map-routes-large.png)
 
-1. Install the solution and add the **Chrona Scheduler** table to your app.
-2. Link your two tables in Chrona Data Wrangler, adding availability, skills with dates, territories and preferences.
-3. Drag work onto resources, with each drop checked: **Missing skill**, **Outside working hours**, **Not available**, **Travel doesn't fit**.
-4. Run Auto Schedule, review each route on the map, then **Apply** what you keep.
+Drag and drop with the board rules is free forever. Auto Schedule is free forever for up to five resources a month, with full functionality. [See pricing](https://chrona365.com/scheduler/pricing).
 
-Your data stays put because nothing is copied and nothing leaves your environment until you connect Chrona for Auto Schedule.
+## Four steps from tables to plan
 
-| ![Availability](docs/images/020-data-wrangler-availability.png) | ![Skills with dates](docs/images/020-data-wrangler-skills-with-dates.png) |
-| --- | --- |
-| Availability: usual working hours and flexible breaks. | Skills from a related table, with valid-from and valid-to columns and the sample technician's values read live. |
-| ![Preferences](docs/images/020-data-wrangler-preferences.png) | ![Territories](docs/images/020-data-wrangler-territories.png) |
-| Preferred and excluded technicians read from your data: the equipment's usual technician, the customer account's key technician and the customer's blocked technicians. | Territories: where each technician works, read through a related table. |
+1. **Install.** An administrator imports the Chrona Scheduler solution, and you add its table to your app.
+2. **Link.** Pick a resource table and a work table with a lookup to it, with no code.
+3. **Plan.** Run Auto Schedule, then see the plan.
+4. **Review.** Keep or drop each change, then **Apply**.
 
-| ![Missing skill](docs/images/020-drag-rule-missing-skill.png) | ![Rules](docs/images/020-rules-choices.png) |
-| --- | --- |
-| Dragging a work order onto a technician who lacks the skill: the board says why before you drop. | Rules: missing skill, outside working hours, not available and travel that doesn't fit. Each is Off, Warn or Don't allow. |
-| ![Resource card](docs/images/020-board-resource-card.png) | |
-| A resource's card: skills with their dates, territory, and each day's availability, read from your own tables. | |
-
-![The map made large: five technicians' routes for the day on real roads, numbered in visit order](docs/images/020-map-routes-large.png)
+**Worried about your data?** Tables aren't copied, and a run sends no names and changes nothing before you apply.
 
 ## Download Chrona Scheduler and link your first tables
 
-Download `ChronaScheduler-<version>.zip` from the [latest release](https://github.com/konfigure8/chrona-scheduler/releases). Import `01-ChronaScheduler_<version>_managed.zip` under **Solutions**, **Import solution**. Give your users the **Chrona Scheduler User** role. The [install guide](docs/install.md) walks every step with the platform's own wording.
+Download `ChronaScheduler-<version>.zip` from the [latest release](https://github.com/konfigure8/chrona-scheduler/releases). Import `01-ChronaScheduler_<version>_managed.zip` under **Solutions**, **Import solution**. Give your users the **Chrona Scheduler User** role. The [install guide](docs/install.md) has every step.
 
-[**Download the latest release**](https://github.com/konfigure8/chrona-scheduler/releases) · [See how Chrona Data Wrangler links your tables](https://chrona365.com/docs/scheduler/data-wrangler)
+Auto Schedule needs your organization's Chrona account. An administrator connects it once in **Scheduler settings**, with no sign-up form.
 
-## Without Chrona, you build and keep the scheduler yourself
+You need Dataverse tables and a model-driven app. For routes, each job needs a latitude and longitude. Chrona doesn't turn addresses into map points.
 
-You write the bridge, copy the data and keep both in step. Planners place work by eye and learn of a broken rule afterwards. Nobody plans the road travel, so the day's drives are whatever the order of work makes them. When your tables change, the bridge is yours to fix.
+[**Download the latest release**](https://github.com/konfigure8/chrona-scheduler/releases) · [See how Chrona Data Wrangler links your tables](https://chrona365.com/docs/scheduler/data-wrangler) · [See pricing](https://chrona365.com/scheduler/pricing)
 
-## With Chrona, your app plans the work
+## Without Chrona, you build the planning yourself
 
-Your app schedules on the tables it already has. Planners see the reason before they drop. Auto Schedule proposes a plan with each route on a map, and you keep, drop and apply. You shipped scheduling without a scheduling engine of your own, and your data stayed where it was.
+Your time goes to code, a sync or a spreadsheet, not the app you meant to ship. Planners keep placing jobs by hand, one at a time. The team pays for it in planner time, every day.
+
+## With Chrona, planners check the plan instead of building it
+
+Auto Schedule proposes a plan and draws each route on the map. Planners keep, drop or move what they choose. Apply saves the plan to your own rows, so the rest of your app can use it. You own no planning code, no sync and no spreadsheet. You're the one whose app gives planners a plan to check, on tables the organization already keeps.
 
 [**Download the latest release**](https://github.com/konfigure8/chrona-scheduler/releases) · [See how Chrona Data Wrangler links your tables](https://chrona365.com/docs/scheduler/data-wrangler)
 
 ## Questions
 
-### Is there a free scheduling board for Power Apps model-driven apps?
+### What is Chrona Scheduler?
 
-Yes. Chrona Scheduler is a managed solution that puts a scheduling board on each scheduler's record in your model-driven app. Drag and drop with the board rules is free forever. Auto Schedule is free forever for up to five resources a month, with full functionality. [See pricing](https://chrona365.com/scheduler/pricing).
+Chrona Scheduler is field service scheduling software for Power Apps model-driven apps on Microsoft Dataverse. It adds planning inside your app, alongside what you already built. Chrona Data Wrangler links your tables with no code. Auto Schedule plans the work and the road travel between visits, with every route on a map. It follows your skills, rules, territories and preferences. Planners then adjust the plan on the board. The board is a Power Apps component framework (PCF) code component, packaged as a managed solution. It plans the jobs your tables hold, so it isn't tied to one trade.
 
 ### How do I schedule my own Dataverse tables without code?
 
-Use Chrona Data Wrangler. Open it from the board's gear: **Data** > **Start setup**. Pick one table of resources and one table of work with a lookup to it. Map each field to a column, a linked record or a fixed value, check the live preview, then **Review** and **Activate**.
+Use Chrona Data Wrangler, which lets makers link tables with no code, inside your app. Open it from the board's gear, under **Data** > **Start setup**. Pick a resource table and any work table with a lookup to it, such as technicians and work orders. Map each field to a column, a linked record or a fixed value, and check the live preview. Then **Review** and **Activate**. Virtual and external tables can't be used. An AI agent connected to the Chrona MCP server can set it up with you. Start with one small, representative planning problem. See [Set it up with an agent](https://chrona365.com/docs/scheduler/data-wrangler#set-it-up-with-an-agent).
+
+### How does Auto Schedule plan the work?
+
+Auto Schedule is a planning engine built on the Timefold constraint solver, not generative AI. In one run it assigns open jobs (work items) to resources with the right skills, hours and territory. It scores each whole plan against your rules. Rules that must hold come first. Planning goals then choose between the plans that keep them. In **Fixed date** it picks who does each work item. In **Date range** it also picks the day and the time, inside each work item's time window. You review the proposal on the board, **Keep** or **Drop** each change, then **Apply** what you kept. See [Auto Schedule](https://chrona365.com/docs/scheduler/auto-schedule).
+
+### How do I optimize technician routes in Power Apps?
+
+Chrona Scheduler's Auto Schedule optimizes technician routes in Power Apps by planning the road travel between jobs. It plans along roads, not straight lines. **Map** shows each resource's route for a day. It shows each route before the run and as proposed, with the travel time and distance the plan saves. Travel and the map cover the USA, Canada, Europe, Australia and New Zealand, with no map account or key. For routes, each job and each resource's start needs a latitude and a longitude. Chrona doesn't turn addresses into map points, but an address control from the PCF Gallery can fill the columns. See [Travel times](https://chrona365.com/docs/scheduler/travel-times) and [The map](https://chrona365.com/docs/scheduler/map).
+
+### How do skills, rules, territory and preferences work?
+
+Auto Schedule uses the skills, rules, territories and preferences in your own tables. Work goes only to a resource that has every skill it needs, with the skill's valid dates. Territories say where each resource works and where each work item is. Preferred resources guide the plan, and excluded resources never get that work item. Availability covers usual hours, shifts, time off and fixed or flexible breaks. Four rules check each drop. They are **Missing skill**, **Outside working hours**, **Not available** and, with travel, **Travel doesn't fit**. Each is **Off**, **Warn** or **Don't allow** in **Scheduler settings** > **Rules**. **Assign anyway** saves a blocked drop and marks it. Auto Schedule follows the same rules.
 
 ### Does Chrona Scheduler copy my data?
 
-No. The board reads your rows and saves every drag to them. Chrona Data Wrangler links your tables and copies nothing.
+No, your tables aren't copied. Chrona Data Wrangler reads them where they are, and the board saves each drag to your own work rows. Until you connect Chrona, nothing leaves your environment. A run then sends what it needs to plan. That is times, skills and territories as codes, and coordinates for travel. It sends no names, labels or notes, and each resource goes under a scrambled code. Chrona keeps the travel times it works out, so later runs reuse them. An Auto Schedule run changes nothing in your rows until you select **Apply**. Each scheduler's settings are saved in a row of the Chrona Scheduler table.
 
-### Which record types does Chrona Data Wrangler read?
+### How is Chrona Scheduler different from the Power Apps calendar control?
 
-Resources and work, plus availability from your own tables, skills with their dates, territories, and preferred or excluded resources. Filters and conditions choose which resources and work are planned. Modifiers reshape a column in the wrong shape.
+Chrona Scheduler adds lanes for each resource, drag and drop, rule checks and Auto Schedule. The calendar control shows one table by day, week or month. [See the calendar control comparison](https://chrona365.com/scheduler/compare/calendar-control).
 
-### What rules does the board check when I drag work?
+### What do I need before I install Chrona Scheduler, and who sets it up?
 
-**Missing skill**, **Outside working hours**, **Not available** and, with travel on, **Travel doesn't fit**. Each is **Off**, **Warn** or **Don't allow** in **Scheduler settings** > **Rules**. The board says why before you drop.
+You need Dataverse tables and a model-driven app. For routes, each job and each resource's start needs a latitude and longitude. Chrona doesn't turn addresses into map points, but an address control from the PCF Gallery can fill the columns. Travel works in the USA, Canada, Europe, Australia and New Zealand, and one run plans inside one region. An administrator imports the solution and connects Auto Schedule once. A maker then sets up the board with no code. It runs under your app's Power Apps licenses, and only Auto Schedule uses a Chrona account. Microsoft's license rules apply to its own tables. Creating, changing or deleting rows in the work order, bookable resource and booking tables needs a Dynamics 365 license.
 
-### Does it plan routes and show them on a map?
+### Can I deliver Chrona Scheduler to my clients as a Power Platform partner?
 
-Yes. With **Plan travel between locations** on, Auto Schedule plans road travel between work items in the USA, Canada, Europe, Australia and New Zealand. **Map** shows each resource's route for a day, and in review it shows the routes before the run and proposed, with the travel the plan saves. Travel times and the map are included: you need no map account and no key. See [Travel times](https://chrona365.com/docs/scheduler/travel-times) and [The map](https://chrona365.com/docs/scheduler/map).
-
-### Do I need a Chrona account?
-
-Not for drag and drop or for Chrona Data Wrangler. Auto Schedule needs your organisation's Chrona account. An administrator connects the environment in **Scheduler settings** > **Auto Schedule** > **Connect**, with no sign-up form.
-
-### What does Auto Schedule send to Chrona?
-
-Until you connect, nothing leaves your environment. A run then sends the work items and resources of its planning window: their times, their skills and territories as codes, and with travel on their coordinates. A resource goes as a keyed one-way hash of its id. No names, labels or notes travel. Nothing is written to your rows until you select **Apply**.
-
-### Does Chrona Scheduler need a licence of its own?
-
-No. It's a code component in your model-driven app and runs under the Power Apps licences the app already has. It's a managed solution: it installs, updates and uninstalls the way every managed solution does.
+Yes, you can deliver it to your clients. Install it in each client's environment and link their tables with Chrona Data Wrangler, with no code per client. An agent connected to the Chrona MCP server can set it up with you. To talk about delivering it to clients, [contact Chrona](https://chrona365.com/contact).
 
 ### Which layouts and languages does it have?
 
-**Timeline**, **Roster grid** and **Top-down**, with the map beside each. English, German, French, Spanish, Portuguese, Brazilian Portuguese, Dutch and Italian, in your app's Fluent theme, light or dark. There's no phone layout yet.
+Chrona Scheduler has three layouts and eight languages. The layouts are **Timeline**, **Roster grid** and **Top-down**, with the map beside each. The languages are English, German, French, Spanish, Portuguese, Brazilian Portuguese, Dutch and Italian. They follow your app's Fluent theme, light or dark. The board is built for web and tablet.
 
 ### Is the source code available?
 
-Yes. The source of the board and Chrona Data Wrangler for each release is in [src](src/), under [PolyForm Shield 1.0.0](LICENSE.md): use it, change it and share it for anything except a product that competes with Chrona.
+Yes, the code is public in [src](src/), under [PolyForm Shield 1.0.0](LICENSE.md). It holds the board and Chrona Data Wrangler for each release. Use it, change it and share it for anything except a product that competes with Chrona.
+
+### Is Chrona Scheduler free?
+
+Yes. Drag and drop with the board rules is free forever. Auto Schedule is free forever for up to five resources a month, with full functionality. Auto Schedule needs your organization's Chrona account. An administrator selects **Connect** in **Scheduler settings**. Chrona then creates the account, with no sign-up form. [See pricing](https://chrona365.com/scheduler/pricing).
+
+## Screenshots
+
+| ![Table picker](docs/images/020-data-wrangler-table-picker.png) | ![Filter conditions](docs/images/020-data-wrangler-filter-conditions.png) |
+| --- | --- |
+| The table picker lists every table in the environment. It shows the ones that fit, those with a lookup to the resource table. | A filter on an availability source counts only Roster shifts rows whose Status equals "2 Published", with conditions and groups. |
+| ![Relationship walker](docs/images/020-data-wrangler-relationship-walker.png) | ![Modifier](docs/images/020-data-wrangler-modifier.png) |
+| The relationship walker follows two lookups, from Work order to Customer to Account, ending on Key technician. | A modifier reads Estimated minutes as a length of time, so 90 becomes 1 h 30 min. It is checked against all 127 work orders. |
+| ![Live values](docs/images/020-data-wrangler-work-fields-live-values.png) | ![Availability](docs/images/020-data-wrangler-availability.png) |
+| Work fields show each thing Chrona needs, your column for it, and the value read live. | Availability covers usual working hours and flexible breaks. |
+| ![Skills with dates](docs/images/020-data-wrangler-skills-with-dates.png) | ![Preferences](docs/images/020-data-wrangler-preferences.png) |
+| Skills come from a related table, with valid-from and valid-to columns and the sample technician's values read live. | Preferred and excluded technicians are read from your data in three ways. |
+| ![Territories](docs/images/020-data-wrangler-territories.png) | ![Missing skill](docs/images/020-drag-rule-missing-skill.png) |
+| Territories show where each technician works, read through a related table. | Dragging a work order onto a technician who lacks the skill shows why, before you drop. |
+| ![Rules](docs/images/020-rules-choices.png) | ![Resource card](docs/images/020-board-resource-card.png) |
+| The rules cover missing skill, outside working hours, not available and travel that doesn't fit. Each is Off, Warn or Don't allow. | A resource's card shows skills with their dates, territory and each day's availability, read from your own tables. |
 
 ## Documentation and support
 
 [Install guide](docs/install.md) · [Set up on your own tables](https://chrona365.com/docs/scheduler/data-wrangler) · [The board](https://chrona365.com/docs/scheduler/board) · [Auto Schedule](https://chrona365.com/docs/scheduler/auto-schedule) · [Scheduler settings](https://chrona365.com/docs/scheduler/settings) · [Where things are set up](docs/configure.md) · [Questions](docs/faq.md) · [All pages](docs/README.md) · [llms.txt](llms.txt) for agents
 
-- Something broke: open an [issue](https://github.com/konfigure8/chrona-scheduler/issues/new/choose).
-- A question or an idea: start a [discussion](https://github.com/konfigure8/chrona-scheduler/discussions).
-- Anything private: support@chrona365.com.
-- Rostering staff rather than scheduling work? See [Chrona Workforce Scheduler](https://chrona365.com/workforce).
+- If something broke, open an [issue](https://github.com/konfigure8/chrona-scheduler/issues/new/choose).
+- For a question or an idea, start a [discussion](https://github.com/konfigure8/chrona-scheduler/discussions).
+- For anything private, write to support@chrona365.com.
+- To roster staff rather than schedule work, see [Chrona Workforce Scheduler](https://chrona365.com/workforce).
 
 Built by Chrona, [chrona365.com](https://chrona365.com).
