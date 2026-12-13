@@ -181,7 +181,7 @@ importers:
         version: 15.15.0
       pcf-scripts:
         specifier: ^1
-        version: 1.51.1(esbuild@0.25.12)(eslint@9.39.5)(typescript@5.9.3)
+        version: 1.51.1(esbuild@0.25.12)(eslint@9.39.5)(postcss@8.5.35)(typescript@5.9.3)
       pcf-start:
         specifier: ^1
         version: 1.51.1
@@ -236,7 +236,7 @@ importers:
         version: 15.15.0
       pcf-scripts:
         specifier: ^1
-        version: 1.51.1(esbuild@0.25.12)(eslint@9.39.5)(postcss@8.5.35)(typescript@5.9.3)
+        version: 1.51.1(esbuild@0.25.12)(eslint@9.39.5)(typescript@5.9.3)
       pcf-start:
         specifier: ^1
         version: 1.51.1

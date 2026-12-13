@@ -6,7 +6,7 @@ A scheduling board and Auto Schedule with road-travel planning, for Power Apps m
 
 [**Download the latest release**](https://github.com/konfigure8/chrona-scheduler/releases) · also on [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/konfigure8ptyltd1710224923773.scheduler) · [See how Chrona Data Wrangler links your tables](https://chrona365.com/docs/scheduler/data-wrangler)
 
-![The board on Roster grid with the map open: the day's routes on roads with numbered stops, and the work orders still to schedule](docs/images/020-board-roster-grid-map.png)
+![Each resource's day on the map: the board beside the map, with routes on real roads, stops numbered in visit order, and the work still to schedule](docs/images/020-board-top-down-map.png)
 
 ## Scheduling usually means code or a copy of your data
 
@@ -54,6 +54,8 @@ Your data stays put because nothing is copied and nothing leaves your environmen
 | ![Missing skill](docs/images/020-drag-rule-missing-skill.png) | ![Rules](docs/images/020-rules-choices.png) |
 | --- | --- |
 | Dragging a work order onto a technician who lacks the skill: the board says why before you drop. | Rules: missing skill, outside working hours, not available and travel that doesn't fit. Each is Off, Warn or Don't allow. |
+| ![Resource card](docs/images/020-board-resource-card.png) | |
+| A resource's card: skills with their dates, territory, and each day's availability, read from your own tables. | |
 
 ![The map made large: five technicians' routes for the day on real roads, numbered in visit order](docs/images/020-map-routes-large.png)
 
