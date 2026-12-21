@@ -264,8 +264,8 @@ async function main(): Promise<void> {
     assert.deepEqual(answer.names, { resource: "Technician", resources: "Technicians", work: "Work orders", workItem: "Work order" });
     assert.equal(answer.mode, "fixedDate");
     assert.equal(answer.revision, resources.revision);
-    assert.equal(answer.resourceTable, "new_technician");
-    assert.equal(answer.workTable, "new_workorder");
+    assert.equal(answer.resourceTable, "fsdemo_technician");
+    assert.equal(answer.workTable, "fsdemo_workorder");
     assert.equal(answer.whole, true);
     assert.equal(answer.resources?.length, 3);
     assert.equal(answer.work?.length, 6, "both pages of the work");
@@ -383,7 +383,7 @@ async function main(): Promise<void> {
   }
   // One part refused refuses the read, though the others answered.
   {
-    const forbidden = { code: "forbidden", message: "You need Read access to the table Work Orders.", parameters: [{ name: "table", value: "new_workorder" }, { name: "tableName", value: "Work Orders" }] };
+    const forbidden = { code: "forbidden", message: "You need Read access to the table Work Orders.", parameters: [{ name: "table", value: "fsdemo_workorder" }, { name: "tableName", value: "Work Orders" }] };
     const { call } = server((request) => (request.part === "resources" ? done(resources) : request.part === "work" ? refused(forbidden, 403) : refused(notManual)));
     const failure = refusal(await readBoard(call, SCHEDULER, WINDOW, always));
     assert.equal(failure.code, "forbidden");

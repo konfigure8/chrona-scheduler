@@ -18,6 +18,7 @@ import {
   shownChange,
   shownSettled,
   warnedAfter,
+  warnedWithout,
 } from "./boardManual";
 import type { PlacementCheck } from "./boardPlacement";
 import type { ReadWork } from "./boardRead";
@@ -96,6 +97,8 @@ export interface BoardManual {
   readonly settle: () => void;
   /** The board read everything anew: no warning of an earlier save is kept. */
   readonly forget: () => void;
+  /** The records' own check judges these work items now: the warnings their saves answered are no longer kept. */
+  readonly forgetWork: (ids: readonly string[]) => void;
 }
 
 const idOf = (id: string): string => id.replace(/[{}]/g, "").toLowerCase();
@@ -386,5 +389,7 @@ export function useBoardManual(args: {
 
   const forget = React.useCallback((): void => setWarned((before) => (before.size === 0 ? before : new Map())), []);
 
-  return { asking, checkResult, dismiss, forget, lookupRows, notice, save, settle, shown, waiting: saveBusy.busy, warned };
+  const forgetWork = React.useCallback((ids: readonly string[]): void => setWarned((before) => warnedWithout(before, ids)), []);
+
+  return { asking, checkResult, dismiss, forget, forgetWork, lookupRows, notice, save, settle, shown, waiting: saveBusy.busy, warned };
 }

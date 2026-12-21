@@ -275,6 +275,8 @@ export const germanWords: SetupWords = {
     emptyFills: "Leer · Die automatische Planung füllt es",
     emptyPin: "Leer · wird beim Anheften gesetzt",
     emptyTravel: "Leer · Chrona füllt es",
+    travelKm: "{km} km",
+    travelUnread: "Keine von Chrona gespeicherte Wegezeit. Wählen Sie eine Spalte, in die sonst nichts schreibt.",
     defaultTag: "Standard",
     failsFor: "{what} ({count} {records}):",
     defaultFor: "Standardwert verwendet ({count} {records}):",

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="Chrona" constructor="SchedulerBoard" version="2.0.6156" display-name-key="Ctl_SchedulerBoard" description-key="Ctl_SchedulerBoard_Desc" control-type="virtual">
+  <control namespace="Chrona" constructor="SchedulerBoard" version="2.1.6408" display-name-key="Ctl_SchedulerBoard" description-key="Ctl_SchedulerBoard_Desc" control-type="virtual">
     <!--
       The scheduling board on a scheduler's form (chr_chronaschedulercalendar):
       the scheduler's resources as rows and its work as bars, read through the

@@ -1,6 +1,6 @@
 # Chrona Scheduler source
 
-The source of the Chrona Scheduler controls in release 0.2.0. To use the scheduler, install the managed solution from the [releases](https://github.com/konfigure8/chrona-scheduler/releases); you do not need to build it.
+The source of the Chrona Scheduler controls in release 0.2.1. To use the scheduler, install the managed solution from the [releases](https://github.com/konfigure8/chrona-scheduler/releases); you do not need to build it.
 
 | Folder | What it holds |
 | --- | --- |

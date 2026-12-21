@@ -924,6 +924,12 @@
   <data name="sbWarnPinned" xml:space="preserve">
     <value>Fissato: la pianificazione automatica lo lascia qui.</value>
   </data>
+  <data name="sbWarnPinnedMany" xml:space="preserve">
+    <value>{count} di {total} fissati con un avviso. La pianificazione automatica lascia qui il lavoro fissato.</value>
+  </data>
+  <data name="sbWarnSavedMany" xml:space="preserve">
+    <value>{count} di {total} salvati con un avviso</value>
+  </data>
   <data name="sbManualNotSaved" xml:space="preserve">
     <value>{name} non è stato salvato</value>
   </data>

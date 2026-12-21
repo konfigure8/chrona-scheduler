@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Badge, Button, Dropdown, Link, MessageBar, MessageBarActions, MessageBarBody, Option, Radio, RadioGroup, Spinner, Tab, TabList, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, mergeClasses } from '@fluentui/react-components';
 import { Add16Regular, Board20Regular, CheckmarkCircle16Filled, Circle16Regular, Clock20Regular, ErrorCircle12Filled, ErrorCircle16Filled, Filter20Regular, Info16Regular, Location20Regular, People20Regular, Ribbon20Regular, Warning12Filled, Warning16Filled, Warning16Regular } from '@fluentui/react-icons';
 import { KEEP_CASE, L, LANG, fill } from './setupWords';
-import { DATE_LOCALES, NO_FIELDS, columnsUsed, tooShortText, fieldInfoKey, tablesOfPath, territoriesKey, territoriesSet, territoriesState, territoriesSummary, territoryCardsOf, workTerritoryOf, placeTarget, preferencesKey, preferencesOf, preferencesState, preferencesSummary, rowsTable, skillRows, skillSourcesOf, skillsKey, skillsState, skillsSummary, trailStep, availabilityKey, availabilityState, availabilitySummary, NO_WHICH, PLACE_END_LOCATION, RECORD_WORDS, SIDE_KEY, canonical, causeText, codeKnown, countsText, deniedText, endLocationOf, failureOf, fieldCodeKnown, fieldGroups, fieldProblemText, fieldProblems, fieldsAnswerOf, fieldsKey, fieldsShown, fieldsState, fieldsSummary, filterCodeKnown, filterOf, filterPlace, fixedText, fixedType, isCoordinate, isMatching, isRecordList, matchFixOf, modeOf, pathLabels, pickColumn, pickFixed, pickNotUsed, placeOf, putFilter, recordProblemText, rowState, sampleValue, sectionsOf, setEndIncluded, setEndLocation, setFixed, setModifiers, shownText, markWord, rowMark, valueOf, warningText, whichAnswerOf, whichKey, whichState, whichSummary } from './setupLogic';
+import { DATE_LOCALES, NO_FIELDS, columnsUsed, tooShortText, fieldInfoKey, tablesOfPath, territoriesKey, territoriesSet, territoriesState, territoriesSummary, territoryCardsOf, workTerritoryOf, placeTarget, preferencesKey, preferencesOf, preferencesState, preferencesSummary, rowsTable, skillRows, skillSourcesOf, skillsKey, skillsState, skillsSummary, trailStep, availabilityKey, availabilityState, availabilitySummary, NO_WHICH, PLACE_END_LOCATION, RECORD_WORDS, SIDE_KEY, canonical, causeText, codeKnown, countsText, deniedText, endLocationOf, failureOf, fieldCodeKnown, fieldGroups, fieldProblemText, fieldProblems, fieldsAnswerOf, fieldsKey, fieldsShown, fieldsState, fieldsSummary, filterCodeKnown, filterOf, filterPlace, fixedText, fixedType, isCoordinate, isMatching, isRecordList, matchFixOf, modeOf, pathLabels, pickColumn, pickFixed, pickNotUsed, placeOf, putFilter, recordProblemText, rowState, sampleValue, sectionsOf, setEndIncluded, setEndLocation, setFixed, setModifiers, shownText, travelSaid, markWord, rowMark, valueOf, warningText, whichAnswerOf, whichKey, whichState, whichSummary } from './setupLogic';
 import type { CauseDoc, RowMark, Conditions, Config, DraftDoc, Failure, FieldRow, FieldsAnswer, FieldsCheck, Fit, FixedDoc, ModeInfo, Names, PathDoc, PickerOf, RecordRef, SampleDoc, SectionKey, Side, SkillSide, SkillSourceDoc, StateKind, Tables, WhichCheck } from './setupLogic';
 import { BELOW, CHECK_DRAFT, Explain, Info, LIST, NeedConnect, ReadFail, RecordNames, UNREADABLE, Under, ask, logFailure, useReveal } from './setupShell';
 import type { Actions, Answer, Styles } from './setupShell';
@@ -721,6 +721,8 @@ export function TableStep(props: TableStepProps) {
         let valueView: JSX.Element;
         /** There is a value to show, or one is waited for: a stacked row has its value line only then. */
         let hasValue = true;
+        // The Travel column holds text that is no travel Chrona saved: the row's mark is the warning's, not the tick.
+        let travelUnread = false;
         // A field that is not used reads so at once: there is nothing to wait for.
         if (!value) {
             valueView = <span className={s.soft}>{info.required ? '–' : L.notUsed}</span>;
@@ -739,6 +741,16 @@ export function TableStep(props: TableStepProps) {
                 </span>
             );
         } else if (!shown.final.type) valueView = <span className={s.soft}>{written ? (field === 'pinned' ? L.emptyPin : field === 'travel' ? L.emptyTravel : L.emptyFills) : L.empty}</span>;
+        // The Travel column holds Chrona's own document: the cell says its trip in words, or that the text is none.
+        else if (field === 'travel' && travelSaid(shown.final.text, L) === null) {
+            travelUnread = true;
+            valueView = (
+                <span className={s.valueProblem} data-value-problem="travel_unread">
+                    <span className={s.warn}><Warning12Filled /></span>
+                    <span>{L.travelUnread}</span>
+                </span>
+            );
+        } else if (field === 'travel') valueView = <span data-travel-trip="">{travelSaid(shown.final.text, L)}</span>;
         else {
             valueView = (
                 <span>
@@ -852,7 +864,7 @@ export function TableStep(props: TableStepProps) {
                         </div>
                     ))}
                 </TableCell>
-                <TableCell className={mergeClasses(s.cellTop, s.stateCell, narrow && s.stackCell, narrow && s.stackState)}><StateGlyph kind={rowMark(kind, warnings.length + groups.length - stopping)} styles={s} /></TableCell>
+                <TableCell className={mergeClasses(s.cellTop, s.stateCell, narrow && s.stackCell, narrow && s.stackState)}><StateGlyph kind={rowMark(kind, warnings.length + groups.length - stopping + (travelUnread ? 1 : 0))} styles={s} /></TableCell>
             </TableRow>
         );
     };

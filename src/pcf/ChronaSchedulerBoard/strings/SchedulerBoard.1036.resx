@@ -924,6 +924,12 @@
   <data name="sbWarnPinned" xml:space="preserve">
     <value>Épinglé : la planification automatique le laisse ici.</value>
   </data>
+  <data name="sbWarnPinnedMany" xml:space="preserve">
+    <value>{count} sur {total} épinglés avec un avertissement. La planification automatique laisse le travail épinglé ici.</value>
+  </data>
+  <data name="sbWarnSavedMany" xml:space="preserve">
+    <value>{count} sur {total} enregistrés avec un avertissement</value>
+  </data>
   <data name="sbManualNotSaved" xml:space="preserve">
     <value>{name} n’a pas été enregistré</value>
   </data>

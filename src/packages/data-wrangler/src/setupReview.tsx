@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Badge, Button, Dialog, DialogSurface, Dropdown, Link, Option, Spinner, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, mergeClasses, useId } from '@fluentui/react-components';
 import { CheckmarkCircle16Filled, CheckmarkCircle20Filled, ChevronDown16Regular, ChevronRight16Regular, Circle16Regular, Circle20Regular, Dismiss12Regular, ErrorCircle12Filled, ErrorCircle16Filled, ErrorCircle20Filled, Open12Regular, Warning12Filled, Warning16Filled, Warning16Regular, Warning20Filled } from '@fluentui/react-icons';
 import { L, LANG, fill } from './setupWords';
-import { NOBODY_HOLDS, SKILL_PLACE, parameterOf, LIST_COLUMN_WORDS, LIST_NARROW_WIDTH, MEANING_WORDS, PLACE_WORK_TERRITORY, TERRITORY_MEANING_WORDS, lineCell, listColumns, territoryGroups, territoryRecordText, workTerritoryOf, validityText, DATE_LOCALES, NO_FILTER, NO_WHOLE, RECORD_WORDS, SIDE_KEY, canonical, causeText, changeLabel, failureOf, fieldCodeKnown, fieldGroups, filterCodeKnown, listRequest, matchFixOf, placeLabel, placeOf, placeStillWrong, placeTarget, recordDetailOf, recordPageOf, recordProblemText, reviewAnswerOf, reviewLine, saidMissing, saidText, setupProblemText, shownText, valueOf } from './setupLogic';
+import { NOBODY_HOLDS, SKILL_PLACE, parameterOf, LIST_COLUMN_WORDS, LIST_NARROW_WIDTH, MEANING_WORDS, PLACE_WORK_TERRITORY, TERRITORY_MEANING_WORDS, lineCell, listColumns, territoryGroups, territoryRecordText, workTerritoryOf, validityText, DATE_LOCALES, NO_FILTER, NO_WHOLE, RECORD_WORDS, SIDE_KEY, canonical, causeText, changeLabel, failureOf, fieldCodeKnown, fieldGroups, filterCodeKnown, listRequest, matchFixOf, placeLabel, placeOf, placeStillWrong, placeTarget, recordDetailOf, recordPageOf, recordProblemText, reviewAnswerOf, reviewLine, saidMissing, saidText, setupProblemText, shownText, travelSaid, valueOf } from './setupLogic';
 import type { CauseDoc, ChangesDoc, Config, DraftDoc, Failure, FieldInfo, FieldRow, FixedDoc, ListFilter, ModeInfo, Names, ProblemGroup, ReadState, RecordDetailDoc, RecordLineDoc, RecordPage, SaidDoc, Side, StepKey, WholeCheck } from './setupLogic';
 import { BELOW, CHECK_DRAFT, Info, LIST, NeedConnect, ReadFail, ReadWait, SearchInput, UNREADABLE, Under, ask, logFailure } from './setupShell';
 import type { Actions, Styles } from './setupShell';
@@ -459,6 +459,17 @@ export function RecordDialog(props: { open: RecordOpen; table: string; tableLabe
                 </span>
             );
         if (!shown.final.type) return <span className={s.soft}>{info.use !== 'read' ? (row.key === 'pinned' ? L.emptyPin : row.key === 'travel' ? L.emptyTravel : L.emptyFills) : L.empty}</span>;
+        // The Travel column holds Chrona's own document: the cell says its trip in words, or that the text is none.
+        if (row.key === 'travel') {
+            const trip = travelSaid(shown.final.text, L);
+            if (trip !== null) return <span data-travel-trip="">{trip}</span>;
+            return (
+                <span className={s.valueProblem} data-value-problem="travel_unread">
+                    <span className={s.warn}><Warning12Filled /></span>
+                    <span>{L.travelUnread}</span>
+                </span>
+            );
+        }
         return (
             <span>
                 {shown.final.type === 'boolean' && shown.final.text === 'Yes' ? L.yes : shown.final.type === 'boolean' && shown.final.text === 'No' ? L.no : shownText(shown.final, set ? set.endDateIncluded : undefined, row.key === 'windowEnd', DATE_LOCALES[LANG] || 'en-GB', L)}

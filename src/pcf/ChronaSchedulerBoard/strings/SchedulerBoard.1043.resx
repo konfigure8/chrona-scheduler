@@ -924,6 +924,12 @@
   <data name="sbWarnPinned" xml:space="preserve">
     <value>Vastgezet: ‘Automatisch plannen’ laat het hier staan.</value>
   </data>
+  <data name="sbWarnPinnedMany" xml:space="preserve">
+    <value>{count} van {total} vastgezet met een waarschuwing. ‘Automatisch plannen’ laat vastgezet werk hier staan.</value>
+  </data>
+  <data name="sbWarnSavedMany" xml:space="preserve">
+    <value>{count} van {total} opgeslagen met een waarschuwing</value>
+  </data>
   <data name="sbManualNotSaved" xml:space="preserve">
     <value>{name} is niet opgeslagen</value>
   </data>

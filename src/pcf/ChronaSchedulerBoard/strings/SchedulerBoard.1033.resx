@@ -924,6 +924,12 @@
   <data name="sbWarnPinned" xml:space="preserve">
     <value>Pinned, so Auto Schedule keeps it here.</value>
   </data>
+  <data name="sbWarnPinnedMany" xml:space="preserve">
+    <value>{count} of {total} pinned with a warning. Auto Schedule keeps pinned work here.</value>
+  </data>
+  <data name="sbWarnSavedMany" xml:space="preserve">
+    <value>{count} of {total} saved with a warning</value>
+  </data>
   <data name="sbManualNotSaved" xml:space="preserve">
     <value>{name} wasn’t saved</value>
   </data>

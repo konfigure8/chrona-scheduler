@@ -275,6 +275,8 @@ export const dutchWords: SetupWords = {
     emptyFills: "Leeg · Automatisch plannen vult het in",
     emptyPin: "Leeg · ingesteld wanneer een planner vastzet",
     emptyTravel: "Leeg · Chrona vult het in",
+    travelKm: "{km} km",
+    travelUnread: "Geen reistijd die Chrona heeft opgeslagen. Kies een kolom waarin verder niets schrijft.",
     defaultTag: "standaard",
     failsFor: "{what} ({count} {records}):",
     defaultFor: "Standaardwaarde gebruikt ({count} {records}):",

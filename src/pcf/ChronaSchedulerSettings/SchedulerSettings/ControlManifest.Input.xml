@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="Chrona" constructor="SchedulerSettings" version="2.0.6156" display-name-key="Ctl_SchedulerSettings" description-key="Ctl_SchedulerSettings_Desc" control-type="virtual">
+  <control namespace="Chrona" constructor="SchedulerSettings" version="2.1.6408" display-name-key="Ctl_SchedulerSettings" description-key="Ctl_SchedulerSettings_Desc" control-type="virtual">
     <!--
       Scheduler settings on a scheduler's settings form (chr_chronaschedulercalendar):
       every setting of a scheduler in one surface, with Chrona Data Wrangler

@@ -1731,6 +1731,40 @@ export function shownText(final: ShownValue, endIncluded: boolean | undefined, i
     if (isEnd && endIncluded === false) return w.upToDay.replace('{date}', day);
     return day;
 }
+/**
+ * The Travel field's value in words: the trip a saved travel document holds, "16 min · 10.9 km" (agent design, not
+ * ruled). The column holds Chrona's own JSON document (chrona-contracts, TravelDocument); the cell says the trip from
+ * the stop before, in whole minutes and in kilometres with one decimal, and never the stored text. Null when the text
+ * is no document whose trip the page can read: the cell then says so. The page reads the two members it shows and
+ * judges no other; the board and the plug-in judge the whole document.
+ */
+export function travelSaid(text: string, w: Record<string, string>): string | null {
+    let held: unknown;
+    try {
+        held = JSON.parse(text);
+    } catch (error) {
+        return null;
+    }
+    if (!held || typeof held !== 'object' || Array.isArray(held)) return null;
+    const time = (held as Record<string, unknown>).travelTimeFromPreviousStandstill;
+    const metres = (held as Record<string, unknown>).travelDistanceMetersFromPreviousStandstill;
+    // A length of time as Timefold writes it, with no years or months (the board's rule, boardTravelDocument.ts).
+    const found = typeof time === 'string' && time !== 'P' && time.charAt(time.length - 1) !== 'T' ? /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?$/.exec(time) : null;
+    if (!found) return null;
+    if (metres !== undefined && (typeof metres !== 'number' || !isFinite(metres) || metres < 0 || Math.floor(metres) !== metres)) return null;
+    const seconds = Number(found[1] || 0) * 86400 + Number(found[2] || 0) * 3600 + Number(found[3] || 0) * 60 + Number(found[4] || 0);
+    const minutes = Math.floor(seconds / 60 + 0.5);
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes - hours * 60;
+    const parts: string[] = [];
+    if (hours > 0) parts.push(w.avBreakHours.replace('{hours}', String(hours)));
+    if (rest > 0 || hours === 0) parts.push(w.avBreakMinutes.replace('{minutes}', String(rest)));
+    const said = parts.join(' ');
+    if (typeof metres !== 'number') return said;
+    const tenths = Math.floor(metres / 100 + 0.5);
+    const km = tenths % 10 === 0 ? String(tenths / 10) : String(Math.floor(tenths / 10)) + w.avDecimalMark + String(tenths % 10);
+    return said + ' · ' + w.travelKm.replace('{km}', km);
+}
 
 // ---- words for each code the engine gives for fields (AdapterFields.cs, AdapterFieldsCheck.cs, AdapterRecordPass.cs,
 // AdapterModifiers.cs, AdapterValues.cs, and a refused column of AdapterDescribePlugin.cs)
@@ -4478,6 +4512,32 @@ export function skillsSummary(sources: SkillSourceDoc[], where: (source: SkillSo
 /** A source's title: its parts' names joined as a skill is (" · "), or "Source n" while no part is picked. `names` holds a name for each part, empty for one not picked. */
 export function skillTitle(names: string[], index: number, w: Record<string, string>): string {
     return names.filter((name) => !!name).length > 0 ? names.map((name) => name || '?').join(' · ') : w.avSourceN.replace('{n}', String(index + 1));
+}
+/**
+ * A part's name for a closed card: its column's own name, or its fixed text; empty for a part not picked. Null while a
+ * table on its way is not read: the card then shows no name for it, never the column's logical name.
+ */
+export function skillPartName(part: ValueDoc, table: string, tables: Tables): string | null {
+    if (part.fixed) return fixedText(part.fixed);
+    if (!part.path) return '';
+    const labels = pathLabels(table, part.path, tables);
+    return labels.known ? labels.column : null;
+}
+/**
+ * The tables on the ways of a side's picked parts that the page has not asked for yet, each once: a closed card names
+ * its parts and its dates by them. A source's dates are columns of the table its rows are, which is on a part's way.
+ */
+export function skillTablesWanted(sources: SkillSourceDoc[], table: string, tables: Tables): string[] {
+    const out: string[] = [];
+    sources.forEach((source) =>
+        (source.parts || []).forEach((part) => {
+            if (!part.path) return;
+            tablesOfPath(table, part.path, tables).forEach((name) => {
+                if (!tables[name] && out.indexOf(name) < 0) out.push(name);
+            });
+        })
+    );
+    return out;
 }
 /** A day of a validity as the preview writes it: "1 Jan 2027". */
 export function skillDay(date: string | undefined, locale: string): string {

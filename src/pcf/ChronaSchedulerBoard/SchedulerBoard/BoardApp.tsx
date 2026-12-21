@@ -171,8 +171,13 @@ import {
   type Accepted,
   TRAVEL_DOES_NOT_FIT,
   acceptedOf,
+  anywayStill,
+  othersWith,
+  type SavedWith,
+  heldLegendOf,
   PINS_AT_WARN,
   pinsAtWarn,
+  sayWarnedMany,
   cardWarnings,
   checkDrop,
   checkHeld,
@@ -195,6 +200,8 @@ import {
   movesItem,
   askedReasons,
   saySaved,
+  sayWarnPin,
+  savedTone,
   sayCheck,
   sayHours,
   sayLength,
@@ -2107,6 +2114,7 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
    * What the board says of work saved through Assign anyway until it reads its work again, by work item: the reasons
    * the dialog showed, so the saved notice and the card's mark say the same as the dialog did (ui-gate 2026-12-10,
    * P2-1). `anywayAsked` holds them from the confirmation to the save's answer; `anywaySaid` from a confirmed save
+   * until the board has read its work again and the records' own check judges the work item (anywayStill, below), or
    * until the work item is moved again without one.
    */
   const anywayAsked = React.useRef<ReadonlyMap<string, readonly string[]>>(new Map());
@@ -2154,6 +2162,19 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
   }, [data, dropped, manualShown, review, reviewed]);
   // The work as the records hold it, by its id on the board: what a change is checked against and made from.
   const records = React.useMemo(() => new Map([...(data?.work ?? []), ...(data?.unscheduled ?? [])].map((item) => [idOf(item.id), item])), [data]);
+  // The mark of work saved through Assign anyway is the records' own once they are read and judged (heldBroken): the
+  // dialog's words leave then, with the warnings that save answered, so a card says only what the records hold.
+  const readMode = data?.mode;
+  React.useEffect(() => {
+    if (readMode === undefined || anywaySaid.size === 0) {
+      return;
+    }
+    const still = anywayStill(anywaySaid, manualShown, records, readMode);
+    if (still !== anywaySaid) {
+      manualRef.current.forgetWork([...anywaySaid.keys()].filter((id) => !still.has(id)));
+      setAnywaySaid(still);
+    }
+  }, [anywaySaid, manualShown, readMode, records]);
 
   // ---------------------------------------------------------------- the details of the rows in view
   /*
@@ -2555,7 +2576,6 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
     console.info(JSON.stringify({ event: "board.held.check", marked: found.size, ms: Math.round((performance.now() - started) * 10) / 10, resources: resourceRows.size, work: heldWorkNow.length }));
     return new Map([...found].map(([id, verdict]) => [idOf(id), verdict]));
   }, [heldMode, heldWorkNow, resourceRows, rules, worksInUsed]);
-  const heldLegend = React.useMemo(() => ({ notAllowed: [...heldBroken.values()].some((one) => one.kind === "block"), warned: [...heldBroken.values()].some((one) => one.kind === "warn") }), [heldBroken]);
   const allStrings = React.useMemo<SchedulerStrings>(() => ({ ...defaultSchedulerStrings, ...host.surfaceStrings }), [host.surfaceStrings]);
   /**
    * What a drop's reasons name (ui-gate 2026-11-19): a length ("1 h overtime"), the work an overlap is with by its label,
@@ -3951,6 +3971,25 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
     return { resources, work };
   }, [review]);
   const underWay = React.useMemo(() => new Set((review?.plan.held ?? []).map((one) => idOf(one.work))), [review]);
+  // Which marks of work held against a rule the legend explains: in review too (Matt 2026-12-20: "Show it in review,
+  // as saved (Recommended)"), without the cards whose own mark stands before it: every branch of shiftMark (below)
+  // that answers before the held mark.
+  const heldLegend = React.useMemo(
+    () =>
+      heldLegendOf(
+        heldBroken,
+        anywaySaid.keys(),
+        (id) =>
+          reviewChanges?.has(id) === true ||
+          conflictsOf.work.has(id) ||
+          underWay.has(id) ||
+          reviewNoRoad?.work.has(id) === true ||
+          reviewNoRoad?.held.has(id) === true ||
+          (!reviewing && appliedNoRoad?.held.has(id) === true) ||
+          manualShown.get(id)?.state === "saving",
+      ),
+    [anywaySaid, appliedNoRoad, conflictsOf, heldBroken, manualShown, reviewChanges, reviewNoRoad, reviewing, underWay],
+  );
   // ---------------------------------------------------------------- travel saved with a move (brief S17, slice 1)
   /*
    * A drop's travel: the documents of the records the move changes (boardTravelMove.ts, planDrop), each leg from the
@@ -4487,16 +4526,18 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
         // the work keeps its mark.
         ...((reviewNoRoad && reviewNoRoad.work.size + reviewNoRoad.held.size + reviewNoRoad.resources.size > 0) || (!reviewing && appliedNoRoad !== undefined && appliedNoRoad.work.size + appliedNoRoad.held.size > 0) ? [{ glyph: <LocationOff16Regular />, label: words.sbRunNoRoad, tone: "attention" as const }] : []),
         // Saved with a warning has a shape of its own: the triangle means Auto Schedule skips it. A proposed card a rule
-        // at Warn marks shares it: one entry, which names the saved change only while no proposed card carries one.
-        ...(reviewLegend.warned || (!reviewing && heldLegend.warned)
+        // at Warn marks shares it, and so does work the records hold against a rule at Warn, in review too: one entry,
+        // which names the saved change only while no such card carries one.
+        ...(reviewLegend.warned || heldLegend.warned
           ? [{ glyph: <CheckmarkCircleWarning16Regular />, label: words.sbMarkWarning, tone: "attention" as const }]
-          : // Only for a card that shows that mark: one held against a rule shows its own (below).
-            [...manual.warned].some(([id, checks]) => !anywaySaid.has(id) && !heldBroken.has(id) && cardWarnings(checks).length > 0)
+          : // Only for a card that shows that mark: one held against a rule shows its own (below), and one outside
+            // the dates read has no card.
+            [...manual.warned].some(([id, checks]) => records.has(id) && !anywaySaid.has(id) && !heldBroken.has(id) && cardWarnings(checks).length > 0)
             ? [{ glyph: <CheckmarkCircleWarning16Regular />, label: words.sbMarkSavedWarning, tone: "attention" as const }]
             : []),
         // Work held where your rules don't allow it (Assign anyway, or records that came so): a warning, in the
-        // mark's own words, never "Not allowed": a planner was allowed to keep it.
-        ...(!reviewing && (heldLegend.notAllowed || [...anywaySaid.keys()].some((id) => manualShown.has(id) || cardWarnings(manual.warned.get(id)).length > 0))
+        // mark's own words, never "Not allowed": a planner was allowed to keep it. In review too, as the records hold it.
+        ...(heldLegend.notAllowed
           ? [{ glyph: <AgainstRulesGlyph />, label: words.sbMarkAgainstRules, tone: "attention" as const }]
           : []),
         // Travel drawn on the timeline: a trip, a wait, and the rows' efficiency bar.
@@ -4646,9 +4687,11 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
         // is not ready says so with its own mark and its own reasons (below, and on the resource's name), so that
         // warning adds no second mark.
         // Work that breaks a rule where it is (heldBroken: what Assign anyway saved, and anything else the records
-        // hold), with its reasons: the mark a proposed card carries for the same finding, also after a reload. Not
-        // while its own change is being saved, or just was: the records the check read are the ones before it.
-        const here = reviewing || manualShown.has(event.id) ? undefined : heldBroken.get(event.id);
+        // hold), with its reasons: the mark a proposed card carries for the same finding, also after a reload, and
+        // while a plan is in review, as the saved records hold it (Matt 2026-12-20: "Show it in review, as saved
+        // (Recommended)"); a proposed change's own mark stands before it (above). Not while its own change is being
+        // saved, or just was: the records the check read are the ones before it.
+        const here = manualShown.has(event.id) ? undefined : heldBroken.get(event.id);
         if (here) {
           const reasons = joinedReasons(sayVerdict(here, words, [], dropSay), host.locale);
           // Held against a rule at Don't allow: a warning with its own words and glyph (AgainstRulesGlyph).
@@ -4666,10 +4709,10 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
             tone: "attention" as const,
           };
         }
-        // Saved through Assign anyway, before the board has read its work again: the same mark, with the reasons the
-        // dialog showed.
-        const taken = reviewing ? undefined : anywaySaid.get(event.id);
-        if (taken && (manualShown.has(event.id) || cardWarnings(manual.warned.get(event.id)).length > 0)) {
+        // Saved through Assign anyway, before the board has read its work again and judged it: the same mark, with
+        // the reasons the dialog showed (anywaySaid holds a work item no longer than that).
+        const taken = anywaySaid.get(event.id);
+        if (taken) {
           const title = words.sbMarkAgainstRules;
           const [first] = taken;
           return {
@@ -4721,15 +4764,18 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
         return marks.leftOut.has(event.id) ? { glyph: null, inOpenWork: true, label: leftOutNote, list: { muted: true, text: leftOutNote }, quiet: true } : undefined;
       },
     }),
-    [anywaySaid, heldBroken, heldLegend, host.locale, allStrings, appliedNoRoad, breakRows, breakSay, breaksForRow, breaksOn, colorWarned, conflictsOf, darkTheme, data?.mode, data?.travel, dayMarks, detailFormats, detailsById, detailsFailedCount, detailsFor, dropSay, efficiencyOfRow, efficiencySay, layout, leftOutNote, manual.lookupRows, manual.warned, manualShown, mapDiamonds, mapKeys, mapPanel, marks, menuOpenRecord, notAvailable, numberOf, openMap, openResource, placedHours, placementLines, plans, proposalMark, resourceName, review, reviewLegend, reviewNoRoad, reviewing, sayMark, segmentsForRow, shownWork, styles.mapRowKey, travelIncomplete, travelOn, travelSay, travelSegments, underWay, words, workItems, workName],
+    [anywaySaid, heldBroken, heldLegend, host.locale, allStrings, appliedNoRoad, breakRows, breakSay, breaksForRow, breaksOn, colorWarned, conflictsOf, darkTheme, data?.mode, data?.travel, dayMarks, detailFormats, detailsById, detailsFailedCount, detailsFor, dropSay, efficiencyOfRow, efficiencySay, layout, leftOutNote, manual.lookupRows, manual.warned, manualShown, mapDiamonds, mapKeys, mapPanel, marks, menuOpenRecord, notAvailable, numberOf, openMap, openResource, placedHours, placementLines, plans, proposalMark, records, resourceName, review, reviewLegend, reviewNoRoad, reviewing, sayMark, segmentsForRow, shownWork, styles.mapRowKey, travelIncomplete, travelOn, travelSay, travelSegments, underWay, words, workItems, workName],
   );
 
   // ---------------------------------------------------------------- the check of a drop, and the saves
   const boardMode = data?.mode;
   const heldWork = data?.work;
-  /** What a drop of a work item on a row at a time is checked from: the records, never the cards being saved. */
+  /**
+   * What a drop of a work item on a row at a time is checked from: the records, never the cards being saved. With
+   * `together`, the other changes of the same save count as saved (othersWith): the server checks them against each other.
+   */
   const dropOf = React.useCallback(
-    (id: string, resourceId: string, start: Date | undefined, end: Date | undefined): DropInput | undefined => {
+    (id: string, resourceId: string, start: Date | undefined, end: Date | undefined, together?: readonly SavedWith[]): DropInput | undefined => {
       const item = records.get(id);
       if (!item || boardMode === undefined || !zone) {
         return undefined;
@@ -4737,7 +4783,8 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
       const target = resourceRows.get(resourceId);
       const from = start ? fromDisplayZone(start, zone) : undefined;
       const to = end ? fromDisplayZone(end, zone) : undefined;
-      const others = target ? othersOf(heldWork ?? [], target.id, item.id) : [];
+      const held = target ? othersOf(heldWork ?? [], target.id, item.id) : [];
+      const others = target && together ? othersWith(held, together, target.id, item.id) : held;
       // The break's check counts the trips the row draws that still hold with the work item in place (boardBreaks.ts).
       const row = target ? idOf(target.id) : undefined;
       const placed = from && to ? { end: to.getTime(), start: from.getTime() } : undefined;
@@ -4788,10 +4835,10 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
    * the work item, or no clock.
    */
   const judgeDrop = React.useCallback(
-    (event: SchedulerUiEvent, proposed: { readonly end: Date; readonly resourceId: string; readonly start: Date }) => {
+    (event: SchedulerUiEvent, proposed: { readonly end: Date; readonly resourceId: string; readonly start: Date }, together?: readonly SavedWith[]) => {
       // A work item with no time has a placeholder for one on the board: the check is told it has none.
       const timed = event.undated !== true;
-      const input = dropOf(event.id, proposed.resourceId, timed || boardMode === "dateRange" ? proposed.start : undefined, timed || boardMode === "dateRange" ? proposed.end : undefined);
+      const input = dropOf(event.id, proposed.resourceId, timed || boardMode === "dateRange" ? proposed.start : undefined, timed || boardMode === "dateRange" ? proposed.end : undefined, together);
       if (!input) {
         return undefined;
       }
@@ -5164,15 +5211,17 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
       checks > 0
         ? sayVerdict(savedVerdict(warnings, first.work, rules, resourceId === undefined ? undefined : resourceRows.get(resourceId)?.details?.workingHours), words, toFixOf(id, resourceId ?? ""), dropSay)
         : [];
+    // A save of several changes says how many of them were saved with a warning (sayWarnedMany).
+    const many = sayWarnedMany(changes, warnings, words, numberOf);
     // What was saved, where and when on the first line; the reasons on the line below.
-    const line = joinReasons([...new Set([...asked, ...reasons])], words, host.locale);
+    const line = many ?? joinReasons([...new Set([...asked, ...reasons])], words, host.locale);
     // A drop onto Not available time at Warn, or one that leaves the break no room at Outside working hours: Warn
     // (Matt 2026-12-11: "Pin it too"), saved with no dialog: what the next Auto Schedule does with it, in the
     // dialog's own words where they say the same. Pinned by the save (pinsAtWarn), or maybe moved where the setup maps
     // no Pinned field; nothing in a scheduler planned by hand, which has no run.
-    const pinnedAtWarn = !against && changes.length === 1 && movesItem(first) && warnings.some((one) => PINS_AT_WARN.some((check) => check === one.check));
-    const next = !pinnedAtWarn || data === undefined || data.mode === "none" ? undefined : first.pinned === true ? words.sbWarnPinned : data.pins ? undefined : words.sbAnywayMayMove;
-    const warned = line === "" ? undefined : next === undefined ? line : fill(words.sbDropReasons, { reason: next, reasons: line });
+    // A save of several changes says how many of them it pinned (sayWarnPin).
+    const next = data === undefined ? undefined : sayWarnPin(changes, warnings, { pins: data.pins, plans: data.mode !== "none" }, words, numberOf);
+    const warned = line === "" ? next : next === undefined ? line : fill(words.sbDropReasons, { reason: next, reasons: line });
     const sentence = against ? (line === "" ? words.sbMarkAgainstRules : fill(words.sbDropReasons, { reason: line, reasons: words.sbMarkAgainstRules })) : warned;
     // The cards' marks until the board reads its work again: a work item moved without Assign anyway loses its own.
     const takenNow = changes.filter((one) => (one.accepted?.length ?? 0) > 0).map((one) => [idOf(one.work), anywayAsked.current.get(idOf(one.work)) ?? []] as const);
@@ -5186,7 +5235,7 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
       ...(sentence === undefined ? {} : { sentence }),
       text: said.text,
       timed: said.timed,
-      tone: against || reasons.length > 0 ? "warning" : "success",
+      tone: savedTone(against, reasons.length + (many === undefined ? 0 : 1), changes.length, next),
       ...(against ? { against: true as const } : {}),
     });
   };
@@ -5440,15 +5489,30 @@ function Board(props: { readonly host: BoardHost }): JSX.Element {
     (changes: readonly TimelineChange[]): void => {
       const rest: ManualAsk[] = [];
       const taken: (AnywayItem & { readonly ask: ManualAsk; readonly accepted: readonly Accepted[] })[] = [];
-      for (const change of changes) {
-        const ask = placedAsk(change);
+      const asks = changes.map(placedAsk);
+      // Several changes in one save are checked against each other, as the server checks them: each as it will be once
+      // saved, so two work items at the same time on one resource are an overlap the planner is asked about here.
+      const together: readonly SavedWith[] | undefined =
+        changes.length > 1
+          ? asks.flatMap((ask) => {
+              if (!ask) {
+                return [];
+              }
+              const resource = ask.to.clear === true ? undefined : (ask.to.resource ?? ask.item.resource);
+              const start = ask.to.start?.toISOString() ?? ask.item.start;
+              const end = ask.to.end?.toISOString() ?? ask.item.end;
+              return [{ id: ask.item.id, ...(resource === undefined ? {} : { resource }), ...(start === undefined ? {} : { start }), ...(end === undefined ? {} : { end }) }];
+            })
+          : undefined;
+      for (const [index, change] of changes.entries()) {
+        const ask = asks[index];
         const event = change.event;
         if (!ask || !event) {
           continue;
         }
         if (change.result.resourceId !== OPEN_ROW_ID) {
           // A check that can't be made yet, or failed, and a block no planner can take: nothing is saved.
-          const judged = dropWaits(event.id, change.result.resourceId, travelOn && event.undated !== true) ? undefined : judgeDrop(event, change.result);
+          const judged = dropWaits(event.id, change.result.resourceId, travelOn && event.undated !== true) ? undefined : judgeDrop(event, change.result, together);
           if (!judged || (judged.kind === "block" && !judged.anyway)) {
             return;
           }

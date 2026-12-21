@@ -282,6 +282,8 @@ export const ENGLISH = {
     emptyFills: "Empty · Auto Schedule fills it",
     emptyPin: "Empty · set when a planner pins",
     emptyTravel: "Empty · Chrona fills it",
+    travelKm: "{km} km",
+    travelUnread: "This isn’t travel that Chrona saved. Pick a column that nothing else writes.",
     defaultTag: "default",
     failsFor: "{what} for {count} {records}:",
     defaultFor: "Default used for {count} {records}:",

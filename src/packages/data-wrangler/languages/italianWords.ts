@@ -275,6 +275,8 @@ export const italianWords: SetupWords = {
     emptyFills: "Vuoto · Lo compila la pianificazione automatica",
     emptyPin: "Vuoto · impostato quando un pianificatore fissa",
     emptyTravel: "Vuoto · Lo compila Chrona",
+    travelKm: "{km} km",
+    travelUnread: "Non è un tragitto salvato da Chrona. Scegli una colonna in cui non scrive nient’altro.",
     defaultTag: "predefinito",
     failsFor: "{what} ({count} {records}):",
     defaultFor: "Valore predefinito usato ({count} {records}):",

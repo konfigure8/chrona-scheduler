@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Badge, Button, Link, MessageBar, MessageBarActions, MessageBarBody, Radio, RadioGroup, Spinner, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, mergeClasses, useId } from '@fluentui/react-components';
 import { Add16Regular, ArrowDown16Regular, ArrowUp16Regular, CheckmarkCircle16Filled, ChevronUp16Regular, Circle16Regular, Delete16Regular, ErrorCircle16Filled, Warning12Filled, Warning16Filled } from '@fluentui/react-icons';
 import { KEEP_CASE, L, LANG, fill } from './setupWords';
-import { DATE_LOCALES, NO_SKILLS, SIDE_KEY, SKILL_SCOPE, SKILL_STEP, addSkillPart, addSkillSource, canonical, deniedText, failureOf, fieldProblems, filterOf, fixedText, modKey, moveSkillPart, partRows, pathLabels, pickSkillColumn, pickSkillFixed, relationOf, rowsTwice, removeSkillPart, removeSkillSource, restoreSkillSource, rowsTable, setSkillDate, setSkillEmptyDate, setSkillFilter, setSkillFixed, setSkillModifiers, skillCodeKnown, skillDated, skillDay, skillProblemText, skillRecordText, skillRows, skillSourcePlace, skillSourceProblems, skillSourcesOf, skillTitle, skillUnset, skillsAnswerOf, skillsKey, skillsState, sourceState, inRows, trailStep, validityText, warningText } from './setupLogic';
+import { DATE_LOCALES, NO_SKILLS, SIDE_KEY, SKILL_SCOPE, SKILL_STEP, addSkillPart, addSkillSource, canonical, deniedText, failureOf, fieldProblems, filterOf, fixedText, modKey, moveSkillPart, partRows, pathLabels, pickSkillColumn, pickSkillFixed, relationOf, rowsTwice, removeSkillPart, removeSkillSource, restoreSkillSource, rowsTable, setSkillDate, setSkillEmptyDate, setSkillFilter, setSkillFixed, setSkillModifiers, skillCodeKnown, skillDated, skillDay, skillProblemText, skillRecordText, skillRows, skillSourcePlace, skillSourceProblems, skillSourcesOf, skillTitle, skillPartName, skillTablesWanted, skillUnset, skillsAnswerOf, skillsKey, skillsState, sourceState, inRows, trailStep, validityText, warningText } from './setupLogic';
 import type { CauseDoc, Conditions, Config, DraftDoc, Failure, FieldInfo, Fit, ModDoc, Names, PathDoc, PickerOf, Problem, ProblemGroup, RecordRef, SampleValueDoc, SkillDateDoc, SkillSide, SkillSourceDoc, SkillsAnswer, SkillsCheck, TableDetail, TableRead, Tables, ValueDoc } from './setupLogic';
 import { CHECK_DRAFT, DESCRIBE, Explain, ReadFail, ReadWait, RecordNames, UNREADABLE, Under, ask, describedEpoch, readDescribed, logFailure } from './setupShell';
 import type { Actions, Answer, Styles } from './setupShell';
@@ -361,6 +361,13 @@ export function SkillsSection(props: SkillsProps) {
         }, 0);
     });
 
+    // The tables on each picked part's way, so a closed card names its columns and its dates in words.
+    const wanted = skillTablesWanted(sources, table, props.tables);
+    const wantedKey = wanted.join(' ');
+    useEffect(() => {
+        wanted.forEach((name) => props.onReadTable(name));
+    }, [wantedKey]);
+
     const says = (problem: Problem): string => skillProblemText(problem, names, L, locale);
     const failText = (failure: Failure, down: string): string => (failure.kind === 'denied' ? deniedText(failure, config.resourceTable || '', config.workTable || '', names, L) : failure.kind === 'down' ? down : failure.sentence);
 
@@ -396,14 +403,11 @@ export function SkillsSection(props: SkillsProps) {
         const found = rowsWords(skillRows(source), index);
         return found ? (found.twice && found.lookup ? fill(L.avByLookup, { table: found.path, lookup: found.lookup }) : found.path) : fill(L.onTheRecord, { table: inSentence(record) });
     };
-    /** A part's name for a title: its column's own name, or its fixed text. */
-    const partName = (part: ValueDoc): string => {
-        if (part.fixed) return fixedText(part.fixed);
-        if (!part.path) return '';
-        const labels = pathLabels(table, part.path, props.tables);
-        return labels.column;
+    /** A source's title: its parts' names; "Source n" while no part is picked, or while a part's table is still being read. */
+    const titleOf = (source: SkillSourceDoc, index: number): string => {
+        const partNames = (source.parts || []).map((part) => skillPartName(part, table, props.tables));
+        return skillTitle(partNames.indexOf(null) < 0 ? (partNames as string[]) : [], index, L);
     };
-    const titleOf = (source: SkillSourceDoc, index: number): string => skillTitle((source.parts || []).map(partName), index, L);
 
     const removeAt = (index: number, finished: boolean, title: string): void => {
         const was = sources[index];
@@ -481,8 +485,16 @@ export function SkillsSection(props: SkillsProps) {
             push(whereOf(source, index), undefined, 'where');
             push(rows ? (source.filter && source.filter.use === 'matching' ? L.avSumFiltered : L.avSumAll) : '', undefined, 'rows');
             if (held && source.validFrom && source.validTo) {
-                const dateName = (date: SkillDateDoc, none: string): string => (date.column ? pathLabels(rowsOf ? rowsOf.table : table, { steps: [], column: date.column }, props.tables).column : none);
-                push(!skillDated(source) ? L.skSumAlways : fill(L.skSumDates, { from: dateName(source.validFrom, L.skSumNoStart), to: dateName(source.validTo, L.skSumNoEnd) }), undefined, 'valid');
+                // A date's column by its own name; null while its table is still being read, and the card then says no dates yet.
+                const dateName = (date: SkillDateDoc, none: string): string | null => {
+                    if (!date.column) return none;
+                    const labels = pathLabels(rowsOf ? rowsOf.table : table, { steps: [], column: date.column }, props.tables);
+                    return labels.known ? labels.column : null;
+                };
+                const from = dateName(source.validFrom, L.skSumNoStart);
+                const to = dateName(source.validTo, L.skSumNoEnd);
+                if (!skillDated(source)) push(L.skSumAlways, undefined, 'valid');
+                else if (from !== null && to !== null) push(fill(L.skSumDates, { from: from, to: to }), undefined, 'valid');
             }
             if (toFix > 0) push(fill(L.countToFix, { count: String(toFix) }), s.railFix, 'fix');
             if (toSet > 0) push(fill(L.countToSet, { count: String(toSet) }), undefined, 'set');

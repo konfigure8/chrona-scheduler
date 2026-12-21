@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="Chrona" constructor="SchedulerControl" version="2.0.6156" display-name-key="Ctl_Scheduler" description-key="Ctl_Scheduler_Desc" control-type="virtual" >
+  <control namespace="Chrona" constructor="SchedulerControl" version="2.1.6408" display-name-key="Ctl_Scheduler" description-key="Ctl_Scheduler_Desc" control-type="virtual" >
     <!--
       The view control of Chrona Scheduler 0.1, kept as a notice. Version
       0.2.0 moved the board to the scheduler's record

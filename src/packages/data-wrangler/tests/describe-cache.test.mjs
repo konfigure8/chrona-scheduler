@@ -87,7 +87,7 @@ test('refresh drops every read, also one on its way, which is not put back', asy
 });
 
 test('a request is its key whatever the order of its members; only the pickers\' parts are kept', () => {
-  assert.equal(cache.requestKey({ part: 'table', table: 'new_technician', rows: false }), cache.requestKey({ rows: false, table: 'new_technician', part: 'table' }));
+  assert.equal(cache.requestKey({ part: 'table', table: 'fsdemo_technician', rows: false }), cache.requestKey({ rows: false, table: 'fsdemo_technician', part: 'table' }));
   assert.notEqual(cache.requestKey({ part: 'table', table: 'a' }), cache.requestKey({ part: 'table', table: 'a', rows: true }));
   assert.notEqual(cache.requestKey({ part: 'table', table: 'a', search: 'x', skills: { side: 'held', rows: [{ lookup: 'l' }] } }), cache.requestKey({ part: 'table', table: 'a', search: 'x', skills: { side: 'held', rows: [{ lookup: 'm' }] } }));
   assert.equal(cache.requestKey({ part: 'tables', resourceTable: undefined }), cache.requestKey({ part: 'tables' }));
@@ -102,7 +102,7 @@ function server() {
     { displayName: 'Created By', kind: 'lookup', lookup: 'createdby', table: 'systemuser' },
     { displayName: 'Modified By', kind: 'lookup', lookup: 'modifiedby', table: 'systemuser' },
     { displayName: 'Owner', kind: 'lookup', lookup: 'ownerid', table: 'owner' },
-    { displayName: 'Region', kind: 'lookup', lookup: 'new_region', table: 'new_region' },
+    { displayName: 'Region', kind: 'lookup', lookup: 'fsdemo_region', table: 'fsdemo_region' },
     { displayName: 'Jobs', kind: 'rows', lookup: 'createdby', table: 'new_job' },
   ];
   const read = async (request) => {
@@ -123,11 +123,11 @@ test('the warm reads: with no tables only Connect\'s list, in its pages', async 
 
 test('the warm reads: the page\'s own requests for both lists, both tables and the maker\'s and owner\'s levels, and no more', async () => {
   const { asked, read } = server();
-  const calls = await cache.warmReads(read, { resource: 'new_technician', work: 'new_workorder' }, async () => undefined);
+  const calls = await cache.warmReads(read, { resource: 'fsdemo_technician', work: 'fsdemo_workorder' }, async () => undefined);
   const expected = [
     { part: 'tables' }, { part: 'tables', continuation: 'p1' }, { part: 'tables', continuation: 'p2' },
-    { part: 'tables', resourceTable: 'new_technician' }, { part: 'tables', resourceTable: 'new_technician', continuation: 'p1' }, { part: 'tables', resourceTable: 'new_technician', continuation: 'p2' },
-    { part: 'table', table: 'new_technician' }, { part: 'table', table: 'new_workorder' },
+    { part: 'tables', resourceTable: 'fsdemo_technician' }, { part: 'tables', resourceTable: 'fsdemo_technician', continuation: 'p1' }, { part: 'tables', resourceTable: 'fsdemo_technician', continuation: 'p2' },
+    { part: 'table', table: 'fsdemo_technician' }, { part: 'table', table: 'fsdemo_workorder' },
     { part: 'table', table: 'systemuser', rows: false }, { part: 'table', table: 'systemuser', rows: true },
     { part: 'table', table: 'owner', rows: false }, { part: 'table', table: 'owner', rows: true },
   ].map(key).sort();
@@ -165,12 +165,12 @@ test('through the kept reads the warm reads and a picker make one request for a 
   const { asked, read } = server();
   const kept = cache.keptReads((answer) => answer !== null);
   const viaCache = (request) => kept.once(key(request), () => read(request));
-  const warm = cache.warmReads(viaCache, { resource: 'new_technician', work: 'new_workorder' }, async () => undefined);
+  const warm = cache.warmReads(viaCache, { resource: 'fsdemo_technician', work: 'fsdemo_workorder' }, async () => undefined);
   // A picker opens on the user's level while the warm reads run, and Connect asks its list.
   const picker = viaCache({ rows: false, table: 'systemuser', part: 'table' });
   const list = viaCache({ part: 'tables' });
   await Promise.all([warm, picker, list]);
-  await cache.warmReads(viaCache, { resource: 'new_technician', work: 'new_workorder' }, async () => undefined);
+  await cache.warmReads(viaCache, { resource: 'fsdemo_technician', work: 'fsdemo_workorder' }, async () => undefined);
   assert.equal(asked.length, new Set(asked).size, 'no request was made twice');
   assert.equal(asked.length, 12);
 });

@@ -924,6 +924,12 @@
   <data name="sbWarnPinned" xml:space="preserve">
     <value>Angeheftet: Die automatische Planung lässt es hier.</value>
   </data>
+  <data name="sbWarnPinnedMany" xml:space="preserve">
+    <value>{count} von {total} mit Warnung angeheftet. Die automatische Planung lässt angeheftete Arbeit hier.</value>
+  </data>
+  <data name="sbWarnSavedMany" xml:space="preserve">
+    <value>{count} von {total} mit Warnung gespeichert</value>
+  </data>
   <data name="sbManualNotSaved" xml:space="preserve">
     <value>{name} wurde nicht gespeichert</value>
   </data>

@@ -275,6 +275,8 @@ export const frenchWords: SetupWords = {
     emptyFills: "Vide · La planification automatique le remplit",
     emptyPin: "Vide · défini quand un planificateur épingle",
     emptyTravel: "Vide · Chrona le remplit",
+    travelKm: "{km} km",
+    travelUnread: "Ce n’est pas un trajet enregistré par Chrona. Choisissez une colonne que rien d’autre n’écrit.",
     defaultTag: "par défaut",
     failsFor: "{what} ({count} {records}) :",
     defaultFor: "Valeur par défaut utilisée ({count} {records}) :",

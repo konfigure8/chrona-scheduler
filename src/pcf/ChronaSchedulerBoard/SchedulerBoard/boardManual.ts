@@ -155,6 +155,27 @@ export function othersOf(work: readonly ReadWork[], resourceId: string, exceptId
   return found;
 }
 
+/** Another change of the same save, as it will be once saved: the work item, the resource it will be on (none: unassigned) and its time. */
+export interface SavedWith {
+  readonly id: string;
+  readonly resource?: string;
+  readonly start?: string;
+  readonly end?: string;
+}
+
+/**
+ * The other work on a resource once every change of one save is written. The server checks the changes of a call
+ * against each other and saves them together or not at all (AdapterManual), so the board checks them the same way
+ * where the change is made (AGENTS.md 0.2): a work item another change of the save moves is no longer where the
+ * records hold it, and one another change puts on this resource is there at its new time.
+ */
+export function othersWith(others: readonly OtherWork[], together: readonly SavedWith[], resourceId: string, exceptId: string): OtherWork[] {
+  const moved = together.filter((one) => !same(one.id, exceptId));
+  const kept = others.filter((one) => !moved.some((other) => one.id !== undefined && same(other.id, one.id)));
+  const placed = moved.flatMap((one) => (one.resource !== undefined && same(one.resource, resourceId) && one.start !== undefined && one.end !== undefined ? [{ end: one.end, id: one.id, start: one.start }] : []));
+  return [...kept, ...placed];
+}
+
 const stopped = (stop: DropStop): DropVerdict => ({ findings: [], kind: "block", stop });
 
 /** The sides of the work item's time window a placement breaks; undefined when it breaks neither. */
@@ -407,6 +428,42 @@ export function checkHeld(input: { readonly mode: PlanningMode; readonly rules: 
     }
   }
   return found;
+}
+
+/**
+ * Which marks of work held against a rule the legend explains: only the ones a card shows. `held` is what the
+ * records' own check found, `said` the work items that still carry the Assign anyway dialog's words (the mark of a
+ * rule at Don't allow). `covered` names a card whose own mark stands before either (a proposed change, a conflict of
+ * the plan, work under way, a place no road reaches, a change being saved), so the legend never explains a mark that
+ * no card carries (agent design, not ruled).
+ */
+export function heldLegendOf(held: ReadonlyMap<string, DropVerdict>, said: Iterable<string>, covered: (id: string) => boolean): { readonly notAllowed: boolean; readonly warned: boolean } {
+  const shown = [...held].filter(([id]) => !covered(id)).map(([, verdict]) => verdict.kind);
+  return { notAllowed: shown.includes("block") || [...said].some((id) => !covered(id)), warned: shown.includes("warn") };
+}
+
+/**
+ * The reasons the Assign anyway dialog showed, by work item, after the board's records or its saves changed. Matt
+ * 2026-12-20, asked on a card what review should show of the mark: "Show it in review, as saved (Recommended)", the
+ * option that clears the session mark on each read. A work item keeps the dialog's words only while its save is
+ * shown (`shown`) or, in a mode that plans, until its details are read, the moment the records' own check judges it
+ * (checkHeld); with no blink between the two (agent design, not ruled). One the read no longer holds, or holds on no
+ * resource, has no card to mark. The same map when nothing leaves.
+ */
+export function anywayStill(said: ReadonlyMap<string, readonly string[]>, shown: ReadonlyMap<string, unknown>, records: ReadonlyMap<string, Pick<ReadWork, "detailed" | "resource">>, mode: PlanningMode): ReadonlyMap<string, readonly string[]> {
+  const kept = [...said].filter(([id]) => {
+    if (shown.has(id)) {
+      return true;
+    }
+    const record = records.get(id);
+    return record?.resource !== undefined && mode !== "none" && record.detailed !== true;
+  });
+  return kept.length === said.size ? said : new Map(kept);
+}
+
+/** The warnings on the cards without the ones of `ids`: the records' own check says them from here on. The same map when none is held. */
+export function warnedWithout(warned: ReadonlyMap<string, readonly PlacementCheck[]>, ids: readonly string[]): ReadonlyMap<string, readonly PlacementCheck[]> {
+  return ids.some((id) => warned.has(id)) ? new Map([...warned].filter(([id]) => !ids.includes(id))) : warned;
 }
 
 /** What a check reads that the read could not answer stops it; else the shared check of the placement. With `every`, every finding is kept, not only the ones that decide. */
@@ -1065,6 +1122,56 @@ export function saySaved(changes: readonly ManualChange[], at: { readonly name: 
     return timed(fill(first.pinned ? words.sbResultPinned : words.sbResultUnpinned, { name: at.name }));
   }
   return undefined;
+}
+
+/**
+ * What the saved notice says of the next Auto Schedule after a drop at Warn that pins (PINS_AT_WARN; Matt 2026-12-10,
+ * 2026-12-11: "Pin it too"), which no dialog said before the save. One change, where the answer warns of it: pinned by
+ * the save, or maybe moved where the setup maps no Pinned field. Several changes: how many of them the save pinned, of how many it saved.
+ * Nothing after Assign anyway (its dialog said it), and nothing in a scheduler planned by hand, which has no run.
+ */
+export function sayWarnPin(
+  changes: readonly ManualChange[],
+  warnings: readonly ManualWarning[],
+  run: { readonly pins: boolean; readonly plans: boolean },
+  words: BoardWords,
+  numberOf: (count: number) => string = String,
+): string | undefined {
+  const [first] = changes;
+  if (!first || !run.plans || changes.some((one) => (one.accepted?.length ?? 0) > 0)) {
+    return undefined;
+  }
+  if (changes.length > 1) {
+    const pinned = changes.filter((one) => movesItem(one) && one.pinned === true).length;
+    return pinned === 0 ? undefined : fill(words.sbWarnPinnedMany, { count: numberOf(pinned), total: numberOf(changes.length) });
+  }
+  if (!movesItem(first) || !warnings.some((one) => PINS_AT_WARN.includes(one.check))) {
+    return undefined;
+  }
+  return first.pinned === true ? words.sbWarnPinned : run.pins ? undefined : words.sbAnywayMayMove;
+}
+
+/**
+ * After a save of several changes: how many of the work items it moved were saved with a warning the card marks
+ * (cardWarnings), of how many it saved, in the mark's words. One change says its reasons itself, and a change the save
+ * pinned for its warning is counted by sayWarnPin. Nothing after Assign anyway: its dialog listed each reason.
+ * Derived from Matt's go on the pin sentence of such a save (2026-12-20, "Fix the 5 bugs and decide the 3 gaps"):
+ * the reasons line was dropped for several changes the same way; the wording is agent design, not ruled.
+ */
+export function sayWarnedMany(changes: readonly ManualChange[], warnings: readonly ManualWarning[], words: Pick<BoardWords, "sbWarnSavedMany">, numberOf: (count: number) => string = String): string | undefined {
+  if (changes.length < 2 || changes.some((one) => (one.accepted?.length ?? 0) > 0)) {
+    return undefined;
+  }
+  const warned = changes.filter((one) => movesItem(one) && one.pinned !== true && cardWarnings(warnings.filter((warning) => same(warning.work, one.work)).map((warning) => warning.check)).length > 0).length;
+  return warned === 0 ? undefined : fill(words.sbWarnSavedMany, { count: numberOf(warned), total: numberOf(changes.length) });
+}
+
+/**
+ * The saved notice's tone: a warning where the save went against the rules, where it says the server's reasons, and
+ * where a save of several changes pinned work (sayWarnPin's sentence), as the notice of one such change is.
+ */
+export function savedTone(against: boolean, reasons: number, changes: number, warnPin: string | undefined): "success" | "warning" {
+  return against || reasons > 0 || (changes > 1 && warnPin !== undefined) ? "warning" : "success";
 }
 
 /**

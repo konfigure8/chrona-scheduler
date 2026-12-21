@@ -69,7 +69,7 @@ assert.equal(
 );
 // Missing access: the server names the table; without a name, the general sentence.
 assert.deepEqual(
-  stateOf(adapter({ code: "forbidden", message: "You need Read access to the table Work Orders.", parameters: [{ name: "table", value: "new_workorder" }, { name: "tableName", value: "Work Orders" }] }, 403), words),
+  stateOf(adapter({ code: "forbidden", message: "You need Read access to the table Work Orders.", parameters: [{ name: "table", value: "fsdemo_workorder" }, { name: "tableName", value: "Work Orders" }] }, 403), words),
   { kind: "noAccess", rereadOnShow: false, retry: true, sentence: "You don’t have access to the table Work Orders. Ask your administrator for Read access." },
 );
 assert.equal(

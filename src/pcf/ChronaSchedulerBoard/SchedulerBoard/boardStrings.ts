@@ -425,6 +425,10 @@ export interface BoardWords extends CauseWords {
   readonly sbAnywayMayMoveMany: string;
   /** The saved notice of a drop at Warn onto Not available time, or where it leaves the break no room, where the save pinned the work (no dialog said so before). */
   readonly sbWarnPinned: string;
+  /** The same after a save of several changes: how many of them the save pinned, in the legend's words (sbMarkWarning). */
+  readonly sbWarnPinnedMany: string;
+  /** After a save of several changes: how many of them were saved with a warning of their own, in the mark's words (sbMarkSavedWarning). */
+  readonly sbWarnSavedMany: string;
   /** A refused manual change: the record by its label, by the table's name for one record, and several at once. */
   readonly sbManualNotSaved: string;
   readonly sbManualNotSavedOne: string;
@@ -1090,6 +1094,8 @@ export const englishBoardWords: BoardWords = {
   sbAnywayMayMove: "The next Auto Schedule may move it.",
   sbAnywayMayMoveMany: "The next Auto Schedule may move them.",
   sbWarnPinned: "Pinned, so Auto Schedule keeps it here.",
+  sbWarnPinnedMany: "{count} of {total} pinned with a warning. Auto Schedule keeps pinned work here.",
+  sbWarnSavedMany: "{count} of {total} saved with a warning",
   sbManualNotSaved: "{name} wasn’t saved",
   sbManualNotSavedOne: "A {record} wasn’t saved",
   sbManualNotSavedMany: "{count} changes weren’t saved",

@@ -84,7 +84,7 @@ async function run(): Promise<void> {
   assert.deepEqual(await actionCaller(() => "https://env.crm6.dynamics.com", fakeFetch(200, "").fetchImpl)(REQUEST), { ok: true, outputs: {}, status: 200 });
 
   // A refusal: the action's fault is Dataverse's error message, as JSON; it reaches the page whole.
-  const fault = JSON.stringify({ code: "stale_draft", message: "The draft changed since you opened it.", parameters: [{ name: "table", value: "new_workorder" }] });
+  const fault = JSON.stringify({ code: "stale_draft", message: "The draft changed since you opened it.", parameters: [{ name: "table", value: "fsdemo_workorder" }] });
   const refused = fakeFetch(400, JSON.stringify({ error: { code: "0x80040265", message: fault } }));
   const refusal = await actionCaller(() => "https://env.crm6.dynamics.com", refused.fetchImpl)({ ...REQUEST, name: "chr_AdapterSaveDraft" });
   assert.deepEqual(refusal, { error: { code: "400", message: fault }, ok: false, outputs: {}, status: 400 });
@@ -139,7 +139,7 @@ async function run(): Promise<void> {
   };
   const navigate = navigateOf({ Xrm: { Navigation: navigation } });
   assert.ok(navigate);
-  const input = { entityId: CALENDAR, entityName: "new_workorder", pageType: "entityrecord" };
+  const input = { entityId: CALENDAR, entityName: "fsdemo_workorder", pageType: "entityrecord" };
   const options = { target: 2 };
   assert.equal(navigate(input, options), "opened");
   assert.deepEqual(seen, [navigation, input, options]);

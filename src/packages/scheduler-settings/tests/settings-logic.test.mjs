@@ -458,8 +458,8 @@ test('the Data section’s tiles and Colour by come from the setup alone', () =>
   const when = (instant) => 'on ' + instant;
   const tiles = (setup) => plain(logic.tilesOf(setup, w, when));
   assert.deepEqual(tiles({ state: 'none' }), { attention: 0, notReady: 0, counts: 'waits', mode: 'Not picked yet', resources: 'Not picked yet', since: '', status: 'Not set up', statusNote: '', tone: 'neutral', work: 'Not picked yet' });
-  assert.deepEqual(tiles({ state: 'draft', draft: { config: { mode: 'fixedDate', resourceTable: 'new_technician' } } }), { attention: 0, notReady: 0, counts: 'waits', mode: 'Fixed date', resources: 'new_technician', since: '', status: 'Draft, not active yet', statusNote: '', tone: 'neutral', work: 'Not picked yet' });
-  const active = { state: 'active', active: { mode: 'none', resourceTable: 'new_technician', workTable: 'new_workorder', work: { fields: { color: { path: {} } } }, resources: { fields: {} } }, revision: 'r', activatedOn: '2026-11-17T10:00:00Z', resourceTableName: 'Technicians', workTableName: 'Work orders' };
+  assert.deepEqual(tiles({ state: 'draft', draft: { config: { mode: 'fixedDate', resourceTable: 'fsdemo_technician' } } }), { attention: 0, notReady: 0, counts: 'waits', mode: 'Fixed date', resources: 'fsdemo_technician', since: '', status: 'Draft, not active yet', statusNote: '', tone: 'neutral', work: 'Not picked yet' });
+  const active = { state: 'active', active: { mode: 'none', resourceTable: 'fsdemo_technician', workTable: 'fsdemo_workorder', work: { fields: { color: { path: {} } } }, resources: { fields: {} } }, revision: 'r', activatedOn: '2026-11-17T10:00:00Z', resourceTableName: 'Technicians', workTableName: 'Work orders' };
   // The badge says the state alone; the date has its own line. Until the records are counted an active setup is a plain Active, never green.
   assert.deepEqual(tiles(active), { attention: 0, notReady: 0, counts: 'count', mode: 'Manual', resources: 'Technicians', since: 'Since on 2026-11-17T10:00:00Z', status: 'Active', statusNote: '', tone: 'checking', work: 'Work orders' });
   assert.deepEqual([tiles({ ...active, activatedOn: undefined }).status, tiles({ ...active, activatedOn: undefined }).since], ['Active', '']);
@@ -482,7 +482,7 @@ test('the Data section’s tiles and Colour by come from the setup alone', () =>
   assert.equal(tiles({ ...active, draft: { config: { mode: 'dateRange' } } }).statusNote, w.stDraftBeside);
   assert.equal(tiles({ ...active, draft: { config: { mode: 'dateRange' } } }).mode, 'Manual', 'the active setup’s mode, not the draft’s');
   // A table with no name in the user's language shows as the setup stores it.
-  assert.equal(tiles({ ...active, workTableName: undefined }).work, 'new_workorder');
+  assert.equal(tiles({ ...active, workTableName: undefined }).work, 'fsdemo_workorder');
   assert.deepEqual([tiles({ ...active, state: 'needsRepair' }).status, tiles({ ...active, state: 'needsRepair' }).counts, tiles({ ...active, state: 'needsRepair' }).tone], ['Needs repair', 'repair', 'repair']);
   // Colour by: only the tables whose Colour field the active setup sets.
   assert.deepEqual(plain(logic.colorFieldsOf(active)), ['work']);
@@ -502,7 +502,7 @@ test('the Data section’s tiles and Colour by come from the setup alone', () =>
   const nobody = logic.countsOf({ ...answer, continuation: undefined, counts: { resources: { ready: 5, total: 5, notReady: 0 }, work: { ready: 43, total: 43, notReady: 0, nobodyHolds: 2 } } });
   assert.deepEqual(plain(nobody.work), { notReady: 0, ready: 43, total: 43, nobodyHolds: 2 });
   assert.deepEqual([logic.attentionOf(nobody), logic.notReadyOf(nobody)], [2, 0]);
-  const said = logic.tilesOf({ state: 'active', active: { mode: 'dateRange', resourceTable: 'new_technician', workTable: 'new_workorder' } }, w, when, nobody, SETUP_WORDS);
+  const said = logic.tilesOf({ state: 'active', active: { mode: 'dateRange', resourceTable: 'fsdemo_technician', workTable: 'fsdemo_workorder' } }, w, when, nobody, SETUP_WORDS);
   assert.deepEqual([said.tone, said.attention, said.notReady, said.status], ['attention', 2, 0, SETUP_WORDS.activeAttention.replace('{count}', '2')]);
   assert.equal(logic.countsOf({ ...answer, counts: { ...answer.counts, work: { ready: 41, total: 43, notReady: 2, nobodyHolds: '2' } } }), undefined);
   assert.equal(logic.countsOf({ ...answer, setupProblems: [{ code: 'x' }] }).complete, false);

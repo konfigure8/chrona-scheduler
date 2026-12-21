@@ -275,6 +275,8 @@ export const brazilianPortugueseWords: SetupWords = {
     emptyFills: "Vazio · O agendamento automático preenche",
     emptyPin: "Vazio · definido quando um planejador fixa",
     emptyTravel: "Vazio · O Chrona preenche",
+    travelKm: "{km} km",
+    travelUnread: "Não é um deslocamento salvo pelo Chrona. Escolha uma coluna em que nada mais grave.",
     defaultTag: "padrão",
     failsFor: "{what} ({count} {records}):",
     defaultFor: "Valor padrão usado ({count} {records}):",

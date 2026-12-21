@@ -79,11 +79,14 @@ function theChosenTimeIsTheSameInEveryBrowserZone(): void {
     assertEqual(one, "2026-11-18 9:30>2026-11-18 10:35@r-1", "the start is the cell's day at the chosen time, the end one length later");
   }
   // Past midnight the end is on the next day, still one length later on the wall clock.
-  const late = inZone("America/New_York", () => gridTimeResult(new Date(2026, 10, 18), 23 * 60 + 30, 65, "r-1"));
-  assertEqual(wall(late.end), "2026-11-19 0:35", "an end past midnight is on the next day");
+  const late = inZone("America/New_York", () => wall(gridTimeResult(new Date(2026, 10, 18), 23 * 60 + 30, 65, "r-1").end));
+  assertEqual(late, "2026-11-19 0:35", "an end past midnight is on the next day");
   // The day a clock changes in the browser's zone (New York, 1 Nov 2026): the wall clock is kept.
-  const change = inZone("America/New_York", () => gridTimeResult(new Date(2026, 10, 1), 30, 180, "r-1"));
-  assertEqual(`${wall(change.start)}>${wall(change.end)}`, "2026-11-1 0:30>2026-11-1 3:30", "a browser zone's clock change moves no wall time");
+  const change = inZone("America/New_York", () => {
+    const result = gridTimeResult(new Date(2026, 10, 1), 30, 180, "r-1");
+    return `${wall(result.start)}>${wall(result.end)}`;
+  });
+  assertEqual(change, "2026-11-1 0:30>2026-11-1 3:30", "a browser zone's clock change moves no wall time");
   assertEqual(wall(minuteOfDay(new Date(2026, 10, 18, 22, 10), 0)), "2026-11-18 0:00", "minute 0 is the day's midnight");
 }
 

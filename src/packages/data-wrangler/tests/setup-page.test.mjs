@@ -48,7 +48,7 @@ const NAMES = ['ENGLISH', 'TAGS', 'fill', 'STEPS', 'TOAST_MS', 'STACK_WIDTH', 'O
   'BREAK_REASONS', 'PLACE_BREAK', 'BREAK_FIXED', 'BREAK_FLOATING', 'FIXED_BREAK_START', 'FLEXIBLE_BREAK_START', 'BREAK_DIGITS', 'breakFlexible', 'listedTimes', 'timesLeftOut', 'setBreakKind', 'rowsTwice', 'seekBreakHours', 'breakRoom', 'breakMovedText', 'seekHoursTime', 'hoursMovedText', 'BREAK_EARLIEST_MOST', 'breakLengthText', 'typedBreakLength', 'setBreakMinutes', 'clockMinutes', 'breakProblems', 'breakPart', 'breakFieldLabel', 'breakWrong', 'breakLength', 'breakLine', 'BREAK_LIVE_CODES', 'BREAK_HOURS', 'BREAK_HOURS_MOST', 'setBreakHours', 'halfHourSteps', 'breakEarliestHours', 'breakLatestEndHours', 'breakMinShiftHours', 'hoursNumber', 'breakHoursText', 'fixedBreakStartTimes', 'fixedBreakEnd', 'fixedBreakEndText',
   // Skills and Required skills (slice S9b; setup-pages.md sections 7.4 and 8.4).
   'NO_SKILLS', 'SKILL_STEP', 'SKILL_SECTION', 'SKILL_PLACE', 'SKILL_SCOPE', 'VALIDITY_KINDS', 'skillSourcesOf', 'putSkillSources', 'skillSourcePlace', 'skillAt', 'skillPartAt', 'partRows', 'skillRows', 'rowsTable', 'changeSkillSource', 'withParts', 'addSkillSource', 'removeSkillSource', 'restoreSkillSource',
-  'pickSkillColumn', 'pickSkillFixed', 'setSkillFixed', 'setSkillModifiers', 'addSkillPart', 'removeSkillPart', 'moveSkillPart', 'setSkillFilter', 'skillDated', 'setSkillDate', 'setSkillEmptyDate', 'skillsKey', 'skillsAnswerOf', 'skillsState', 'skillsWrong', 'skillSourceProblems', 'skillUnset', 'skillsSummary', 'skillTitle',
+  'pickSkillColumn', 'pickSkillFixed', 'setSkillFixed', 'setSkillModifiers', 'addSkillPart', 'removeSkillPart', 'moveSkillPart', 'setSkillFilter', 'skillDated', 'setSkillDate', 'setSkillEmptyDate', 'skillsKey', 'skillsAnswerOf', 'skillsState', 'skillsWrong', 'skillSourceProblems', 'skillUnset', 'skillsSummary', 'skillTitle', 'skillPartName', 'skillTablesWanted', 'travelSaid',
   'skillDay', 'validityText', 'SKILL_WORDS', 'SKILL_RECORD_WORDS', 'SKILL_REFUSALS', 'skillCodeKnown', 'skillProblemText', 'skillRecordText', 'skillRefusal', 'skillSaid', 'refusedNote',
   // The work's preferences (slice S10; setup-pages.md section 8.3).
   'NO_PREFERENCES', 'PLACE_PREFERENCES', 'PREFERENCE_MEANINGS', 'PREFERENCE_STATES', 'MEANING_WORDS', 'preferencesOf', 'putPreferences', 'preferencePlace', 'preferenceAt', 'preferenceRows', 'changePreference', 'addPreference', 'removePreference', 'restorePreference', 'pickPreferenceLookup', 'setPreferenceMeaning', 'setPreferenceFilter',
@@ -102,7 +102,7 @@ page.WORDS = { en: page.ENGLISH, ...Object.fromEntries(Object.entries(LANGUAGE_F
 const plain = (value) => JSON.parse(JSON.stringify(value));
 const w = page.WORDS.en;
 
-const CONNECTED = { schemaVersion: 1, resourceTable: 'new_technician', workTable: 'new_workorder', mode: 'none' };
+const CONNECTED = { schemaVersion: 1, resourceTable: 'fsdemo_technician', workTable: 'fsdemo_workorder', mode: 'none' };
 const FIXED = { ...CONNECTED, mode: 'fixedDate' };
 const none = () => page.modelOf({ schedulerName: 'Service visits', state: 'none' });
 const firstDraft = () => page.modelOf({ schedulerName: 'Service visits', state: 'draft', draft: { config: CONNECTED }, draftRevision: 'r1' });
@@ -445,33 +445,33 @@ test('a failed call: the action’s fault shows its sentence; anything else is m
   assert.deepEqual(plain(page.failureOf(fault('forbidden', 'You need Read access to this scheduler.'), 'setup', w)), { kind: 'denied', code: 'forbidden', sentence: 'You can’t read the setup. Ask your admin for read access.' });
   assert.equal(page.failureOf(fault('forbidden', 'You need Write access to this scheduler to save its setup.'), 'save', w).sentence, 'You can’t change this setup. Ask your admin for write access.');
   // A table the caller cannot read: the fault names it in its parameters, and the page words it under that table.
-  const named = JSON.stringify({ code: 'forbidden', message: 'You need Read access to the table Technician (new_technician).', parameters: [{ name: 'table', value: 'new_technician' }, { name: 'tableName', value: 'Technician' }] });
+  const named = JSON.stringify({ code: 'forbidden', message: 'You need Read access to the table Technician (fsdemo_technician).', parameters: [{ name: 'table', value: 'fsdemo_technician' }, { name: 'tableName', value: 'Technician' }] });
   const noRead = page.failureOf({ ok: false, status: 400, error: { code: '400', message: named } }, 'records', w);
-  assert.deepEqual(plain(noRead), { kind: 'denied', code: 'forbidden', sentence: 'You can’t read your tables. Ask your admin for read access.', table: 'new_technician' });
+  assert.deepEqual(plain(noRead), { kind: 'denied', code: 'forbidden', sentence: 'You can’t read your tables. Ask your admin for read access.', table: 'fsdemo_technician' });
   assert.equal(page.recordsFailText(noRead, 'Technician', w), 'You can’t read Technician. Ask your admin for read access.');
   assert.equal(page.recordsFailText(noRead, 'Techniker', page.WORDS.de), 'Sie können Techniker nicht lesen. Bitten Sie Ihren Administrator um Lesezugriff.');
-  assert.deepEqual([page.failureShows(noRead, 'new_technician'), page.failureShows(noRead, 'new_workorder')], [true, false], 'it shows under the table it names only');
+  assert.deepEqual([page.failureShows(noRead, 'fsdemo_technician'), page.failureShows(noRead, 'fsdemo_workorder')], [true, false], 'it shows under the table it names only');
   // The other picked table then says its records were not read, and where the check stopped: no older read shows.
   assert.equal(page.notReadText('Work order', w), 'Not read: the check stopped at Work order.');
   assert.equal(page.notReadText('Work order', page.WORDS.de), 'Nicht gelesen: Die Prüfung wurde bei Work order abgebrochen.');
   // The footer's reason after a refused read is the access sentence, with the table's own name; a refused list read has the list's.
-  const tableNames = page.namesOf({ logicalName: 'new_technician', displayName: 'Technician', displayCollectionName: 'Technicians' }, { logicalName: 'new_workorder', displayName: 'Work order', displayCollectionName: 'Work orders' }, false, w);
-  assert.equal(page.deniedText(noRead, 'new_technician', 'new_workorder', tableNames, w), 'You can’t read Technician. Ask your admin for read access.');
-  assert.equal(page.deniedText({ ...noRead, table: 'new_workorder' }, 'new_technician', 'new_workorder', tableNames, w), 'You can’t read Work order. Ask your admin for read access.');
-  assert.equal(page.deniedText({ ...noRead, table: 'new_other' }, 'new_technician', 'new_workorder', tableNames, w), 'You can’t read new_other. Ask your admin for read access.');
+  const tableNames = page.namesOf({ logicalName: 'fsdemo_technician', displayName: 'Technician', displayCollectionName: 'Technicians' }, { logicalName: 'fsdemo_workorder', displayName: 'Work order', displayCollectionName: 'Work orders' }, false, w);
+  assert.equal(page.deniedText(noRead, 'fsdemo_technician', 'fsdemo_workorder', tableNames, w), 'You can’t read Technician. Ask your admin for read access.');
+  assert.equal(page.deniedText({ ...noRead, table: 'fsdemo_workorder' }, 'fsdemo_technician', 'fsdemo_workorder', tableNames, w), 'You can’t read Work order. Ask your admin for read access.');
+  assert.equal(page.deniedText({ ...noRead, table: 'new_other' }, 'fsdemo_technician', 'fsdemo_workorder', tableNames, w), 'You can’t read new_other. Ask your admin for read access.');
   const listDenied = page.failureOf(fault('forbidden', 'You need Read access to this scheduler.'), 'tables', w);
-  assert.equal(page.deniedText(listDenied, 'new_technician', '', tableNames, w), 'You can’t read your tables. Ask your admin for read access.');
+  assert.equal(page.deniedText(listDenied, 'fsdemo_technician', '', tableNames, w), 'You can’t read your tables. Ask your admin for read access.');
   assert.equal(page.deniedText(null, '', '', tableNames, w), '');
   const idle = { state: 'done', tables: [], failure: null, asked: '' };
   const refusedCheck = { ...page.NO_CHECK, state: 'failed', failure: noRead };
-  const deniedState = page.connectOf(true, true, idle, idle, refusedCheck, w, page.deniedText(page.connectFailure(true, idle, idle, refusedCheck), 'new_technician', 'new_workorder', tableNames, w));
+  const deniedState = page.connectOf(true, true, idle, idle, refusedCheck, w, page.deniedText(page.connectFailure(true, idle, idle, refusedCheck), 'fsdemo_technician', 'fsdemo_workorder', tableNames, w));
   assert.equal(footer('connect', firstDraft(), plain(deniedState)).status.text, 'You can’t read Technician. Ask your admin for read access.');
   // A read with no answer keeps the footer's general sentence.
-  assert.equal(page.deniedText({ kind: 'down', code: 'network', sentence: 'x' }, 'new_technician', 'new_workorder', tableNames, w), '');
+  assert.equal(page.deniedText({ kind: 'down', code: 'network', sentence: 'x' }, 'fsdemo_technician', 'fsdemo_workorder', tableNames, w), '');
   // A read Dataverse failed, on Connect: the page's own words for the table, never the server's English.
-  const unread = page.failureOf(fault('service_unavailable', 'The records of Work order (new_workorder) couldn’t be read. Dataverse said: timeout'), 'records', w);
+  const unread = page.failureOf(fault('service_unavailable', 'The records of Work order (fsdemo_workorder) couldn’t be read. Dataverse said: timeout'), 'records', w);
   assert.deepEqual([unread.kind, unread.code, page.recordsFailText(unread, 'Work order', w)], ['down', 'service_unavailable', 'Couldn’t read Work order. Dataverse didn’t answer.']);
-  assert.deepEqual([page.failureShows(unread, 'new_technician'), page.failureShows(unread, 'new_workorder')], [true, true], 'a failure that names no table shows under both');
+  assert.deepEqual([page.failureShows(unread, 'fsdemo_technician'), page.failureShows(unread, 'fsdemo_workorder')], [true, true], 'a failure that names no table shows under both');
   assert.equal(page.failureOf(fault('forbidden', 'You need Read access to this scheduler.'), 'tables', w).sentence, 'You can’t read your tables. Ask your admin for read access.');
   // A fault the page has no words for keeps the server's sentence.
   assert.deepEqual(plain(page.failureOf(fault('invalid_data', 'The continuation belongs to another draft. Check again without it.'), 'records', w)), { kind: 'fault', code: 'invalid_data', sentence: 'The continuation belongs to another draft. Check again without it.' });
@@ -504,8 +504,8 @@ test('a failed call: the action’s fault shows its sentence; anything else is m
 const table = (logicalName, displayName, plural, more = {}) => ({ logicalName, displayName, displayCollectionName: plural, primaryIdColumn: logicalName + 'id', ...more });
 const ACCOUNT = table('account', 'Account', 'Accounts', { primaryNameColumn: 'name', hasLookupToResource: false });
 const PARTNER = table('new_partnerjob', 'Partner job', 'Partner jobs', { refused: 'Virtual and external tables aren’t supported.', refusedCode: 'table_not_supported', hasLookupToResource: true });
-const TECHNICIAN = table('new_technician', 'Technician', 'Technicians', { primaryNameColumn: 'new_name', hasLookupToResource: false });
-const ORDER = table('new_workorder', 'Work order', 'Work orders', { primaryNameColumn: 'new_name', hasLookupToResource: true });
+const TECHNICIAN = table('fsdemo_technician', 'Technician', 'Technicians', { primaryNameColumn: 'fsdemo_name', hasLookupToResource: false });
+const ORDER = table('fsdemo_workorder', 'Work order', 'Work orders', { primaryNameColumn: 'fsdemo_name', hasLookupToResource: true });
 // A table with no name in the user's language and no primary name column.
 const LOG = table('new_log', '', '', { hasLookupToResource: true });
 const TABLES = [ACCOUNT, LOG, PARTNER, TECHNICIAN, ORDER];
@@ -515,10 +515,10 @@ const column = (name) => ({ path: { steps: [], column: name } });
 test('Connect: picking a table sets its name field; a work table that no longer fits the resource table is cleared', () => {
   const config = { schemaVersion: 1 };
   page.pickResource(config, TECHNICIAN);
-  assert.deepEqual(plain(config), { schemaVersion: 1, resourceTable: 'new_technician', resources: { fields: { name: column('new_name') } } });
+  assert.deepEqual(plain(config), { schemaVersion: 1, resourceTable: 'fsdemo_technician', resources: { fields: { name: column('fsdemo_name') } } });
   page.pickWork(config, ORDER);
-  assert.deepEqual(plain(config.work), { fields: { label: column('new_name') } });
-  assert.equal(config.workTable, 'new_workorder');
+  assert.deepEqual(plain(config.work), { fields: { label: column('fsdemo_name') } });
+  assert.equal(config.workTable, 'fsdemo_workorder');
   // Picking the same table again changes nothing, also when the builder has since mapped Name to another column.
   config.resources.fields.name = column('new_code');
   page.pickResource(config, TECHNICIAN);
@@ -526,18 +526,18 @@ test('Connect: picking a table sets its name field; a work table that no longer 
 
   // Another resource table: Name follows it. The work table stays until the new table's work list says whether it fits.
   page.pickResource(config, ACCOUNT);
-  assert.deepEqual([config.resourceTable, plain(config.resources.fields.name), config.workTable], ['account', column('name'), 'new_workorder']);
+  assert.deepEqual([config.resourceTable, plain(config.resources.fields.name), config.workTable], ['account', column('name'), 'fsdemo_workorder']);
   const forAccount = TABLES.map((one) => ({ ...one, hasLookupToResource: one.logicalName === 'new_log' }));
-  assert.equal(page.workFits(forAccount, 'new_workorder', 'account'), false);
+  assert.equal(page.workFits(forAccount, 'fsdemo_workorder', 'account'), false);
   assert.equal(page.workFits(forAccount, 'new_log', 'account'), true);
-  assert.equal(page.workFits(TABLES, 'new_workorder', 'new_technician'), true);
-  assert.equal(page.workFits(TABLES, 'new_partnerjob', 'new_technician'), false, 'a refused table does not fit, lookup or not');
-  assert.equal(page.workFits(TABLES, 'new_technician', 'new_technician'), false, 'the resource table is not its own work table');
-  assert.equal(page.workFits(TABLES, 'new_gone', 'new_technician'), false, 'a table that is not in the list does not fit');
+  assert.equal(page.workFits(TABLES, 'fsdemo_workorder', 'fsdemo_technician'), true);
+  assert.equal(page.workFits(TABLES, 'new_partnerjob', 'fsdemo_technician'), false, 'a refused table does not fit, lookup or not');
+  assert.equal(page.workFits(TABLES, 'fsdemo_technician', 'fsdemo_technician'), false, 'the resource table is not its own work table');
+  assert.equal(page.workFits(TABLES, 'new_gone', 'fsdemo_technician'), false, 'a table that is not in the list does not fit');
   // Clearing takes the Label it set, and leaves what else is mapped.
-  config.work.fields.start = column('new_start');
+  config.work.fields.start = column('fsdemo_start');
   page.clearWork(config);
-  assert.deepEqual([config.workTable, plain(config.work)], [undefined, { fields: { start: column('new_start') } }]);
+  assert.deepEqual([config.workTable, plain(config.work)], [undefined, { fields: { start: column('fsdemo_start') } }]);
   delete config.work;
   // A table with no primary name column sets no field.
   page.pickWork(config, LOG);
@@ -547,25 +547,25 @@ test('Connect: picking a table sets its name field; a work table that no longer 
 });
 
 test('Connect: the work list puts tables with a lookup first; the others are disabled with the reason; the words are the tables’ own', () => {
-  const work = plain(page.workOptions(TABLES, 'new_technician', 'Technician', w));
+  const work = plain(page.workOptions(TABLES, 'fsdemo_technician', 'Technician', w));
   assert.deepEqual(work.map((one) => [one.label, one.disabled, one.sub, one.reason]), [
     ['new_log', false, 'Has a lookup to Technician', ''],
     ['Work order', false, 'Has a lookup to Technician', ''],
     ['Account', true, 'account', 'No lookup to Technician, so it can’t hold the assignment.'],
     ['Partner job', true, 'new_partnerjob', 'Virtual and external tables aren’t supported.'],
-    ['Technician', true, 'new_technician', 'This is your resource table.'],
+    ['Technician', true, 'fsdemo_technician', 'This is your resource table.'],
   ]);
   // The resource list keeps the server's order; a refused table is worded from its code in the user's language.
   const resources = plain(page.resourceOptions(TABLES, page.WORDS.de));
-  assert.deepEqual(resources.map((one) => one.value), ['account', 'new_log', 'new_partnerjob', 'new_technician', 'new_workorder']);
+  assert.deepEqual(resources.map((one) => one.value), ['account', 'new_log', 'new_partnerjob', 'fsdemo_technician', 'fsdemo_workorder']);
   assert.deepEqual(resources.filter((one) => one.disabled).map((one) => [one.value, one.reason]), [['new_partnerjob', 'Virtuelle und externe Tabellen werden nicht unterstützt.']]);
   assert.equal(page.refusalOf({ ...PARTNER, refusedCode: 'table_kind_unknown' }, w), 'Dataverse didn’t say what kind of table this is.');
   // A refusal with a code the page does not know shows the server's sentence; it is still refused.
   assert.equal(page.refusalOf({ ...PARTNER, refused: 'Elastic tables aren’t supported.', refusedCode: 'table_elastic' }, page.WORDS.de), 'Elastic tables aren’t supported.');
   assert.equal(page.refusalOf(ORDER, w), '');
   // The filter reads the name and the second line.
-  assert.deepEqual(plain(page.filterOptions(work, ' ORD ')).map((one) => one.value), ['new_workorder']);
-  assert.deepEqual(plain(page.filterOptions(work, 'new_')).map((one) => one.value), ['new_log', 'new_partnerjob', 'new_technician']);
+  assert.deepEqual(plain(page.filterOptions(work, ' ORD ')).map((one) => one.value), ['fsdemo_workorder']);
+  assert.deepEqual(plain(page.filterOptions(work, 'new_')).map((one) => one.value), ['new_log', 'new_partnerjob']);
   assert.equal(page.filterOptions(work, 'zzz').length, 0);
   assert.equal(page.filterOptions(work, '  ').length, 5);
 
@@ -928,7 +928,7 @@ test('Connect: Longest trip takes digits only, a whole number from 5 minutes to 
 
 test('Connect: each problem and each refusal is worded from its code and parameters, in the user’s language', () => {
   const problem = (code, place, parameters) => ({ code, place, kind: 'toFix', sentence: 'The server’s English sentence.', ...(parameters ? { parameters } : {}) });
-  const lookup = [{ name: 'resource', value: 'Technician' }, { name: 'resourceTable', value: 'new_technician' }, { name: 'workTable', value: 'account' }];
+  const lookup = [{ name: 'resource', value: 'Technician' }, { name: 'resourceTable', value: 'fsdemo_technician' }, { name: 'workTable', value: 'account' }];
   const cases = [
     ['resource_table_not_set', undefined, 'Pick the table with the resources you schedule, such as Technician.'],
     ['work_table_not_set', undefined, 'Pick the table with the work to schedule, such as Work order.'],
@@ -983,8 +983,8 @@ test('Connect: the check’s answer is read whole or not at all; Connect is Done
   const five = { count: 5, first: ['Ana', 'Ben', 'Chloe', 'Dev', 'Emil'].map((name) => ({ id: name, name })) };
   const many = { count: 43, first: [1, 2, 3, 4, 5].map((n) => ({ id: 'w' + n, name: 'WO-100' + n })) };
   const answer = (more = {}) => ({ sequence: 1, scope: { section: 'connect' }, status: { canActivate: false, toSet: 0, toFix: 0 }, setupProblems: [], recordProblems: [], defaultsUsed: [], warnings: [], records: { resource: five, work: many }, ...more });
-  const read = page.checkOf(answer(), 'new_technician', 'new_workorder');
-  assert.deepEqual(plain(read.check), { state: 'done', toSet: 0, toFix: 0, problems: [], resource: five, work: many, resourceOf: 'new_technician', workOf: 'new_workorder', failure: null });
+  const read = page.checkOf(answer(), 'fsdemo_technician', 'fsdemo_workorder');
+  assert.deepEqual(plain(read.check), { state: 'done', toSet: 0, toFix: 0, problems: [], resource: five, work: many, resourceOf: 'fsdemo_technician', workOf: 'fsdemo_workorder', failure: null });
   assert.equal(read.continuation, '');
   // The record line: the count when the server has it, and that the first five show; no count it does not have.
   assert.equal(page.recordsLine(five, w), '5 records.');
@@ -994,12 +994,12 @@ test('Connect: the check’s answer is read whole or not at all; Connect is Done
   assert.equal(page.recordsLine({ first: many.first }, w), 'Counting the records… Showing the first 5.');
   assert.equal(page.recordsLine(many, page.WORDS.de), '43 Datensätze. Die ersten 5 werden angezeigt.');
   // While a count goes on, the answer carries a continuation and no count.
-  const counting = page.checkOf(answer({ records: { resource: five, work: { first: many.first } }, continuation: 'counts:abc' }), 'new_technician', 'new_workorder');
+  const counting = page.checkOf(answer({ records: { resource: five, work: { first: many.first } }, continuation: 'counts:abc' }), 'fsdemo_technician', 'fsdemo_workorder');
   assert.deepEqual([counting.continuation, counting.check.work.count], ['counts:abc', undefined]);
 
   // Not read as a pass: no counts, no problems list, counts that do not match the problems, a missing count with no
   // continuation, and no records for a picked table that nothing is wrong with.
-  const unread = (value, resource = 'new_technician', work = 'new_workorder') => page.checkOf(value, resource, work);
+  const unread = (value, resource = 'fsdemo_technician', work = 'fsdemo_workorder') => page.checkOf(value, resource, work);
   assert.equal(unread(answer({ status: {} })), null);
   assert.equal(unread(answer({ setupProblems: undefined })), null);
   assert.equal(unread(answer({ status: { toSet: 1, toFix: 0 } })), null);
@@ -1010,9 +1010,9 @@ test('Connect: the check’s answer is read whole or not at all; Connect is Done
   assert.equal(unread(answer({ setupProblems: [{ code: 'x' }], status: { toSet: 0, toFix: 1 } })), null);
   // A table with a problem has no records to show, and that is the answer; one table picked is checked alone.
   const gone = [{ code: 'table_not_found', place: '/workTable', kind: 'toFix', sentence: 'The table new_gone no longer exists.', parameters: [{ name: 'table', value: 'new_gone' }] }];
-  const partly = unread(answer({ status: { toSet: 0, toFix: 1 }, setupProblems: gone, records: { resource: five } }), 'new_technician', 'new_gone');
+  const partly = unread(answer({ status: { toSet: 0, toFix: 1 }, setupProblems: gone, records: { resource: five } }), 'fsdemo_technician', 'new_gone');
   assert.deepEqual([partly.check.toFix, partly.check.work, partly.check.resource.count], [1, null, 5]);
-  const alone = unread(answer({ status: { toSet: 2, toFix: 0 }, setupProblems: [{ code: 'work_table_not_set', place: '/workTable', kind: 'toSet', sentence: 's' }, { code: 'mode_not_set', place: '/mode', kind: 'toSet', sentence: 's' }], records: { resource: five } }), 'new_technician', '');
+  const alone = unread(answer({ status: { toSet: 2, toFix: 0 }, setupProblems: [{ code: 'work_table_not_set', place: '/workTable', kind: 'toSet', sentence: 's' }, { code: 'mode_not_set', place: '/mode', kind: 'toSet', sentence: 's' }], records: { resource: five } }), 'fsdemo_technician', '');
   assert.deepEqual([alone.check.toSet, alone.check.work], [2, null]);
 
   // Connect's state for the tab and the footer.
@@ -1113,9 +1113,9 @@ test('the table steps: the sections and the rows a mode shows, grouped by what u
 
   // The draft's values: a pick keeps the field's modifiers and its end date's answer; Not used clears them; a fixed value takes none.
   const config = withMode('dateRange', travel);
-  page.putValue(config, 'work', 'windowEnd', { path: { steps: [], column: 'new_duedate' }, modifiers: [{ trim: {} }], endDateIncluded: true });
-  page.pickColumn(config, 'work', 'windowEnd', { steps: [{ lookup: 'new_contract' }], column: 'new_enddate' });
-  assert.deepEqual(plain(page.valueOf(config, 'work', 'windowEnd')), { path: { steps: [{ lookup: 'new_contract' }], column: 'new_enddate' }, modifiers: [{ trim: {} }], endDateIncluded: true });
+  page.putValue(config, 'work', 'windowEnd', { path: { steps: [], column: 'fsdemo_duedate' }, modifiers: [{ trim: {} }], endDateIncluded: true });
+  page.pickColumn(config, 'work', 'windowEnd', { steps: [{ lookup: 'fsdemo_contract' }], column: 'fsdemo_enddate' });
+  assert.deepEqual(plain(page.valueOf(config, 'work', 'windowEnd')), { path: { steps: [{ lookup: 'fsdemo_contract' }], column: 'fsdemo_enddate' }, modifiers: [{ trim: {} }], endDateIncluded: true });
   page.setEndIncluded(config, 'work', 'windowEnd', false);
   assert.equal(page.valueOf(config, 'work', 'windowEnd').endDateIncluded, false);
   page.pickFixed(config, 'work', 'overhead', 'duration');
@@ -1129,16 +1129,16 @@ test('the table steps: the sections and the rows a mode shows, grouped by what u
   assert.equal(page.endLocationOf(config), 'otherColumns');
   assert.equal(page.placeOf('work', 'duration'), '/work/fields/duration');
   // The rail's summary counts each column once, fixed values apart.
-  page.putValue(config, 'work', 'windowStart', { path: { steps: [], column: 'new_duedate' } });
-  page.putValue(config, 'work', 'windowEnd', { path: { steps: [], column: 'new_duedate' } });
-  page.putValue(config, 'work', 'label', { path: { steps: [], column: 'new_name' } });
+  page.putValue(config, 'work', 'windowStart', { path: { steps: [], column: 'fsdemo_duedate' } });
+  page.putValue(config, 'work', 'windowEnd', { path: { steps: [], column: 'fsdemo_duedate' } });
+  page.putValue(config, 'work', 'label', { path: { steps: [], column: 'fsdemo_name' } });
   assert.equal(page.fieldsSummary('work', config, ALL_MODES, w), '2 columns · 1 fixed value');
   assert.equal(page.fieldsSummary('resources', withMode('none'), ALL_MODES, w), '');
   // The check is asked again when the table's own fields change, and not for the other table's.
   const before = page.fieldsKey('resources', config);
   page.putValue(config, 'work', 'priority', { fixed: { type: 'number', value: 1 } });
   assert.equal(page.fieldsKey('resources', config), before);
-  page.putValue(config, 'resources', 'group', { path: { steps: [], column: 'new_team' } });
+  page.putValue(config, 'resources', 'group', { path: { steps: [], column: 'fsdemo_team' } });
   assert.notEqual(page.fieldsKey('resources', config), before);
 });
 
@@ -1148,21 +1148,21 @@ const col = (logicalName, displayName, type, more = {}) => ({ logicalName, displ
 const lookupTo = (table, lookup, displayName) => ({ kind: 'lookup', table, lookup, displayName });
 const readDone = (table) => ({ state: 'done', table, failure: null });
 const S5_ORDER = {
-  logicalName: 'new_workorder', displayName: 'Work order', displayCollectionName: 'Work orders',
+  logicalName: 'fsdemo_workorder', displayName: 'Work order', displayCollectionName: 'Work orders',
   columns: SAVED.columns.concat([
-    col('new_scheduledend', 'Scheduled end', 'dateTime'), col('new_duedate', 'Due date', 'date'), col('new_estimatedtime', 'Estimated time', 'text'), col('new_estimatedminutes', 'Estimated minutes', 'wholeNumber'),
-    col('new_pinned', 'Pinned', 'boolean'), col('new_locked', 'Locked', 'boolean', { validForUpdate: false }), col('new_tags', 'Tags', 'choices'), col('new_servicelocation', 'Service location', 'lookup', { target: 'new_servicelocation' }),
-    col('new_backup', 'Backup technician', 'lookup', { target: 'new_technician' }), col('new_customer', 'Customer', 'lookup', { refused: 'A lookup that can point to several tables can’t be used.', refusedCode: 'lookup_several_tables' }),
-    col('new_calculated', 'Planned by', 'lookup', { target: 'new_technician', validForUpdate: false }),
+    col('fsdemo_scheduledend', 'Scheduled end', 'dateTime'), col('fsdemo_duedate', 'Due date', 'date'), col('fsdemo_estimatedtime', 'Estimated time', 'text'), col('fsdemo_estimatedminutes', 'Estimated minutes', 'wholeNumber'),
+    col('fsdemo_pinned', 'Pinned', 'boolean'), col('new_locked', 'Locked', 'boolean', { validForUpdate: false }), col('new_tags', 'Tags', 'choices'), col('fsdemo_servicelocation', 'Service location', 'lookup', { target: 'fsdemo_servicelocation' }),
+    col('new_backup', 'Backup technician', 'lookup', { target: 'fsdemo_technician' }), col('fsdemo_customer', 'Customer', 'lookup', { refused: 'A lookup that can point to several tables can’t be used.', refusedCode: 'lookup_several_tables' }),
+    col('new_calculated', 'Planned by', 'lookup', { target: 'fsdemo_technician', validForUpdate: false }),
   ]),
-  relationships: SAVED.relationships.concat([lookupTo('new_servicelocation', 'new_servicelocation', 'Service location'), lookupTo('new_technician', 'new_backup', 'Backup technician')]),
+  relationships: SAVED.relationships.concat([lookupTo('fsdemo_servicelocation', 'fsdemo_servicelocation', 'Service location'), lookupTo('fsdemo_technician', 'new_backup', 'Backup technician')]),
 };
-const PLACE = { logicalName: 'new_servicelocation', displayName: 'Service location', displayCollectionName: 'Service locations', columns: [col('new_name', 'Address', 'text'), col('new_latitude', 'Latitude', 'decimal'), col('new_longitude', 'Longitude', 'decimal'), col('new_region', 'Region', 'lookup', { target: 'new_region' })], relationships: [lookupTo('new_region', 'new_region', 'Region')] };
-const REGION = { logicalName: 'new_region', displayName: 'Region', displayCollectionName: 'Regions', columns: [col('new_name', 'Name', 'text'), col('new_country', 'Country', 'lookup', { target: 'new_country' }), col('new_lastorder', 'Last order', 'lookup', { target: 'new_workorder' })], relationships: [lookupTo('new_country', 'new_country', 'Country'), lookupTo('new_workorder', 'new_lastorder', 'Last order')] };
+const PLACE = { logicalName: 'fsdemo_servicelocation', displayName: 'Service location', displayCollectionName: 'Service locations', columns: [col('fsdemo_name', 'Address', 'text'), col('fsdemo_latitude', 'Latitude', 'decimal'), col('fsdemo_longitude', 'Longitude', 'decimal'), col('fsdemo_region', 'Region', 'lookup', { target: 'fsdemo_region' })], relationships: [lookupTo('fsdemo_region', 'fsdemo_region', 'Region')] };
+const REGION = { logicalName: 'fsdemo_region', displayName: 'Region', displayCollectionName: 'Regions', columns: [col('fsdemo_name', 'Name', 'text'), col('new_country', 'Country', 'lookup', { target: 'new_country' }), col('new_lastorder', 'Last order', 'lookup', { target: 'fsdemo_workorder' })], relationships: [lookupTo('new_country', 'new_country', 'Country'), lookupTo('fsdemo_workorder', 'new_lastorder', 'Last order')] };
 const COUNTRY = { logicalName: 'new_country', displayName: 'Country', displayCollectionName: 'Countries', columns: [col('new_code', 'Code', 'text'), col('new_union', 'Union', 'lookup', { target: 'new_union' })], relationships: [lookupTo('new_union', 'new_union', 'Union')] };
-const S5_TECHNICIAN = { logicalName: 'new_technician', displayName: 'Technician', displayCollectionName: 'Technicians', columns: [col('new_name', 'Name', 'text'), col('new_homelatitude', 'Home latitude', 'decimal')], relationships: [] };
-const S5_TABLES = { new_workorder: readDone(S5_ORDER), new_servicelocation: readDone(PLACE), new_region: readDone(REGION), new_country: readDone(COUNTRY), new_technician: readDone(S5_TECHNICIAN) };
-const NAMES_OF = { new_workorder: 'Work order', new_servicelocation: 'Service location', new_region: 'Region', new_country: 'Country', new_technician: 'Technician', new_union: 'Union' };
+const S5_TECHNICIAN = { logicalName: 'fsdemo_technician', displayName: 'Technician', displayCollectionName: 'Technicians', columns: [col('fsdemo_name', 'Name', 'text'), col('fsdemo_homelatitude', 'Home latitude', 'decimal')], relationships: [] };
+const S5_TABLES = { fsdemo_workorder: readDone(S5_ORDER), fsdemo_servicelocation: readDone(PLACE), fsdemo_region: readDone(REGION), new_country: readDone(COUNTRY), fsdemo_technician: readDone(S5_TECHNICIAN) };
+const NAMES_OF = { fsdemo_workorder: 'Work order', fsdemo_servicelocation: 'Service location', fsdemo_region: 'Region', new_country: 'Country', fsdemo_technician: 'Technician', new_union: 'Union' };
 const tableName = (table) => NAMES_OF[table] || table;
 // Which column types a field can read is the server's answer: the contract's saved setup, the mode Date range first.
 const SETUP_MODES = JSON.parse(readFileSync(new URL('../../chrona-contracts/cases/adapter/describe-result/setup-first-draft.json', import.meta.url), 'utf8')).setup.modes;
@@ -1176,10 +1176,10 @@ const fieldInfo = (field) => {
 };
 const fitOf = (field, accepts, more = {}) => {
   assert.deepEqual(fieldInfo(field).accepts, accepts, field);
-  return { field, accepts, columnTypes: fieldInfo(field).columnTypes, written: false, resourceTable: 'new_technician', taken: '', takenBy: '', ...more };
+  return { field, accepts, columnTypes: fieldInfo(field).columnTypes, written: false, resourceTable: 'fsdemo_technician', taken: '', takenBy: '', ...more };
 };
 const pickerOf = (more = {}) => ({ optional: false, noneSub: '', fixed: true, fieldLabel: 'Latitude', value: null, keepCase: false, ...more });
-const level = (trail, fit, of = pickerOf(), tables = S5_TABLES, words = w) => plain(page.levelOf('new_workorder', trail, tables, fit, of, tableName, words));
+const level = (trail, fit, of = pickerOf(), tables = S5_TABLES, words = w) => plain(page.levelOf('fsdemo_workorder', trail, tables, fit, of, tableName, words));
 const ids = (group) => group.options.map((one) => one.id + (one.disabled ? ' (off)' : ''));
 const NUMBER = fitOf('latitude', ['number']);
 
@@ -1205,11 +1205,11 @@ test('the picker: its levels, order and reasons come from a table’s descriptio
   assert.deepEqual(ids(first[0]), ['fixed']);
   assert.equal(first[1].heading, 'On the work order');
   // Text, choice, number and Yes/No columns, in the description's order: each can become a number through modifiers. A date, a list and a lookup are left out.
-  assert.deepEqual(ids(first[1]), ['c:new_name', 'c:new_status', 'c:new_margin', 'c:new_estimatedtime', 'c:new_estimatedminutes', 'c:new_pinned', 'c:new_locked']);
+  assert.deepEqual(ids(first[1]), ['c:fsdemo_name', 'c:fsdemo_status', 'c:new_margin', 'c:fsdemo_estimatedtime', 'c:fsdemo_estimatedminutes', 'c:fsdemo_pinned', 'c:new_locked']);
   assert.deepEqual(first[1].options[2], { id: 'c:new_margin', kind: 'column', label: 'Margin', sub: 'new_margin · Decimal number', target: '', reason: '', disabled: false, picked: false, trail: [], column: 'new_margin' });
   // Related records: each lookup once, two lookups to one table each listed; a lookup to several tables is no step.
   assert.equal(first[2].heading, 'Related records');
-  assert.deepEqual(first[2].options.map((one) => [one.id, one.label, one.target, one.disabled]), [['s:new_assignedtechnician', 'Assigned technician', 'Technician', false], ['s:new_servicelocation', 'Service location', '', false], ['s:new_backup', 'Backup technician', 'Technician', false]]);
+  assert.deepEqual(first[2].options.map((one) => [one.id, one.label, one.target, one.disabled]), [['s:fsdemo_assignedtechnician', 'Assigned technician', 'Technician', false], ['s:fsdemo_servicelocation', 'Service location', '', false], ['s:new_backup', 'Backup technician', 'Technician', false]]);
   // An image column is listed as text: it can't be used here, with its reason in the user's language.
   assert.deepEqual(first[3].options.map((one) => [one.id, one.disabled, one.reason]), [['c:new_photo', true, 'An image column can’t be read as a value.']]);
   assert.equal(level([], NUMBER, pickerOf(), S5_TABLES, page.WORDS.de)[3].options[0].reason, 'Eine Bildspalte lässt sich nicht als Wert lesen.');
@@ -1220,42 +1220,42 @@ test('the picker: its levels, order and reasons come from a table’s descriptio
   const optional = level([], fitOf('group', ['text']), pickerOf({ optional: true, noneSub: 'The board shows one list', fieldLabel: 'Group' }));
   assert.deepEqual(optional[0].options.map((one) => [one.id, one.label, one.sub, one.picked]), [['notUsed', 'Not used', 'The board shows one list', true], ['fixed', 'A fixed value', 'Use the same value for every record instead of reading a column.', false]]);
   // Text reads the choice column too, and a number or a Yes/No column through Match values.
-  assert.deepEqual(ids(optional[1]), ['c:new_name', 'c:new_status', 'c:new_margin', 'c:new_estimatedtime', 'c:new_estimatedminutes', 'c:new_pinned', 'c:new_locked']);
-  const picked = level([], fitOf('group', ['text']), pickerOf({ optional: true, value: { path: { steps: [], column: 'new_status' } } }));
-  assert.deepEqual(picked[1].options.filter((one) => one.picked).map((one) => one.id), ['c:new_status']);
+  assert.deepEqual(ids(optional[1]), ['c:fsdemo_name', 'c:fsdemo_status', 'c:new_margin', 'c:fsdemo_estimatedtime', 'c:fsdemo_estimatedminutes', 'c:fsdemo_pinned', 'c:new_locked']);
+  const picked = level([], fitOf('group', ['text']), pickerOf({ optional: true, value: { path: { steps: [], column: 'fsdemo_status' } } }));
+  assert.deepEqual(picked[1].options.filter((one) => one.picked).map((one) => one.id), ['c:fsdemo_status']);
   assert.equal(picked[0].options[0].picked, false);
 
   // A related record's level: its own columns, under its own name; an empty group says why.
-  const place = level(['new_servicelocation'], NUMBER);
+  const place = level(['fsdemo_servicelocation'], NUMBER);
   assert.deepEqual(place.map((group) => group.key), ['on', 'related']);
   assert.equal(place[0].heading, 'On the service location');
-  assert.deepEqual(ids(place[0]), ['c:new_servicelocation>new_name', 'c:new_servicelocation>new_latitude', 'c:new_servicelocation>new_longitude']);
-  assert.deepEqual(plain(page.pathOf(place[0].options[1].trail, place[0].options[1].column)), { steps: [{ lookup: 'new_servicelocation' }], column: 'new_latitude' });
-  const dates = level(['new_servicelocation'], fitOf('windowStart', ['dateTime', 'date']), pickerOf({ fieldLabel: 'Time window starts' }));
+  assert.deepEqual(ids(place[0]), ['c:fsdemo_servicelocation>fsdemo_name', 'c:fsdemo_servicelocation>fsdemo_latitude', 'c:fsdemo_servicelocation>fsdemo_longitude']);
+  assert.deepEqual(plain(page.pathOf(place[0].options[1].trail, place[0].options[1].column)), { steps: [{ lookup: 'fsdemo_servicelocation' }], column: 'fsdemo_latitude' });
+  const dates = level(['fsdemo_servicelocation'], fitOf('windowStart', ['dateTime', 'date']), pickerOf({ fieldLabel: 'Time window starts' }));
   assert.deepEqual([dates[0].options.length, dates[0].note], [0, 'Nothing on the service location fits Time window starts.']);
   // No way back: a lookup to a table already on the path is not offered.
-  const region = level(['new_servicelocation', 'new_region'], NUMBER);
-  assert.deepEqual(region[1].options.map((one) => one.id), ['s:new_servicelocation>new_region>new_country']);
+  const region = level(['fsdemo_servicelocation', 'fsdemo_region'], NUMBER);
+  assert.deepEqual(region[1].options.map((one) => one.id), ['s:fsdemo_servicelocation>fsdemo_region>new_country']);
   // Depth: a path reaches at most 3 tables from the starting table; a deeper step shows disabled with the reason, said once.
-  const country = level(['new_servicelocation', 'new_region', 'new_country'], NUMBER);
-  assert.deepEqual([country[1].reason, country[1].options.map((one) => [one.id, one.disabled, one.reason])], ['Its columns are more than 3 steps from the work order.', [['s:new_servicelocation>new_region>new_country>new_union', true, '']]]);
+  const country = level(['fsdemo_servicelocation', 'fsdemo_region', 'new_country'], NUMBER);
+  assert.deepEqual([country[1].reason, country[1].options.map((one) => [one.id, one.disabled, one.reason])], ['Its columns are more than 3 steps from the work order.', [['s:fsdemo_servicelocation>fsdemo_region>new_country>new_union', true, '']]]);
   // A level whose table is not read yet has nothing to list: the picker shows the read.
-  assert.deepEqual(level(['new_servicelocation'], NUMBER, pickerOf(), { new_workorder: readDone(S5_ORDER) }), []);
+  assert.deepEqual(level(['fsdemo_servicelocation'], NUMBER, pickerOf(), { fsdemo_workorder: readDone(S5_ORDER) }), []);
 
   // The assignment: lookups on the work order itself; one to another table, a refused one and a read-only one show disabled with the reason.
   const assignment = level([], fitOf('assignment', ['record'], { written: true }), pickerOf({ fixed: false, fieldLabel: 'Assignment' }));
   assert.deepEqual(assignment.map((group) => group.key), ['on', 'related', 'cant']);
-  assert.deepEqual(ids(assignment[0]), ['c:new_assignedtechnician', 'c:new_backup']);
-  assert.deepEqual(assignment[2].options.map((one) => [one.id, one.reason]), [['c:new_servicelocation', 'Points to Service location, not Technician.'], ['c:new_customer', 'A lookup that can point to several tables can’t be used.'], ['c:new_calculated', 'A read-only column.']]);
+  assert.deepEqual(ids(assignment[0]), ['c:fsdemo_assignedtechnician', 'c:new_backup']);
+  assert.deepEqual(assignment[2].options.map((one) => [one.id, one.reason]), [['c:fsdemo_servicelocation', 'Points to Service location, not Technician.'], ['c:fsdemo_customer', 'A lookup that can point to several tables can’t be used.'], ['c:new_calculated', 'A read-only column.']]);
   // Chrona writes only to columns on the record itself: every related record is off, with the one reason in the heading.
   assert.equal(assignment[1].reason, 'Chrona writes only to columns on the work order.');
   assert.ok(assignment[1].options.every((one) => one.disabled && one.reason === ''));
   // A written time: date and time columns that can be written; the column the other time uses is refused.
-  const start = level([], fitOf('start', ['dateTime'], { written: true, taken: 'new_scheduledend', takenBy: 'End' }), pickerOf({ fixed: false, fieldLabel: 'Start' }));
-  assert.deepEqual([ids(start[0]), start[2].options.map((one) => [one.id, one.reason])], [['c:new_scheduledstart'], [['c:new_scheduledend', 'Already used for End.']]]);
+  const start = level([], fitOf('start', ['dateTime'], { written: true, taken: 'fsdemo_scheduledend', takenBy: 'End' }), pickerOf({ fixed: false, fieldLabel: 'Start' }));
+  assert.deepEqual([ids(start[0]), start[2].options.map((one) => [one.id, one.reason])], [['c:fsdemo_scheduledstart'], [['c:fsdemo_scheduledend', 'Already used for End.']]]);
   // Pinned: a Yes/No column that can be written.
   const pinned = level([], fitOf('pinned', ['boolean'], { written: true }), pickerOf({ optional: true, fixed: false, fieldLabel: 'Pinned' }));
-  assert.deepEqual([ids(pinned[1]), pinned[3].options.map((one) => [one.id, one.reason])], [['c:new_pinned'], [['c:new_locked', 'A read-only column.']]]);
+  assert.deepEqual([ids(pinned[1]), pinned[3].options.map((one) => [one.id, one.reason])], [['c:fsdemo_pinned'], [['c:new_locked', 'A read-only column.']]]);
 
   // Search (Matt 2026-11-25: "only search the columns on the current path"): the open level's own choices whose name
   // holds the text, in the level's groups. Nothing is read, and nothing beyond the level is found.
@@ -1263,20 +1263,20 @@ test('the picker: its levels, order and reasons come from a table’s descriptio
   const named = (one, needle) => holds(one.label, needle) || holds(one.target, needle) || holds(one.kind === 'column' ? one.column : one.trail[one.trail.length - 1], needle);
   const whole = level([], fitOf('group', ['text']), pickerOf({ optional: true, noneSub: 'The board shows one list', fieldLabel: 'Group' }));
   const narrowed = plain(page.levelFound(whole, ' STATUS '));
-  assert.deepEqual(narrowed.map((group) => [group.key, group.heading, ids(group)]), [['on', 'On the work order', ['c:new_status']]]);
+  assert.deepEqual(narrowed.map((group) => [group.key, group.heading, ids(group)]), [['on', 'On the work order', ['c:fsdemo_status']]]);
   // Not used and A fixed value are no part of a search; a group with no match is left out.
   assert.deepEqual(plain(page.levelFound(whole, 'not used')), []);
   assert.equal(plain(page.levelFound(whole, 'e')).some((group) => group.key === 'top' || group.options.length === 0), false);
   // Every choice of the level that holds the text is found, by its display name or its logical name, in the level's order; a related record by its name, its lookup or its table.
   ['e', 'new_', 'location', 'servicelocation'].forEach((needle) => assert.deepEqual(plain(page.levelFound(whole, needle)).flatMap((group) => ids(group)), whole.filter((group) => group.key !== 'top').flatMap((group) => ids({ options: group.options.filter((one) => named(one, needle)) })), needle));
-  assert.ok(plain(page.levelFound(whole, 'servicelocation')).some((group) => group.key === 'related' && ids(group).includes('s:new_servicelocation')), 'a step is found by its name');
+  assert.ok(plain(page.levelFound(whole, 'servicelocation')).some((group) => group.key === 'related' && ids(group).includes('s:fsdemo_servicelocation')), 'a step is found by its name');
   // A column that can't be used here is found with its reason, not left out as if it were not there.
   const cantFound = plain(page.levelFound(level([], NUMBER), 'photo'));
   assert.deepEqual(cantFound.map((group) => [group.key, group.options.map((one) => one.disabled)]), [['cant', [true]]]);
   assert.ok(cantFound[0].options[0].reason);
   // A column of a related record is not found from the level above it: the builder steps in, and its level is searched.
   assert.deepEqual(plain(page.levelFound(level([], NUMBER), 'latitude')), []);
-  assert.deepEqual(plain(page.levelFound(level(['new_servicelocation'], NUMBER), 'latitude')).map((group) => ids(group)), [['c:new_servicelocation>new_latitude']]);
+  assert.deepEqual(plain(page.levelFound(level(['fsdemo_servicelocation'], NUMBER), 'latitude')).map((group) => ids(group)), [['c:fsdemo_servicelocation>fsdemo_latitude']]);
   // A group the server searched over its whole level (related tables read in pages) is kept as it is, with no match too: the picker draws its end.
   const served = [{ key: 'on', heading: 'On', reason: '', note: '', options: [] }, { key: 'rows', heading: 'Rows', reason: '', note: 'Any row matches', options: [{ id: 's:~zz_a.zz_x', kind: 'step', label: 'Bookings', sub: '', target: '', reason: '', disabled: false, picked: false, trail: ['~zz_a.zz_x'], column: '', rows: true }] }];
   assert.deepEqual(plain(page.levelFound(served, 'visit', 'rows')).map((group) => [group.key, group.note, group.options.length]), [['rows', 'Any row matches', 1]]);
@@ -1288,21 +1288,21 @@ test('the picker: its levels, order and reasons come from a table’s descriptio
   assert.equal(page.noneFound(served, 'zzz', w).note, 'Nothing on this table matches “zzz”. Open a related record or table to search inside it.');
   assert.equal(page.noneFound(whole, 'zzz', page.WORDS.de).note, 'In dieser Tabelle gibt es keine Treffer für „zzz“. Öffnen Sie einen verknüpften Datensatz oder eine verknüpfte Tabelle, um darin zu suchen.');
   // A field Chrona writes reaches its own table only, which the page has read: its search needs no call.
-  const own = plain(page.searchOf('new_workorder', { new_workorder: readDone(S5_ORDER) }, fitOf('start', ['dateTime'], { written: true }), pickerOf(), 'sched', tableName, w));
+  const own = plain(page.searchOf('fsdemo_workorder', { fsdemo_workorder: readDone(S5_ORDER) }, fitOf('start', ['dateTime'], { written: true }), pickerOf(), 'sched', tableName, w));
   assert.deepEqual([own.heading, own.options.map((one) => one.label)], ['Matches', ['Scheduled start', 'Scheduled end']]);
-  assert.deepEqual([page.searchOf('new_workorder', { new_workorder: readDone(S5_ORDER) }, fitOf('start', ['dateTime'], { written: true }), pickerOf(), 'zzz', tableName, w).note, page.searchOf('new_workorder', { new_workorder: readDone(S5_ORDER) }, fitOf('start', ['dateTime'], { written: true }), pickerOf(), 'zzz', tableName, w).heading], ['Nothing matches “zzz”.', '']);
+  assert.deepEqual([page.searchOf('fsdemo_workorder', { fsdemo_workorder: readDone(S5_ORDER) }, fitOf('start', ['dateTime'], { written: true }), pickerOf(), 'zzz', tableName, w).note, page.searchOf('fsdemo_workorder', { fsdemo_workorder: readDone(S5_ORDER) }, fitOf('start', ['dateTime'], { written: true }), pickerOf(), 'zzz', tableName, w).heading], ['Nothing matches “zzz”.', '']);
   // Enter picks the first usable column.
-  assert.equal(page.firstUsable(first).id, 'c:new_name');
-  assert.equal(page.firstUsable(narrowed).id, 'c:new_status');
+  assert.equal(page.firstUsable(first).id, 'c:fsdemo_name');
+  assert.equal(page.firstUsable(narrowed).id, 'c:fsdemo_status');
   assert.equal(page.firstUsable(dates), null);
 
   // A picked path in words, the tables it names, and a column that is gone.
-  const path = { steps: [{ lookup: 'new_servicelocation' }], column: 'new_latitude' };
-  assert.deepEqual(plain(page.pathLabels('new_workorder', path, S5_TABLES)), { known: true, deleted: false, steps: ['Service location'], column: 'Latitude' });
-  assert.deepEqual(plain(page.pathLabels('new_workorder', path, { new_workorder: readDone(S5_ORDER) })), { known: false, deleted: false, steps: ['Service location'], column: 'new_latitude' });
-  assert.deepEqual(plain(page.pathLabels('new_workorder', { steps: [], column: 'new_gone' }, S5_TABLES)), { known: true, deleted: true, steps: [], column: 'new_gone' });
-  assert.deepEqual(plain(page.tablesOfPath('new_workorder', path, S5_TABLES)), ['new_workorder', 'new_servicelocation']);
-  assert.deepEqual(plain(page.trailOf(path)), ['new_servicelocation']);
+  const path = { steps: [{ lookup: 'fsdemo_servicelocation' }], column: 'fsdemo_latitude' };
+  assert.deepEqual(plain(page.pathLabels('fsdemo_workorder', path, S5_TABLES)), { known: true, deleted: false, steps: ['Service location'], column: 'Latitude' });
+  assert.deepEqual(plain(page.pathLabels('fsdemo_workorder', path, { fsdemo_workorder: readDone(S5_ORDER) })), { known: false, deleted: false, steps: ['Service location'], column: 'fsdemo_latitude' });
+  assert.deepEqual(plain(page.pathLabels('fsdemo_workorder', { steps: [], column: 'new_gone' }, S5_TABLES)), { known: true, deleted: true, steps: [], column: 'new_gone' });
+  assert.deepEqual(plain(page.tablesOfPath('fsdemo_workorder', path, S5_TABLES)), ['fsdemo_workorder', 'fsdemo_servicelocation']);
+  assert.deepEqual(plain(page.trailOf(path)), ['fsdemo_servicelocation']);
 });
 
 test('a fixed value takes only its type as it is typed', () => {
@@ -1358,13 +1358,13 @@ test('Fields: every code the engine gives is worded from its code and parameters
   const text = (one, words = w, label = 'Duration') => page.fieldProblemText(one, label, words);
   const cases = [
     [problem('field_not_set', '/work/fields/label', 'toSet', { field: 'label' }), 'Pick a column.'],
-    [problem('column_not_found', '/work/fields/latitude/path', 'toFix', { column: 'new_gone', table: 'new_servicelocation', tableName: 'Service location' }), 'new_gone no longer exists on Service location. Pick another column.'],
-    [problem('related_table_not_linked', '/work/fields/label/path', 'toFix', { table: 'new_x', tableName: 'Visits', lookup: 'new_y', owner: 'new_workorder', ownerName: 'Work order' }), 'Visits is no longer linked to Work order. Pick another column.'],
+    [problem('column_not_found', '/work/fields/latitude/path', 'toFix', { column: 'new_gone', table: 'fsdemo_servicelocation', tableName: 'Service location' }), 'new_gone no longer exists on Service location. Pick another column.'],
+    [problem('related_table_not_linked', '/work/fields/label/path', 'toFix', { table: 'new_x', tableName: 'Visits', lookup: 'new_y', owner: 'fsdemo_workorder', ownerName: 'Work order' }), 'Visits is no longer linked to Work order. Pick another column.'],
     [problem('table_not_found', '/work/fields/label/path', 'toFix', { table: 'new_gone' }), 'The table new_gone no longer exists.'],
     [problem('related_table_not_found', '/work/fields/label/path', 'toFix', { table: 'new_gone' }), 'The table new_gone no longer exists.'],
-    [problem('step_not_a_lookup', '/work/fields/label/path', 'toFix', { column: 'new_name', columnName: 'Name', table: 'new_workorder', tableName: 'Work order' }), 'Name on Work order isn’t a lookup, so no record is reached through it. Pick another column.'],
+    [problem('step_not_a_lookup', '/work/fields/label/path', 'toFix', { column: 'fsdemo_name', columnName: 'Name', table: 'fsdemo_workorder', tableName: 'Work order' }), 'Name on Work order isn’t a lookup, so no record is reached through it. Pick another column.'],
     [problem('column_read_only', '/work/fields/start/path', 'toFix', { field: 'start', column: 'new_margin', columnName: 'Margin' }), 'Margin is a read-only column. Chrona writes this field. Pick another column.'],
-    [problem('lookup_wrong_table', '/work/fields/assignment/path', 'toFix', { field: 'assignment', column: 'new_x', columnName: 'Service location', resourceTable: 'new_technician' }), 'Service location doesn’t point to the resource table. Pick a lookup to it.'],
+    [problem('lookup_wrong_table', '/work/fields/assignment/path', 'toFix', { field: 'assignment', column: 'new_x', columnName: 'Service location', resourceTable: 'fsdemo_technician' }), 'Service location doesn’t point to the resource table. Pick a lookup to it.'],
     [problem('same_column_twice', '/work/fields/end/path', 'toFix', { column: 'new_x', other: 'start' }), 'Start and End can’t be the same column.'],
     [problem('fixed_length_too_long', '/work/fields/overhead/fixed', 'toFix', { field: 'overhead', maxMinutes: '480' }), 'Enter 480 minutes or less.'],
     [problem('fixed_coordinate_out_of_range', '/work/fields/latitude/fixed', 'toFix', { field: 'latitude', min: '-90', max: '90' }), 'Enter a number from -90 to 90.'],
@@ -1382,7 +1382,7 @@ test('Fields: every code the engine gives is worded from its code and parameters
     [problem('modifier_wrong_place', '/work/fields/duration/modifiers/1', 'toFix', { modifier: 'number' }), 'Fix step 2 in Modifiers.'],
     [problem('modifier_setting_missing', '/work/fields/duration/modifiers/0', 'toFix', { modifier: 'replace', setting: 'find' }), 'Fix step 1 in Modifiers.'],
     [problem('match_none', '/work/fields/duration/modifiers/2', 'toSet', { modifier: 'map' }), 'Finish step 3 in Modifiers.'],
-    [problem('column_not_found', '/work/fields/duration/modifiers/0', 'toFix', { column: 'new_gone', table: 'new_workorder', tableName: 'Work order' }), 'Fix step 1 in Modifiers.'],
+    [problem('column_not_found', '/work/fields/duration/modifiers/0', 'toFix', { column: 'new_gone', table: 'fsdemo_workorder', tableName: 'Work order' }), 'Fix step 1 in Modifiers.'],
   ];
   for (const [one, english] of cases) {
     assert.equal(text(one), english, one.code);
@@ -1431,7 +1431,7 @@ test('Fields: every code the engine gives is worded from its code and parameters
   assert.equal(page.recordProblemText('pinned_resource_left_out', undefined, 'The server’s English sentence.', page.WORDS.nl, tableWords), 'Vastgezet, toewijzing (technician) buiten het filter ‘Welke technicians’');
   assert.equal(page.recordProblemText('pinned_resource_left_out', undefined, 'The server’s English sentence.', w), 'The server’s English sentence.', 'without the tables’ words the phrase is not shown');
   // The can-be-empty warning.
-  const warning = { code: 'column_can_be_empty', place: '/work/fields/duration', sentence: 'The server’s English sentence.', parameters: parameters({ field: 'duration', column: 'new_estimatedtime', columnName: 'Estimated time', table: 'new_workorder', tableName: 'Work order' }) };
+  const warning = { code: 'column_can_be_empty', place: '/work/fields/duration', sentence: 'The server’s English sentence.', parameters: parameters({ field: 'duration', column: 'fsdemo_estimatedtime', columnName: 'Estimated time', table: 'fsdemo_workorder', tableName: 'Work order' }) };
   assert.equal(page.warningText(warning, w), 'Estimated time isn’t required on Work order, so it can be empty.');
   assert.equal(page.warningText(warning, page.WORDS.de), 'Estimated time ist in Work order nicht erforderlich, kann also leer sein.');
   // A refused column's reason, by its code.
@@ -1457,9 +1457,9 @@ test('Fields: the check’s answer is read whole or not at all; states, counts a
   // What a table's check reads: its own fields, the tables, the mode and whether travel is planned. The other table's fields and Longest trip ask for no new check.
   const keyed = (config) => page.fieldsKey('work', config);
   assert.equal(keyed({ ...ranged, travel: { on: true, longestTrip: { amount: 45, unit: 'minutes' } } }), keyed(ranged));
-  assert.equal(keyed({ ...ranged, resources: { fields: { name: { path: { steps: [], column: 'new_name' } } } } }), keyed(ranged));
+  assert.equal(keyed({ ...ranged, resources: { fields: { name: { path: { steps: [], column: 'fsdemo_name' } } } } }), keyed(ranged));
   assert.notEqual(keyed({ ...ranged, travel: { on: false } }), keyed(ranged));
-  assert.notEqual(keyed({ ...ranged, work: { fields: { label: { path: { steps: [], column: 'new_name' } } } } }), keyed(ranged));
+  assert.notEqual(keyed({ ...ranged, work: { fields: { label: { path: { steps: [], column: 'fsdemo_name' } } } } }), keyed(ranged));
   const sampleOnly = page.fieldsAnswerOf(answer({ sampleOnly: true }), 'work');
   assert.deepEqual([sampleOnly.sampleOnly, sampleOnly.counts, sampleOnly.read, sampleOnly.continuation, sampleOnly.sample.record.name], [true, null, null, '', 'WO-0987']);
   const whole = page.fieldsAnswerOf(answer({ counts: { work: { total: 43, ready: 41, notReady: 2 } }, recordsRead: { work: 43 } }), 'work');
@@ -1620,17 +1620,17 @@ test('the modifiers dialog: a new modifier’s starting values, a changed modifi
   assert.deepEqual([' ', '-', '/', ',', ';', 'x', '', undefined].map((one) => page.separatorChoice(one)), [' ', '-', '/', ',', ';', 'other', 'other', 'other']);
   assert.deepEqual(plain(page.SEPARATORS).map((one) => w[page.SEP_WORDS[one]]), ['Space', 'Hyphen (-)', 'Slash (/)', 'Comma (,)', 'Semicolon (;)']);
   // If empty, use: a column not picked yet is held on the page only; the check and the draft get the modifier without it.
-  const unpicked = [{ trim: {} }, { ifempty: { column: { steps: [], column: '' } } }, { ifempty: { column: { steps: [], column: 'new_name' } } }];
-  assert.deepEqual(plain(page.modifiersForDraft(unpicked)), [{ trim: {} }, { ifempty: {} }, { ifempty: { column: { steps: [], column: 'new_name' } } }]);
+  const unpicked = [{ trim: {} }, { ifempty: { column: { steps: [], column: '' } } }, { ifempty: { column: { steps: [], column: 'fsdemo_name' } } }];
+  assert.deepEqual(plain(page.modifiersForDraft(unpicked)), [{ trim: {} }, { ifempty: {} }, { ifempty: { column: { steps: [], column: 'fsdemo_name' } } }]);
   assert.deepEqual(plain(page.IFEMPTY_COLUMN_TYPES), ['text', 'number', 'date', 'dateTime']);
   assert.equal(page.kindsOf(unpicked), 'trim ifempty ifempty');
 
   // Done writes the modifiers to the draft; none leaves the value without the member.
-  const config = { schemaVersion: 1, work: { fields: { duration: { path: { steps: [], column: 'new_estimatedtime' } } } } };
+  const config = { schemaVersion: 1, work: { fields: { duration: { path: { steps: [], column: 'fsdemo_estimatedtime' } } } } };
   page.setModifiers(config, 'work', 'duration', [{ trim: {} }]);
-  assert.deepEqual(plain(config.work.fields.duration), { path: { steps: [], column: 'new_estimatedtime' }, modifiers: [{ trim: {} }] });
+  assert.deepEqual(plain(config.work.fields.duration), { path: { steps: [], column: 'fsdemo_estimatedtime' }, modifiers: [{ trim: {} }] });
   page.setModifiers(config, 'work', 'duration', []);
-  assert.deepEqual(plain(config.work.fields.duration), { path: { steps: [], column: 'new_estimatedtime' } });
+  assert.deepEqual(plain(config.work.fields.duration), { path: { steps: [], column: 'fsdemo_estimatedtime' } });
 
   // A match's source value is typed to the value at the step; "Add a match" adds the value once.
   assert.deepEqual([plain(page.matchFrom('text', 'A')), plain(page.matchFrom('text', '')), plain(page.matchFrom('number', '2.5')), plain(page.matchFrom('number', '-')), plain(page.matchFrom('choice', '200')), plain(page.matchFrom('boolean', 'true'))],
@@ -1683,7 +1683,7 @@ test('the modifiers dialog: each of a modifier’s problems has its own sentence
     [setting('ifempty', 'add', true), 'dateTime', 'Enter a whole number to add.'],
     [setting('ifempty', 'add'), 'dateTime', 'Pick minutes, hours or days.'],
     [setting('ifempty', 'add'), 'date', 'A date moves by whole days. Pick days.'],
-    [problem('length_column_not_whole', 'toFix', { modifier: 'end', setting: 'lengthColumn', column: 'new_name', columnName: 'Name' }), 'dateTime', 'Name isn’t a whole-number column. Pick a whole-number column that holds the length.'],
+    [problem('length_column_not_whole', 'toFix', { modifier: 'end', setting: 'lengthColumn', column: 'fsdemo_name', columnName: 'Name' }), 'dateTime', 'Name isn’t a whole-number column. Pick a whole-number column that holds the length.'],
     [problem('ifempty_wrong_type', 'toFix', { modifier: 'ifempty', setting: 'fixed', gives: 'text', needs: 'number' }), 'number', 'The value to use is text. Here the value is a number. Enter a number.'],
     [problem('ifempty_unknown_choice', 'toFix', { modifier: 'ifempty', setting: 'fixed' }), 'choice', 'This isn’t one of the choice’s values. Pick one of them.'],
     [problem('ifempty_fixed_only', 'toFix', { modifier: 'ifempty', setting: 'column', here: 'duration' }), 'duration', 'Here the value is a length of time, which takes a fixed value only. Enter a fixed value.'],
@@ -1697,7 +1697,7 @@ test('the modifiers dialog: each of a modifier’s problems has its own sentence
     [problem('match_twice', 'toFix', { modifier: 'map', match: '1', value: '100 Open' }), 'choice', '100 Open is already matched.'],
     [problem('match_wrong_type', 'toFix', { modifier: 'map', match: '0', gives: 'text', needs: 'choice' }), 'choice', 'A match is for text. Here the value is a choice. Enter a choice.'],
     // The other column's own problem has the fields' words.
-    [problem('column_not_found', 'toFix', { column: 'new_gone', table: 'new_workorder', tableName: 'Work order' }), 'text', 'new_gone no longer exists on Work order. Pick another column.'],
+    [problem('column_not_found', 'toFix', { column: 'new_gone', table: 'fsdemo_workorder', tableName: 'Work order' }), 'text', 'new_gone no longer exists on Work order. Pick another column.'],
     [problem('time_does_not_exist', 'toFix', { modifier: 'ifempty', setting: 'fixed' }), 'dateTime', 'The scheduler’s clock skips this time. Enter another time.'],
   ];
   for (const [one, type, english] of cases) {
@@ -1751,7 +1751,7 @@ test('the modifiers dialog: each of a modifier’s problems has its own sentence
 });
 
 test('the modifiers dialog: a step reads as its name with its settings, in the user’s language', () => {
-  const of = { type: 'text', columnName: (path) => (path.column === 'new_estimatedminutes' ? 'Estimated minutes' : path.column === 'new_scheduledstart' ? 'Scheduled start' : path.column), options: [{ value: 100, label: 'Open' }], locale: 'en-GB' };
+  const of = { type: 'text', columnName: (path) => (path.column === 'fsdemo_estimatedminutes' ? 'Estimated minutes' : path.column === 'fsdemo_scheduledstart' ? 'Scheduled start' : path.column), options: [{ value: 100, label: 'Open' }], locale: 'en-GB' };
   const sum = (mod, more = {}, words = w) => page.modSummary(mod, { ...of, ...more }, words);
   assert.deepEqual([
     sum({ trim: {} }), sum({ replace: { find: 'a', with: 'b' } }), sum({ replace: { find: 'a' } }), sum({ remove: { text: ' min' } }), sum({ padleft: { length: 3, character: '0' } }), sum({ padleft: { character: '0' } }),
@@ -1765,7 +1765,7 @@ test('the modifiers dialog: a step reads as its name with its settings, in the u
   assert.deepEqual([
     sum({ map: { matches: [] } }), sum({ map: { matches: [{}] } }), sum({ map: { matches: [{}, {}], anyOther: { to: 'x' } } }),
     sum({ shift: { direction: 'subtract', amount: 14, unit: 'days' } }), sum({ shift: { direction: 'add', amount: 1, unit: 'hours' } }), sum({ shift: { direction: 'subtract', unit: 'days' } }),
-    sum({ end: { lengthColumn: 'new_estimatedminutes', unit: 'minutes' } }), sum({ end: { unit: 'hours' } }),
+    sum({ end: { lengthColumn: 'fsdemo_estimatedminutes', unit: 'minutes' } }), sum({ end: { unit: 'hours' } }),
   ], [
     'Match values (0 matches)', 'Match values (1 match)', 'Match values (2 matches, any other value)',
     'Add or subtract time (14 days earlier)', 'Add or subtract time (1 hour later)', 'Add or subtract time (? days earlier)',
@@ -1776,8 +1776,8 @@ test('the modifiers dialog: a step reads as its name with its settings, in the u
     sum({ ifempty: { fixed: { type: 'text', value: 'n/a' } } }), sum({ ifempty: { fixed: { type: 'text' } } }), sum({ ifempty: {} }), sum({ ifempty: { fixed: { type: 'number', value: 2.5 } } }),
     sum({ ifempty: { fixed: { type: 'duration', value: 1, unit: 'hours' } } }), sum({ ifempty: { fixed: { type: 'duration', value: 90, unit: 'minutes' } } }), sum({ ifempty: { fixed: { type: 'date', value: '2026-11-30' } } }), sum({ ifempty: { fixed: { type: 'dateTime', value: '2026-11-30T09:00' } } }),
     sum({ ifempty: { fixed: { type: 'boolean', value: false } } }), sum({ ifempty: { fixed: { type: 'choice', value: 100 } } }),
-    sum({ ifempty: { column: { steps: [], column: 'new_scheduledstart' }, add: { amount: 2, unit: 'hours' } } }, { type: 'dateTime' }), sum({ ifempty: { column: { steps: [], column: 'new_scheduledstart' }, add: { amount: 1, unit: 'hours' } } }, { type: 'date' }),
-    sum({ ifempty: { column: { steps: [], column: 'new_scheduledstart' } } }), sum({ ifempty: { column: { steps: [], column: '' } } }),
+    sum({ ifempty: { column: { steps: [], column: 'fsdemo_scheduledstart' }, add: { amount: 2, unit: 'hours' } } }, { type: 'dateTime' }), sum({ ifempty: { column: { steps: [], column: 'fsdemo_scheduledstart' }, add: { amount: 1, unit: 'hours' } } }, { type: 'date' }),
+    sum({ ifempty: { column: { steps: [], column: 'fsdemo_scheduledstart' } } }), sum({ ifempty: { column: { steps: [], column: '' } } }),
   ], [
     'If empty, use (“n/a”)', 'If empty, use (?)', 'If empty, use (?)', 'If empty, use (2.5)',
     'If empty, use (1 hour)', 'If empty, use (90 minutes)', 'If empty, use (30 Nov 2026)', 'If empty, use (30 Nov 2026, 09:00)',
@@ -1791,14 +1791,14 @@ test('the modifiers dialog: a step reads as its name with its settings, in the u
 
   // The other column of If empty, use: only a column that gives the type as it is, and never the empty column itself.
   const column = (logicalName, type, more = {}) => ({ logicalName, displayName: logicalName, type, requiredLevel: 'none', validForUpdate: true, ...more });
-  const tables = { new_workorder: { state: 'done', failure: null, table: { logicalName: 'new_workorder', displayName: 'Work order', displayCollectionName: 'Work orders', columns: [column('new_name', 'text'), column('new_summary', 'text'), column('new_estimatedminutes', 'wholeNumber'), column('new_status', 'choice')], relationships: [] } } };
-  const fit = { field: 'ifempty', accepts: ['text'], columnTypes: ['text'], written: false, resourceTable: '', taken: '', takenBy: '', exact: true, not: { path: { steps: [], column: 'new_name' }, reason: w.msIsEmptyColumn } };
+  const tables = { fsdemo_workorder: { state: 'done', failure: null, table: { logicalName: 'fsdemo_workorder', displayName: 'Work order', displayCollectionName: 'Work orders', columns: [column('fsdemo_name', 'text'), column('fsdemo_summary', 'text'), column('fsdemo_estimatedminutes', 'wholeNumber'), column('fsdemo_status', 'choice')], relationships: [] } } };
+  const fit = { field: 'ifempty', accepts: ['text'], columnTypes: ['text'], written: false, resourceTable: '', taken: '', takenBy: '', exact: true, not: { path: { steps: [], column: 'fsdemo_name' }, reason: w.msIsEmptyColumn } };
   const picker = { optional: false, noneSub: '', fixed: false, fieldLabel: w.sValueToUse, value: null, keepCase: false };
-  const level = plain(page.levelOf('new_workorder', [], tables, fit, picker, (name) => name, w));
-  assert.deepEqual(level.map((group) => [group.key, group.options.map((option) => [option.column, option.disabled, option.reason])]), [['on', [['new_summary', false, '']]], ['cant', [['new_name', true, 'This is the column that is empty.']]]]);
-  assert.deepEqual(plain(page.searchOf('new_workorder', tables, fit, picker, 'new', (name) => name, w)).options.map((option) => option.column), ['new_summary']);
+  const level = plain(page.levelOf('fsdemo_workorder', [], tables, fit, picker, (name) => name, w));
+  assert.deepEqual(level.map((group) => [group.key, group.options.map((option) => [option.column, option.disabled, option.reason])]), [['on', [['fsdemo_summary', false, '']]], ['cant', [['fsdemo_name', true, 'This is the column that is empty.']]]]);
+  assert.deepEqual(plain(page.searchOf('fsdemo_workorder', tables, fit, picker, 'fsdemo', (name) => name, w)).options.map((option) => option.column), ['fsdemo_summary']);
   // A field's own picker still offers what a modifier can turn into the type needed.
-  assert.deepEqual(plain(page.levelOf('new_workorder', [], tables, { ...fit, exact: false, not: undefined, columnTypes: fieldInfo('name').columnTypes }, picker, (name) => name, w))[0].options.map((option) => option.column), ['new_name', 'new_summary', 'new_estimatedminutes', 'new_status']);
+  assert.deepEqual(plain(page.levelOf('fsdemo_workorder', [], tables, { ...fit, exact: false, not: undefined, columnTypes: fieldInfo('name').columnTypes }, picker, (name) => name, w))[0].options.map((option) => option.column), ['fsdemo_name', 'fsdemo_summary', 'fsdemo_estimatedminutes', 'fsdemo_status']);
 });
 
 // ------------------------------------------------------------ the filter editor (slice S6b; setup-pages.md sections 7.1, 8.1 and 10)
@@ -1822,7 +1822,7 @@ test('filters: the draft’s shape, the order of entry and what a pick clears', 
   page.putFilter(config, 'resources', null);
   assert.deepEqual(plain(config), CONNECTED);
   // With a column picked the lines stay for a change of mind, and come back with Only records that match.
-  const active = pathTo('new_active');
+  const active = pathTo('fsdemo_active');
   const picked = plain(page.withLine(first, { item: 0, inner: -1 }, page.withColumn({}, active)));
   assert.deepEqual(picked.items, [{ condition: { column: active } }]);
   const kept = plain(page.withUse(picked, 'all'));
@@ -1840,8 +1840,8 @@ test('filters: the draft’s shape, the order of entry and what a pick clears', 
   assert.equal(plain(page.withJoin(filter, -1, 'any')).join, 'any');
   assert.equal(plain(page.withJoin(filter, 2, 'all')).items[2].group.join, 'all');
   assert.equal(plain(page.withJoin(filter, 2, 'all')).join, 'all');
-  const inGroup = page.withLine(filter, { item: 2, inner: 1 }, { column: pathTo('new_team') });
-  assert.deepEqual(plain(page.lineOf(inGroup, { item: 2, inner: 1 })), { column: pathTo('new_team') });
+  const inGroup = page.withLine(filter, { item: 2, inner: 1 }, { column: pathTo('fsdemo_team') });
+  assert.deepEqual(plain(page.lineOf(inGroup, { item: 2, inner: 1 })), { column: pathTo('fsdemo_team') });
   assert.deepEqual(plain(page.lineOf(inGroup, { item: 2, inner: 0 })), {});
   assert.equal(page.lineOf(inGroup, { item: 5, inner: -1 }), null);
   // Remove a line of the filter, and of a group; a group with no line stays, to be filled or deleted.
@@ -1849,7 +1849,7 @@ test('filters: the draft’s shape, the order of entry and what a pick clears', 
   const emptied = page.removeLine(page.removeLine(inGroup, { item: 2, inner: 1 }), { item: 2, inner: 0 });
   assert.deepEqual(plain(emptied.items[2]), { group: { join: 'any', conditions: [] } });
   // Ungroup puts the group's lines in its place; Delete group takes them away.
-  assert.deepEqual(plain(page.ungroup(inGroup, 2).items), [{ condition: { column: active } }, { condition: {} }, { condition: {} }, { condition: { column: pathTo('new_team') } }]);
+  assert.deepEqual(plain(page.ungroup(inGroup, 2).items), [{ condition: { column: active } }, { condition: {} }, { condition: {} }, { condition: { column: pathTo('fsdemo_team') } }]);
   assert.deepEqual(plain(page.deleteGroup(inGroup, 2).items), [{ condition: { column: active } }, { condition: {} }]);
   // With a line only in a group, All records still keeps the lines.
   assert.notEqual(page.withUse({ use: 'matching', join: 'all', items: [{ group: { join: 'any', conditions: [{ column: active }] } }] }, 'all'), null);
@@ -1857,14 +1857,14 @@ test('filters: the draft’s shape, the order of entry and what a pick clears', 
 
   // The order of entry. Changing the column clears the operator and the value; the same column changes nothing.
   const whole = { column: active, operator: 'equals', value: { type: 'boolean', value: true } };
-  assert.deepEqual(plain(page.withColumn(whole, pathTo('new_team'))), { column: pathTo('new_team') });
-  assert.equal(page.withColumn(whole, pathTo('new_active')), whole);
+  assert.deepEqual(plain(page.withColumn(whole, pathTo('fsdemo_team'))), { column: pathTo('fsdemo_team') });
+  assert.equal(page.withColumn(whole, pathTo('fsdemo_active')), whole);
   // What an operator takes is the server's answer for the column.
   const TEXT = caseOf('describe-result', 'condition-text').condition;
   assert.deepEqual(['equals', 'in', 'empty', 'atLeast', undefined].map((operator) => page.takesOf(TEXT, operator)), ['one', 'list', 'none', '', '']);
   assert.equal(page.takesOf(null, 'equals'), '');
   // Between two operators that take one value the value stays; to or from "is one of" it is cleared; an operator that takes none holds none.
-  const typed = { column: pathTo('new_state'), operator: 'equals', value: { type: 'text', value: 'KS' } };
+  const typed = { column: pathTo('fsdemo_state'), operator: 'equals', value: { type: 'text', value: 'KS' } };
   assert.deepEqual(plain(page.withOperator(typed, 'startsWith', 'one', 'one')), { ...typed, operator: 'startsWith' });
   assert.deepEqual(plain(page.withOperator(typed, 'in', 'list', 'one')), { column: typed.column, operator: 'in' });
   const listed = { column: typed.column, operator: 'in', values: [{ type: 'text', value: 'KS' }] };
@@ -1917,7 +1917,7 @@ test('filters: the draft’s shape, the order of entry and what a pick clears', 
   // A date input's colour scheme, from the theme's resolved background where the input stands: dark or light by its
   // lightness, and nothing when the colour cannot be read (the browser's own scheme then stays).
   assert.deepEqual(['#ffffff', '#292929', ' #1f1f1f ', '#FAFAFA', '#fff', '#000', 'rgb(41, 41, 41)', 'rgba(250 250 250 / 1)', 'rgb(0, 120, 212)', '', 'white', 'var(--x)'].map((color) => page.schemeOf(color)), ['light', 'dark', 'dark', 'light', 'light', 'dark', 'dark', 'light', 'dark', '', '', '']);
-  assert.equal(page.conditionKey('new_workorder', pathTo('new_state', { lookup: 'new_servicelocation' })), 'new_workorder|{"column":"new_state","steps":[{"lookup":"new_servicelocation"}]}');
+  assert.equal(page.conditionKey('fsdemo_workorder', pathTo('fsdemo_state', { lookup: 'fsdemo_servicelocation' })), 'fsdemo_workorder|{"column":"fsdemo_state","steps":[{"lookup":"fsdemo_servicelocation"}]}');
 });
 
 test('filters: the server’s answers are read whole or not at all; the rail’s line and the states come from them', () => {
@@ -1957,7 +1957,7 @@ test('filters: the server’s answers are read whole or not at all; the rail’s
   assert.equal(page.whichAnswerOf({ ...saved, setupProblems: undefined }, 'resources'), null);
 
   // The rail: All records is a stated choice and Done; with conditions the state is the server's, and never one of another filter.
-  const matching = { use: 'matching', join: 'all', items: [{ condition: { column: pathTo('new_active'), operator: 'equals', value: { type: 'boolean', value: true } } }] };
+  const matching = { use: 'matching', join: 'all', items: [{ condition: { column: pathTo('fsdemo_active'), operator: 'equals', value: { type: 'boolean', value: true } } }] };
   const config = { ...CONNECTED, resources: { filter: matching } };
   const key = page.whichKey('resources', config);
   assert.notEqual(key, page.whichKey('resources', CONNECTED));
@@ -2020,7 +2020,7 @@ test('filters: every code the filter’s check gives is worded from its code and
 
   const problem = (code, place, kind, parameters) => ({ code, place, kind, sentence: 'The server’s English sentence.', ...(parameters ? { parameters: Object.entries(parameters).map(([name, value]) => ({ name, value })) } : {}) });
   const line = '/work/filter/items/0/condition';
-  const named = { column: 'new_priority', columnName: 'Priority' };
+  const named = { column: 'fsdemo_priority', columnName: 'Priority' };
   const cases = [
     [problem('filter_no_line', '/work/filter/items', 'toSet'), 'Add a condition.'],
     [problem('filter_join_not_set', '/work/filter/join', 'toSet'), 'Pick All of these or Any of these.'],
@@ -2032,7 +2032,7 @@ test('filters: every code the filter’s check gives is worded from its code and
     [problem('condition_value_not_set', line + '/value', 'toSet', { kind: 'record' }), 'Pick a value.'],
     [problem('condition_value_not_set', line + '/values', 'toSet', { kind: 'text' }), 'Pick at least one value.'],
     [problem('column_calculated', line + '/column', 'toFix', { column: 'new_total', columnName: 'Total', max: '850' }), 'A calculated or formula column can’t be used in a filter. Pick another column.'],
-    [problem('column_text_too_long', line + '/column', 'toFix', { column: 'new_notes', columnName: 'Notes', max: '850' }), 'A text column longer than 850 characters can’t be used in a filter. Pick another column.'],
+    [problem('column_text_too_long', line + '/column', 'toFix', { column: 'fsdemo_notes', columnName: 'Notes', max: '850' }), 'A text column longer than 850 characters can’t be used in a filter. Pick another column.'],
     [problem('column_text_too_long', line + '/column', 'toFix'), 'This text column is too long to use in a filter. Pick another column.'],
     [problem('column_holds_several_values', line + '/column', 'toFix', { column: 'new_tags', columnName: 'Tags', max: '850' }), 'A choice column that holds several values can’t be used in a filter. Pick another column.'],
     [problem('condition_operator_not_taken', line + '/operator', 'toFix', { ...named, kind: 'number', operator: 'startsWith' }), 'Priority doesn’t take “starts with”. Pick another operator.'],
@@ -2040,14 +2040,14 @@ test('filters: every code the filter’s check gives is worded from its code and
     [problem('condition_value_wrong_type', line + '/value', 'toFix', { ...named, gives: 'text', needs: 'number' }), 'This value doesn’t fit Priority. Enter it again.'],
     [problem('condition_value_not_whole', line + '/value', 'toFix', named), 'Priority holds whole numbers. Enter a whole number.'],
     [problem('condition_value_out_of_range', line + '/value', 'toFix', { ...named, min: '-2147483648', max: '2147483647' }), 'Enter a number from -2147483648 to 2147483647.'],
-    [problem('condition_value_out_of_range', line + '/value', 'toFix', { column: 'new_duedate', columnName: 'Due date', min: '1753-01-01', max: '9998-12-31' }), 'Enter a date from 1753 to 9998.'],
+    [problem('condition_value_out_of_range', line + '/value', 'toFix', { column: 'fsdemo_duedate', columnName: 'Due date', min: '1753-01-01', max: '9998-12-31' }), 'Enter a date from 1753 to 9998.'],
     [problem('condition_value_out_of_range', line + '/value', 'toFix', named), 'This number is too large for Priority.'],
-    [problem('condition_choice_not_found', line + '/values', 'toFix', { column: 'new_status', columnName: 'Status', value: '400' }), 'Status has no value 400 any more. Pick another value.'],
+    [problem('condition_choice_not_found', line + '/values', 'toFix', { column: 'fsdemo_status', columnName: 'Status', value: '400' }), 'Status has no value 400 any more. Pick another value.'],
     [problem('filter_too_many_joins', '/work/filter', 'toFix', { max: '15' }), 'A filter reads at most 15 related records. Remove some conditions on related records.'],
     [problem('filter_too_large', '/work/filter', 'toFix', { max: '500', size: '512' }), 'A filter takes at most 500 conditions and related records together. Remove some conditions.'],
     // The codes a condition's column shares with a field's column keep their words.
-    [problem('column_not_found', line + '/column', 'toFix', { column: 'new_gone', table: 'new_workorder', tableName: 'Work order' }), 'new_gone no longer exists on Work order. Pick another column.'],
-    [problem('related_table_not_linked', line + '/column', 'toFix', { table: 'new_x', tableName: 'Visits', lookup: 'new_y', owner: 'new_workorder', ownerName: 'Work order' }), 'Visits is no longer linked to Work order. Pick another column.'],
+    [problem('column_not_found', line + '/column', 'toFix', { column: 'new_gone', table: 'fsdemo_workorder', tableName: 'Work order' }), 'new_gone no longer exists on Work order. Pick another column.'],
+    [problem('related_table_not_linked', line + '/column', 'toFix', { table: 'new_x', tableName: 'Visits', lookup: 'new_y', owner: 'fsdemo_workorder', ownerName: 'Work order' }), 'Visits is no longer linked to Work order. Pick another column.'],
   ];
   for (const [one, english] of cases) {
     assert.equal(page.filterProblemText(one, w), english, one.code);
@@ -2087,62 +2087,62 @@ test('the picker for a filter line: every column the server lets a condition com
   assert.deepEqual(first.map((group) => group.key), ['on', 'rows', 'related', 'cant']);
   assert.equal(first[0].heading, 'On the work order');
   // Every type is offered, a lookup included: which columns a condition can compare is the server's answer, column by column.
-  assert.ok(['c:new_name', 'c:new_status', 'c:new_scheduledend', 'c:new_duedate', 'c:new_pinned', 'c:new_assignedtechnician', 'c:new_servicelocation'].every((id) => ids(first[0]).includes(id)), ids(first[0]).join(' '));
-  assert.equal(first[0].options.find((one) => one.id === 'c:new_servicelocation').sub, 'new_servicelocation · Lookup');
+  assert.ok(['c:fsdemo_name', 'c:fsdemo_status', 'c:fsdemo_scheduledend', 'c:fsdemo_duedate', 'c:fsdemo_pinned', 'c:fsdemo_assignedtechnician', 'c:fsdemo_servicelocation'].every((id) => ids(first[0]).includes(id)), ids(first[0]).join(' '));
+  assert.equal(first[0].options.find((one) => one.id === 'c:fsdemo_servicelocation').sub, 'fsdemo_servicelocation · Lookup');
   // The rows of a related table: a step, with what it means.
   assert.equal(first[1].heading, 'Rows that belong to this work order');
   assert.equal(first[1].note, 'Any row matches');
-  assert.deepEqual(first[1].options.map((one) => [one.id, one.kind, one.label, one.rows, one.disabled, one.trail]), [['s:~new_woskill.new_workorder', 'step', 'Work order skills', true, false, ['~new_woskill.new_workorder']]]);
+  assert.deepEqual(first[1].options.map((one) => [one.id, one.kind, one.label, one.rows, one.disabled, one.trail]), [['s:~fsdemo_woskill.fsdemo_workorder', 'step', 'Work order skills', true, false, ['~fsdemo_woskill.fsdemo_workorder']]]);
   assert.equal(level([], NUMBER).some((group) => group.key === 'rows'), false, 'a value of Fields reads no rows');
   // What can't be used: a column the server refuses, and one a filter can't compare, each with its reason.
   const cant = first[3].options.map((one) => [one.id, one.reason]);
-  assert.ok(cant.some(([id, reason]) => id === 'c:new_customer' && reason === 'A lookup that can point to several tables can’t be used.'), JSON.stringify(cant));
-  const withCalculated = { ...S5_TABLES, new_workorder: readDone({ ...S5_ORDER, columns: S5_ORDER.columns.concat([col('new_total', 'Total', 'decimal', { filterRefused: 'The server’s sentence.', filterRefusedCode: 'column_calculated' }), col('new_notes', 'Notes', 'text', { filterRefused: 'The server’s sentence.', filterRefusedCode: 'column_text_too_long' }), col('new_odd', 'Odd', 'text', { filterRefused: 'The server’s sentence.', filterRefusedCode: 'brand_new_code' })]) }) };
+  assert.ok(cant.some(([id, reason]) => id === 'c:fsdemo_customer' && reason === 'A lookup that can point to several tables can’t be used.'), JSON.stringify(cant));
+  const withCalculated = { ...S5_TABLES, fsdemo_workorder: readDone({ ...S5_ORDER, columns: S5_ORDER.columns.concat([col('new_total', 'Total', 'decimal', { filterRefused: 'The server’s sentence.', filterRefusedCode: 'column_calculated' }), col('fsdemo_notes', 'Notes', 'text', { filterRefused: 'The server’s sentence.', filterRefusedCode: 'column_text_too_long' }), col('new_odd', 'Odd', 'text', { filterRefused: 'The server’s sentence.', filterRefusedCode: 'brand_new_code' })]) }) };
   const refused = level([], FILTER_FIT, of, withCalculated)[3].options.map((one) => [one.id, one.disabled, one.reason]);
-  assert.deepEqual(refused.filter(([id]) => ['c:new_total', 'c:new_notes', 'c:new_odd'].includes(id)), [['c:new_total', true, 'A calculated or formula column can’t be used in a filter.'], ['c:new_notes', true, 'This text column is too long to use in a filter.'], ['c:new_odd', true, 'The server’s sentence.']]);
+  assert.deepEqual(refused.filter(([id]) => ['c:new_total', 'c:fsdemo_notes', 'c:new_odd'].includes(id)), [['c:new_total', true, 'A calculated or formula column can’t be used in a filter.'], ['c:fsdemo_notes', true, 'This text column is too long to use in a filter.'], ['c:new_odd', true, 'The server’s sentence.']]);
   assert.equal(level([], FILTER_FIT, of, withCalculated, page.WORDS.de)[3].options.find((one) => one.id === 'c:new_total').reason, 'Eine berechnete Spalte oder Formelspalte lässt sich nicht in einem Filter verwenden.');
   // For a value of Fields the same column is offered: only a filter can't compare it.
   assert.ok(ids(level([], NUMBER, pickerOf(), withCalculated)[1]).includes('c:new_total'));
 
   // Inside a related table's rows: "On each {table} row", the row's lookups, and no further related table.
-  const SKILL = { logicalName: 'new_woskill', displayName: 'Work order skill', displayCollectionName: 'Work order skills', columns: [col('new_skill', 'Skill', 'text'), col('new_workorder', 'Work order', 'lookup', { target: 'new_workorder' }), col('new_issuer', 'Issuer', 'lookup', { target: 'new_region' })], relationships: [lookupTo('new_workorder', 'new_workorder', 'Work order'), lookupTo('new_region', 'new_issuer', 'Issuer'), { kind: 'rows', table: 'new_audit', lookup: 'new_woskill', displayName: 'Audits' }] };
-  const tables = { ...S5_TABLES, new_woskill: readDone(SKILL) };
-  const names = (table) => (table === 'new_woskill' ? 'Work order skill' : tableName(table));
-  const inRows = plain(page.levelOf('new_workorder', ['~new_woskill.new_workorder'], tables, FILTER_FIT, of, names, w));
+  const SKILL = { logicalName: 'fsdemo_woskill', displayName: 'Work order skill', displayCollectionName: 'Work order skills', columns: [col('fsdemo_skill', 'Skill', 'text'), col('fsdemo_workorder', 'Work order', 'lookup', { target: 'fsdemo_workorder' }), col('fsdemo_issuer', 'Issuer', 'lookup', { target: 'fsdemo_region' })], relationships: [lookupTo('fsdemo_workorder', 'fsdemo_workorder', 'Work order'), lookupTo('fsdemo_region', 'fsdemo_issuer', 'Issuer'), { kind: 'rows', table: 'new_audit', lookup: 'fsdemo_woskill', displayName: 'Audits' }] };
+  const tables = { ...S5_TABLES, fsdemo_woskill: readDone(SKILL) };
+  const names = (table) => (table === 'fsdemo_woskill' ? 'Work order skill' : tableName(table));
+  const inRows = plain(page.levelOf('fsdemo_workorder', ['~fsdemo_woskill.fsdemo_workorder'], tables, FILTER_FIT, of, names, w));
   assert.deepEqual(inRows.map((group) => group.key), ['on', 'related']);
   assert.equal(inRows[0].heading, 'On each work order skill row');
-  assert.deepEqual(ids(inRows[0]), ['c:~new_woskill.new_workorder>new_skill', 'c:~new_woskill.new_workorder>new_workorder', 'c:~new_woskill.new_workorder>new_issuer']);
+  assert.deepEqual(ids(inRows[0]), ['c:~fsdemo_woskill.fsdemo_workorder>fsdemo_skill', 'c:~fsdemo_woskill.fsdemo_workorder>fsdemo_workorder', 'c:~fsdemo_woskill.fsdemo_workorder>fsdemo_issuer']);
   // No way back to the work order; the row's other lookup is a step.
-  assert.deepEqual(ids(inRows[1]), ['s:~new_woskill.new_workorder>new_issuer']);
+  assert.deepEqual(ids(inRows[1]), ['s:~fsdemo_woskill.fsdemo_workorder>fsdemo_issuer']);
   // The rows of a table that belongs to a related record: offered on its level; a table already on the way is not.
-  const REGION_ROWS = { ...REGION, relationships: REGION.relationships.concat([{ kind: 'rows', table: 'new_servicelocation', lookup: 'new_region', displayName: 'Service locations' }, { kind: 'rows', table: 'new_depot', lookup: 'new_region', displayName: 'Depots' }, { kind: 'rows', table: 'new_depot', lookup: 'new_backupregion', displayName: 'Depots' }]) };
-  const deeper = plain(page.levelOf('new_workorder', ['new_servicelocation', 'new_region'], { ...S5_TABLES, new_region: readDone(REGION_ROWS) }, FILTER_FIT, of, tableName, w));
+  const REGION_ROWS = { ...REGION, relationships: REGION.relationships.concat([{ kind: 'rows', table: 'fsdemo_servicelocation', lookup: 'fsdemo_region', displayName: 'Service locations' }, { kind: 'rows', table: 'new_depot', lookup: 'fsdemo_region', displayName: 'Depots' }, { kind: 'rows', table: 'new_depot', lookup: 'new_backupregion', displayName: 'Depots' }]) };
+  const deeper = plain(page.levelOf('fsdemo_workorder', ['fsdemo_servicelocation', 'fsdemo_region'], { ...S5_TABLES, fsdemo_region: readDone(REGION_ROWS) }, FILTER_FIT, of, tableName, w));
   const rowsGroup = deeper.find((group) => group.key === 'rows');
   // Two lookups back to the record: the table is listed once for each, marked by its lookup.
-  assert.deepEqual(rowsGroup.options.map((one) => [one.id, one.sub, one.disabled]), [['s:new_servicelocation>new_region>~new_depot.new_region', 'by new_region', false], ['s:new_servicelocation>new_region>~new_depot.new_backupregion', 'by new_backupregion', false]]);
+  assert.deepEqual(rowsGroup.options.map((one) => [one.id, one.sub, one.disabled]), [['s:fsdemo_servicelocation>fsdemo_region>~new_depot.fsdemo_region', 'by fsdemo_region', false], ['s:fsdemo_servicelocation>fsdemo_region>~new_depot.new_backupregion', 'by new_backupregion', false]]);
   // A step deeper than 3 tables shows disabled with the reason, a step into rows too.
-  const tooDeep = plain(page.levelOf('new_workorder', ['new_servicelocation', 'new_region', 'new_country'], { ...S5_TABLES, new_country: readDone({ ...COUNTRY, relationships: COUNTRY.relationships.concat([{ kind: 'rows', table: 'new_port', lookup: 'new_country', displayName: 'Ports' }]) }) }, FILTER_FIT, of, tableName, w));
+  const tooDeep = plain(page.levelOf('fsdemo_workorder', ['fsdemo_servicelocation', 'fsdemo_region', 'new_country'], { ...S5_TABLES, new_country: readDone({ ...COUNTRY, relationships: COUNTRY.relationships.concat([{ kind: 'rows', table: 'new_port', lookup: 'new_country', displayName: 'Ports' }]) }) }, FILTER_FIT, of, tableName, w));
   assert.deepEqual(tooDeep.find((group) => group.key === 'rows').options.map((one) => [one.disabled, one.reason]), [[true, 'Its columns are more than 3 steps from the work order.']]);
 
   // A path with a step into rows: the trail, the path, its tables and its words.
-  const path = { steps: [{ rows: { table: 'new_woskill', lookup: 'new_workorder' } }, { lookup: 'new_issuer' }], column: 'new_name' };
-  assert.deepEqual(plain(page.trailOf(path)), ['~new_woskill.new_workorder', 'new_issuer']);
-  assert.deepEqual(plain(page.pathOf(['~new_woskill.new_workorder', 'new_issuer'], 'new_name')), path);
-  assert.deepEqual(plain(page.trailStep('~new_woskill.new_workorder')), { rows: { table: 'new_woskill', lookup: 'new_workorder' } });
-  assert.equal(page.rowsEntry('new_woskill', 'new_workorder'), '~new_woskill.new_workorder');
-  assert.deepEqual(plain(page.tablesOnTrail('new_workorder', ['~new_woskill.new_workorder', 'new_issuer'], tables)), ['new_workorder', 'new_woskill', 'new_region']);
-  assert.equal(page.tablesOnTrail('new_workorder', ['~new_woskill.new_other'], tables), null);
-  assert.deepEqual(plain(page.tablesOfPath('new_workorder', path, tables)), ['new_workorder', 'new_woskill', 'new_region']);
-  assert.deepEqual(plain(page.pathLabels('new_workorder', path, tables)), { known: true, deleted: false, steps: ['Work order skills', 'Issuer'], column: 'Name' });
+  const path = { steps: [{ rows: { table: 'fsdemo_woskill', lookup: 'fsdemo_workorder' } }, { lookup: 'fsdemo_issuer' }], column: 'fsdemo_name' };
+  assert.deepEqual(plain(page.trailOf(path)), ['~fsdemo_woskill.fsdemo_workorder', 'fsdemo_issuer']);
+  assert.deepEqual(plain(page.pathOf(['~fsdemo_woskill.fsdemo_workorder', 'fsdemo_issuer'], 'fsdemo_name')), path);
+  assert.deepEqual(plain(page.trailStep('~fsdemo_woskill.fsdemo_workorder')), { rows: { table: 'fsdemo_woskill', lookup: 'fsdemo_workorder' } });
+  assert.equal(page.rowsEntry('fsdemo_woskill', 'fsdemo_workorder'), '~fsdemo_woskill.fsdemo_workorder');
+  assert.deepEqual(plain(page.tablesOnTrail('fsdemo_workorder', ['~fsdemo_woskill.fsdemo_workorder', 'fsdemo_issuer'], tables)), ['fsdemo_workorder', 'fsdemo_woskill', 'fsdemo_region']);
+  assert.equal(page.tablesOnTrail('fsdemo_workorder', ['~fsdemo_woskill.new_other'], tables), null);
+  assert.deepEqual(plain(page.tablesOfPath('fsdemo_workorder', path, tables)), ['fsdemo_workorder', 'fsdemo_woskill', 'fsdemo_region']);
+  assert.deepEqual(plain(page.pathLabels('fsdemo_workorder', path, tables)), { known: true, deleted: false, steps: ['Work order skills', 'Issuer'], column: 'Name' });
   // In the picker's box a step into rows reads "Any {table} row".
-  assert.deepEqual(plain(page.pathLabels('new_workorder', path, tables, (table) => w.anyRow.replace('{table}', names(table)))).steps, ['Any Work order skill row', 'Issuer']);
-  assert.deepEqual(plain(page.pathLabels('new_workorder', { steps: [{ rows: { table: 'new_gone', lookup: 'new_workorder' } }], column: 'new_x' }, tables)), { known: true, deleted: true, steps: [], column: 'new_x' });
-  assert.equal(page.samePath(path, ['~new_woskill.new_workorder', 'new_issuer'], 'new_name'), true);
-  assert.equal(page.samePath(path, ['new_issuer'], 'new_name'), false);
+  assert.deepEqual(plain(page.pathLabels('fsdemo_workorder', path, tables, (table) => w.anyRow.replace('{table}', names(table)))).steps, ['Any Work order skill row', 'Issuer']);
+  assert.deepEqual(plain(page.pathLabels('fsdemo_workorder', { steps: [{ rows: { table: 'new_gone', lookup: 'fsdemo_workorder' } }], column: 'new_x' }, tables)), { known: true, deleted: true, steps: [], column: 'new_x' });
+  assert.equal(page.samePath(path, ['~fsdemo_woskill.fsdemo_workorder', 'fsdemo_issuer'], 'fsdemo_name'), true);
+  assert.equal(page.samePath(path, ['fsdemo_issuer'], 'fsdemo_name'), false);
 
   // A filter line's search narrows its level too: the rows of a related table are found by the table's name, and a column inside them only on their own level.
-  assert.deepEqual(plain(page.levelFound(first, 'skill')).map((group) => [group.key, ids(group)]), [['rows', ['s:~new_woskill.new_workorder']]]);
-  assert.deepEqual(plain(page.levelFound(level(['~new_woskill.new_workorder'], FILTER_FIT, of, tables), 'skill')).map((group) => [group.key, ids(group)]), [['on', ['c:~new_woskill.new_workorder>new_skill']]]);
+  assert.deepEqual(plain(page.levelFound(first, 'skill')).map((group) => [group.key, ids(group)]), [['rows', ['s:~fsdemo_woskill.fsdemo_workorder']]]);
+  assert.deepEqual(plain(page.levelFound(level(['~fsdemo_woskill.fsdemo_workorder'], FILTER_FIT, of, tables), 'skill')).map((group) => [group.key, ids(group)]), [['on', ['c:~fsdemo_woskill.fsdemo_workorder>fsdemo_skill']]]);
 });
 
 // ------------------------------------------------------------ Review and Activate (slice S7b)
@@ -2287,7 +2287,7 @@ test('Review: What changes words each setting from the server’s data, in every
   assert.equal(page.saidText({ kind: 'usualHours', usualHours: { on: false } }, true, 'en-GB', w), 'No usual hours');
   assert.equal(page.changeLabel({ place: '/resources/availability/1', step: 'resources', setting: 'availabilitySource' }, REVIEW_NAMES, w), 'Source 2');
   const col = (name) => ({ path: { steps: [], column: 'x' }, stepNames: [], displayName: name });
-  const timeOff = { table: { logicalName: 'new_timeoff', displayName: 'Time off' }, lookupNames: [], lookupName: 'Technician', starts: { column: col('From') }, ends: { column: col('To'), endDateIncluded: true }, means: 'notAvailable' };
+  const timeOff = { table: { logicalName: 'fsdemo_timeoff', displayName: 'Time off' }, lookupNames: [], lookupName: 'Technician', starts: { column: col('From') }, ends: { column: col('To'), endDateIncluded: true }, means: 'notAvailable' };
   assert.equal(page.saidText({ kind: 'availabilitySource', source: timeOff }, false, 'en-GB', w, 'technician'), 'Time off by Technician · Starts: From · Ends: To, whole day · rows are Not available · every row counts');
   const shifts = {
     table: { logicalName: 'new_shift', displayName: 'Shifts' }, lookupNames: ['Depot'], lookupName: 'Depot',
@@ -2298,7 +2298,7 @@ test('Review: What changes words each setting from the server’s data, in every
   assert.equal(page.saidText({ kind: 'availabilitySource', source: shifts }, true, 'en-GB', w, 'technician'),
     'Depot › Shifts by Depot · Starts: Start · Ends: Fixed value: 20 Nov 2026, 17:00 · depends on Status (Confirmed → Available, 9 → Not available, any other value → Not available) · only rows that match: Technician equals Ana');
   // A table linked to no resource says so; a source with nothing picked says what is not set; a table that is gone reads with the error mark.
-  assert.equal(page.saidText({ kind: 'availabilitySource', source: { table: { logicalName: 'new_holiday', displayName: 'Holidays' }, everyResource: true, starts: { column: col('From') }, ends: { column: col('To') }, means: 'notAvailable' } }, true, 'en-GB', w, 'technician'),
+  assert.equal(page.saidText({ kind: 'availabilitySource', source: { table: { logicalName: 'fsdemo_holiday', displayName: 'Holidays' }, everyResource: true, starts: { column: col('From') }, ends: { column: col('To') }, means: 'notAvailable' } }, true, 'en-GB', w, 'technician'),
     'Holidays · Linked to no technician · Starts: From · Ends: To · rows are Not available · every row counts');
   assert.equal(page.saidText({ kind: 'availabilitySource', source: {} }, true, 'en-GB', w, 'technician'), 'Starts: Not set · Ends: Not set · A row means: Not set · every row counts');
   const gone = { kind: 'availabilitySource', source: { ...timeOff, table: { logicalName: 'new_leave', displayName: 'new_leave', missing: true } } };
@@ -2307,7 +2307,7 @@ test('Review: What changes words each setting from the server’s data, in every
   assert.ok(page.saidText(gone, false, 'en-GB', w, 'technician').startsWith('new_leave (no longer exists) · '));
   assert.equal(page.saidText({ kind: 'value', value: { column: { path: { steps: [], column: 'a' }, stepNames: [], displayName: 'Scheduled start' }, written: true } }, false, 'en-GB', w), 'Writes to Scheduled start');
   assert.equal(page.saidText({ kind: 'value', value: { column: { path: { steps: [], column: 'a' }, stepNames: [], displayName: 'Due date' }, endDateIncluded: false } }, false, 'en-GB', w), 'Due date, up to the start of that day');
-  assert.equal(page.saidText({ kind: 'filter', filter: { join: 'any', items: [{ condition: { column: { path: { steps: [{ rows: { table: 'new_skill', lookup: 'new_tech' } }], column: 'new_name' }, stepNames: ['Skills'], displayName: 'Name' }, operator: 'notEmpty' } }, { condition: {} }] } }, false, 'en-GB', w), 'Any Skills row › Name is not empty or ?');
+  assert.equal(page.saidText({ kind: 'filter', filter: { join: 'any', items: [{ condition: { column: { path: { steps: [{ rows: { table: 'fsdemo_skill', lookup: 'new_tech' } }], column: 'fsdemo_name' }, stepNames: ['Skills'], displayName: 'Name' }, operator: 'notEmpty' } }, { condition: {} }] } }, false, 'en-GB', w), 'Any Skills row › Name is not empty or ?');
   assert.equal(page.modSaid({ modifier: { map: { matches: [{ from: { type: 'text', value: 'a' }, to: 'b' }], anyOther: { to: 'c' } } } }, 'en-GB', w), 'Match values (a → “b”, any other value → “c”)');
   // Every language words every line with its own words, and leaves no placeholder behind.
   for (const [lang, words] of Object.entries(page.WORDS)) {
@@ -2360,29 +2360,29 @@ test('Activate: its answer is activated or to be called again; each refusal has 
 });
 
 test('Needs repair: one bar names the first setting with its link and how many more; the link starts a draft', () => {
-  const gone = (place, column, tableName = 'Technician') => ({ code: 'column_not_found', place, kind: 'toFix', sentence: 'The server’s sentence.', parameters: [{ name: 'column', value: column }, { name: 'table', value: 'new_technician' }, { name: 'tableName', value: tableName }, { name: 'field', value: 'group' }] });
+  const gone = (place, column, tableName = 'Technician') => ({ code: 'column_not_found', place, kind: 'toFix', sentence: 'The server’s sentence.', parameters: [{ name: 'column', value: column }, { name: 'table', value: 'fsdemo_technician' }, { name: 'tableName', value: tableName }, { name: 'field', value: 'group' }] });
   const bar = (repair, words = w) => plain(page.repairBar(repair, REVIEW_NAMES, words, 'en-GB'));
   assert.equal(page.repairBar([], REVIEW_NAMES, w, 'en-GB'), null);
   // A field's column: the field, the words the Fields table has for it, then what it stops.
-  assert.deepEqual(bar([gone('/resources/fields/group/path', 'new_team')]), { text: 'Group: new_team no longer exists on Technician. Pick another column. Auto Schedule doesn’t run until you fix this and activate the setup.', place: '/resources/fields/group/path', label: 'Group', more: 0 });
+  assert.deepEqual(bar([gone('/resources/fields/group/path', 'fsdemo_team')]), { text: 'Group: fsdemo_team no longer exists on Technician. Pick another column. Auto Schedule doesn’t run until you fix this and activate the setup.', place: '/resources/fields/group/path', label: 'Group', more: 0 });
   // A filter's column leads to the Which section, a modifier's other column to its field, a table to Connect.
-  const which = bar([gone('/work/filter/items/0/condition/path', 'new_status', 'Work order'), gone('/resources/fields/group/path', 'new_team')]);
+  const which = bar([gone('/work/filter/items/0/condition/path', 'fsdemo_status', 'Work order'), gone('/resources/fields/group/path', 'fsdemo_team')]);
   assert.deepEqual([which.place, which.label, which.more], ['/work/filter/items/0/condition/path', page.placeLabel('/work/filter', REVIEW_NAMES, w), 1]);
-  assert.ok(which.text.includes('new_status no longer exists on Work order.'));
-  const modifier = bar([gone('/work/fields/duration/modifiers/1/column', 'new_minutes', 'Work order'), gone('/resources/fields/group/path', 'new_team'), gone('/resources/fields/name/path', 'new_name')]);
+  assert.ok(which.text.includes('fsdemo_status no longer exists on Work order.'));
+  const modifier = bar([gone('/work/fields/duration/modifiers/1/column', 'new_minutes', 'Work order'), gone('/resources/fields/group/path', 'fsdemo_team'), gone('/resources/fields/name/path', 'fsdemo_name')]);
   assert.deepEqual([modifier.place, modifier.label, modifier.more], ['/work/fields/duration/modifiers/1/column', w.f_duration, 2]);
   assert.deepEqual(plain(page.placeTarget(modifier.place)), { kind: 'field', side: 'work', field: 'duration', step: 1 });
-  const table = bar([{ code: 'table_not_found', place: '/workTable', kind: 'toFix', sentence: 'x', parameters: [{ name: 'table', value: 'new_workorder' }] }]);
-  assert.deepEqual(table, { text: 'Work table: The table new_workorder no longer exists. ' + w.repairStops, place: '/workTable', label: 'Work table', more: 0 });
+  const table = bar([{ code: 'table_not_found', place: '/workTable', kind: 'toFix', sentence: 'x', parameters: [{ name: 'table', value: 'fsdemo_workorder' }] }]);
+  assert.deepEqual(table, { text: 'Work table: The table fsdemo_workorder no longer exists. ' + w.repairStops, place: '/workTable', label: 'Work table', more: 0 });
   // A place the page has no control for has no link; a code it has no words for shows the server's sentence.
   assert.deepEqual(bar([{ code: 'a_code_of_later', place: '/somewhere/else', kind: 'toFix', sentence: 'The server’s sentence.' }]), { text: 'The server’s sentence. ' + w.repairStops, place: '', label: '', more: 0 });
   for (const [lang, words] of Object.entries(page.WORDS)) {
-    assert.equal(bar([gone('/resources/fields/group/path', 'new_team')], words).text, words.f_group + (lang === 'fr' ? ' : ' : ': ') + words.columnGone.replace('{column}', 'new_team').replace('{tableName}', 'Technician') + ' ' + words.repairStops, lang);
+    assert.equal(bar([gone('/resources/fields/group/path', 'fsdemo_team')], words).text, words.f_group + (lang === 'fr' ? ' : ' : ': ') + words.columnGone.replace('{column}', 'fsdemo_team').replace('{tableName}', 'Technician') + ' ' + words.repairStops, lang);
     assert.equal(page.repairMoreText(1, words), words.repairMoreOne);
     assert.equal(page.repairMoreText(3, words), words.repairMoreMany.replace('{count}', '3'));
   }
   // The states: the badge, Review To fix; with the draft the link starts, Draft beside it and Review To set.
-  const broken = page.modelOf({ schedulerName: 'Service visits', state: 'needsRepair', active: CONNECTED, revision: 'a1', repair: [gone('/resources/fields/group/path', 'new_team')] });
+  const broken = page.modelOf({ schedulerName: 'Service visits', state: 'needsRepair', active: CONNECTED, revision: 'a1', repair: [gone('/resources/fields/group/path', 'fsdemo_team')] });
   const states = { resources: 'fix', work: 'done' };
   assert.deepEqual(plain(page.badgesOf(broken, w, null)).map((badge) => badge.key), ['repair']);
   assert.equal(page.stepState('review', broken, 'done', states), 'fix');
@@ -2407,7 +2407,7 @@ test('Needs repair: one bar names the first setting with its link and how many m
 
 test('the footer on Review under Needs repair: the setting to fix comes before "nothing to activate"', () => {
   const checked = (more = {}) => ({ state: 'done', toSet: 0, toFix: 1, label: 'Group', canActivate: false, refused: '', ...more });
-  const gone = { code: 'column_not_found', place: '/resources/fields/group/path', kind: 'toFix', sentence: 'x', parameters: [{ name: 'column', value: 'new_team' }, { name: 'tableName', value: 'Technician' }] };
+  const gone = { code: 'column_not_found', place: '/resources/fields/group/path', kind: 'toFix', sentence: 'x', parameters: [{ name: 'column', value: 'fsdemo_team' }, { name: 'tableName', value: 'Technician' }] };
   const broken = page.modelOf({ schedulerName: 'Service visits', state: 'needsRepair', active: CONNECTED, revision: 'a1', repair: [gone] });
   const said = (review, model = broken) => {
     const made = footer('review', model, DONE, { review });
@@ -2448,7 +2448,7 @@ test('the layout follows the control’s own width, never the window’s', () =>
 });
 
 // ------------------------------------------------------------ Availability (slice S8b; setup-pages.md section 7.3)
-const PLANNED = { schemaVersion: 1, resourceTable: 'new_technician', workTable: 'new_workorder', mode: 'fixedDate' };
+const PLANNED = { schemaVersion: 1, resourceTable: 'fsdemo_technician', workTable: 'fsdemo_workorder', mode: 'fixedDate' };
 const changed = (config, change) => { const copy = plain(config); change(copy); return plain(copy); };
 /** Deep equality of what the page's code gave, read as plain data. */
 const same = (actual, expected, message) => assert.deepEqual(plain(actual), expected, message);
@@ -2506,26 +2506,26 @@ test('Availability: the starting usual hours, the times each list offers, and wh
 });
 
 test('Availability: a source, what a change resets, and the summaries', () => {
-  const ROWS = { lookups: [], table: 'new_timeoff', lookup: 'new_technician' };
+  const ROWS = { lookups: [], table: 'fsdemo_timeoff', lookup: 'fsdemo_technician' };
   const one = changed(PLANNED, (config) => { assert.equal(page.addSource(config), 0); });
   same(one.resources.availability, [{}]);
   const path = (column) => ({ steps: [], column });
   const filled = changed(one, (config) => {
     page.setSourceRows(config, 0, ROWS);
-    page.pickSourceColumn(config, 0, 'starts', path('new_from'));
-    page.pickSourceColumn(config, 0, 'ends', path('new_to'));
+    page.pickSourceColumn(config, 0, 'starts', path('fsdemo_from'));
+    page.pickSourceColumn(config, 0, 'ends', path('fsdemo_to'));
     page.setSourceEndIncluded(config, 0, true);
     page.setSourceModifiers(config, 0, 'starts', [{ shift: { direction: 'add', amount: 1, unit: 'days' } }]);
     page.setSourceMeans(config, 0, 'notAvailable');
     page.setSourceFilter(config, 0, { use: 'matching', join: 'all', items: [{ condition: {} }] });
   });
   const source = filled.resources.availability[0];
-  same(source, { rows: ROWS, starts: { path: path('new_from'), modifiers: [{ shift: { direction: 'add', amount: 1, unit: 'days' } }] }, ends: { path: path('new_to'), endDateIncluded: true }, means: 'notAvailable', filter: { use: 'matching', join: 'all', items: [{ condition: {} }] } });
+  same(source, { rows: ROWS, starts: { path: path('fsdemo_from'), modifiers: [{ shift: { direction: 'add', amount: 1, unit: 'days' } }] }, ends: { path: path('fsdemo_to'), endDateIncluded: true }, means: 'notAvailable', filter: { use: 'matching', join: 'all', items: [{ condition: {} }] } });
   // The same table again changes nothing; another table resets the source.
   same(changed(filled, (config) => page.setSourceRows(config, 0, plain(ROWS))), filled);
-  same(changed(filled, (config) => page.setSourceRows(config, 0, { table: 'new_holiday', everyResource: true })).resources.availability, [{ rows: { table: 'new_holiday', everyResource: true } }]);
+  same(changed(filled, (config) => page.setSourceRows(config, 0, { table: 'fsdemo_holiday', everyResource: true })).resources.availability, [{ rows: { table: 'fsdemo_holiday', everyResource: true } }]);
   // Another column for Starts or Ends clears its modifiers and the end date's answer; the same column keeps them.
-  same(changed(filled, (config) => page.pickSourceColumn(config, 0, 'starts', path('new_from'))), filled);
+  same(changed(filled, (config) => page.pickSourceColumn(config, 0, 'starts', path('fsdemo_from'))), filled);
   same(changed(filled, (config) => page.pickSourceColumn(config, 0, 'starts', path('new_other'))).resources.availability[0].starts, { path: path('new_other') });
   same(changed(filled, (config) => page.pickSourceColumn(config, 0, 'ends', path('new_other'))).resources.availability[0].ends, { path: path('new_other') });
   // A fixed value is a date and time, still to enter; All rows drops the filter.
@@ -2534,12 +2534,12 @@ test('Availability: a source, what a change resets, and the summaries', () => {
   // It depends on a column: another column clears its matches; another meaning drops the column with them.
   const byColumn = changed(filled, (config) => {
     page.setSourceMeans(config, 0, 'byColumn');
-    page.setDecider(config, 0, path('new_type'));
+    page.setDecider(config, 0, path('fsdemo_type'));
     page.setDeciderMatches(config, 0, [{ from: { type: 'choice', value: 1 }, to: 'available' }], { to: 'notAvailable' });
   });
-  same(byColumn.resources.availability[0].decides, { column: path('new_type'), matches: [{ from: { type: 'choice', value: 1 }, to: 'available' }], anyOther: { to: 'notAvailable' } });
-  same(changed(byColumn, (config) => page.setDecider(config, 0, path('new_type'))), byColumn);
-  same(changed(byColumn, (config) => page.setDecider(config, 0, path('new_status'))).resources.availability[0].decides, { column: path('new_status') });
+  same(byColumn.resources.availability[0].decides, { column: path('fsdemo_type'), matches: [{ from: { type: 'choice', value: 1 }, to: 'available' }], anyOther: { to: 'notAvailable' } });
+  same(changed(byColumn, (config) => page.setDecider(config, 0, path('fsdemo_type'))), byColumn);
+  same(changed(byColumn, (config) => page.setDecider(config, 0, path('fsdemo_status'))).resources.availability[0].decides, { column: path('fsdemo_status') });
   assert.equal(changed(byColumn, (config) => page.setSourceMeans(config, 0, 'available')).resources.availability[0].decides, undefined);
   // "Add a match": one more match for the value, its meaning still to pick; a value already matched is found.
   same(plain(page.withDeciderMatch(byColumn.resources.availability[0], { type: 'choice', value: 3 })), { matches: [{ from: { type: 'choice', value: 1 }, to: 'available' }, { from: { type: 'choice', value: 3 } }], row: 1 });
@@ -2559,22 +2559,22 @@ test('Availability: a source, what a change resets, and the summaries', () => {
   same(sum(changed(started, (config) => page.setBreakOn(config, true))), ['Mon–Fri 08:00-17:00', 'break 12:00-12:30', '1 table']);
   same(sum(changed(started, (config) => page.setHoursOn(config, false))), ['No usual hours', '1 table']);
   same(sum(changed(changed(started, (config) => page.setBreakOn(config, true)), (config) => page.setHoursOn(config, false))), ['No usual hours', 'break 12:00-12:30', '1 table']);
-  same(sum(changed(changed(started, (config) => { page.addSource(config); page.setSourceRows(config, 1, { table: 'new_holiday', everyResource: true }); }), (config) => page.setHoursDay(config, 'wednesday', false))), ['Mon, Tue, Thu, Fri 08:00-17:00', '2 tables']);
+  same(sum(changed(changed(started, (config) => { page.addSource(config); page.setSourceRows(config, 1, { table: 'fsdemo_holiday', everyResource: true }); }), (config) => page.setHoursDay(config, 'wednesday', false))), ['Mon, Tue, Thu, Fri 08:00-17:00', '2 tables']);
   assert.equal(page.daysText([], 'en-GB', w), 'No days');
   assert.equal(page.daysText(['saturday', 'sunday', 'monday'], 'en-GB', w), 'Mon, Sat, Sun');
   assert.equal(page.daysText(page.WEEKDAYS, 'de-DE', page.WORDS.de), 'Mo–So');
   // A related table as its box names it, and a table that cannot be a source.
-  const owned = [{ rows: { lookups: [], table: 'new_calendarentry', lookup: 'new_technician' }, lookupNames: [], displayName: 'Calendar entries', lookupName: 'Technician', twice: true }, { rows: { lookups: [], table: 'new_calendarentry', lookup: 'new_bookedby' }, lookupNames: [], displayName: 'Calendar entries', lookupName: 'Booked by', twice: true }, { rows: { lookups: ['new_account'], table: 'new_contract', lookup: 'new_account' }, lookupNames: ['Account'], displayName: 'Contracts', lookupName: 'Account' }, { rows: { lookups: [], table: 'new_workorder', lookup: 'new_assignedtechnician' }, lookupNames: [], displayName: 'Work orders', lookupName: 'Assigned technician', refused: 'Assigned work already counts as busy time.', refusedCode: 'source_table_is_work_table' }];
+  const owned = [{ rows: { lookups: [], table: 'fsdemo_calendarentry', lookup: 'fsdemo_technician' }, lookupNames: [], displayName: 'Calendar entries', lookupName: 'Technician', twice: true }, { rows: { lookups: [], table: 'fsdemo_calendarentry', lookup: 'fsdemo_bookedby' }, lookupNames: [], displayName: 'Calendar entries', lookupName: 'Booked by', twice: true }, { rows: { lookups: ['fsdemo_account'], table: 'fsdemo_contract', lookup: 'fsdemo_account' }, lookupNames: ['Account'], displayName: 'Contracts', lookupName: 'Account' }, { rows: { lookups: [], table: 'fsdemo_workorder', lookup: 'fsdemo_assignedtechnician' }, lookupNames: [], displayName: 'Work orders', lookupName: 'Assigned technician', refused: 'Assigned work already counts as busy time.', refusedCode: 'source_table_is_work_table' }];
   same(owned.map((table) => page.sourceTableText(table, w)), ['Calendar entries by Technician', 'Calendar entries by Booked by', 'Account › Contracts', 'Work orders']);
   same(owned.map((table) => page.sourceRefusal(table, w)), ['', '', '', 'Assigned work already counts as busy time.']);
   assert.equal(page.sourceRefusal({ rows: { table: 'x', everyResource: true }, lookupNames: [], displayName: 'X', refused: 'No start and end date columns.', refusedCode: 'source_table_no_dates' }, page.WORDS.de), 'Keine Datumsspalten für Beginn und Ende.');
-  const listed = { owned, everyResource: [{ rows: { table: 'new_holiday', everyResource: true }, lookupNames: [], displayName: 'Holidays' }] };
+  const listed = { owned, everyResource: [{ rows: { table: 'fsdemo_holiday', everyResource: true }, lookupNames: [], displayName: 'Holidays' }] };
   same(page.sourceTablesOf({ sources: listed }), listed);
   assert.equal(page.sourceTablesOf({ sources: { owned } }), null, 'a list without one of its groups is not read as a list');
-  assert.equal(page.sourceTableOf(listed, { table: 'new_holiday', everyResource: true }).displayName, 'Holidays');
+  assert.equal(page.sourceTableOf(listed, { table: 'fsdemo_holiday', everyResource: true }).displayName, 'Holidays');
   assert.equal(page.sourceTableOf(listed, { table: 'new_gone', everyResource: true }), null);
   // A level comes a page at a time: the next page of one list follows the rows drawn, and that list goes on from the page's own continuation.
-  const level = { ...listed, owned: [owned[0]], ownedMore: true, ownedNext: 'owned:new_calendarentry:new_technician:Calendar entries', everyResourceNext: 'every:new_holiday::Holidays', steps: [{ lookup: 'createdby', displayName: 'Created By', table: 'systemuser', tableName: 'User' }] };
+  const level = { ...listed, owned: [owned[0]], ownedMore: true, ownedNext: 'owned:fsdemo_calendarentry:fsdemo_technician:Calendar entries', everyResourceNext: 'every:fsdemo_holiday::Holidays', steps: [{ lookup: 'createdby', displayName: 'Created By', table: 'systemuser', tableName: 'User' }] };
   same(page.sourceTablesOf({ sources: level }), level);
   const paged = page.withSourcesPage(level, 'owned', { owned: owned.slice(1), everyResource: [] });
   same(paged.owned, owned);
@@ -2614,7 +2614,7 @@ test('Availability: the check’s answer, the section’s state, and the preview
   ];
   const value = (more = {}) => ({
     sequence: 1, scope: { section: 'resources.availability' }, status: { canActivate: false, toSet: 0, toFix: 0 }, setupProblems: [], recordProblems: [], defaultsUsed: [], warnings: [],
-    availability: { from: '2026-11-16', days: 5, usualHours: 'used', sources: [{ source: 0, finished: true, table: 'new_timeoff', tableName: 'Time off', endsType: 'date', sample: { rows: 0, cannotRead: 0, defaults: 0 } }] },
+    availability: { from: '2026-11-16', days: 5, usualHours: 'used', sources: [{ source: 0, finished: true, table: 'fsdemo_timeoff', tableName: 'Time off', endsType: 'date', sample: { rows: 0, cannotRead: 0, defaults: 0 } }] },
     samples: { availability: { record: { id: 'a', name: 'Ana' }, found: [{ id: 'a', name: 'Ana' }], values: [], availability: five, timeZone: 'Europe/Berlin' } },
     ...more,
   });
@@ -2655,8 +2655,8 @@ test('Availability: the check’s answer, the section’s state, and the preview
   assert.equal(page.availabilityWrong(check({}), key), '');
   assert.equal(kind(check({ answer: { ...read, blocked: [problemAt('x', '/resources/filter')] } })), '');
   // The key holds what the check reads: the hours, the sources, the resources' filter and their Time zone field; not their other fields.
-  assert.notEqual(page.availabilityKey({ ...PLANNED, resources: { fields: { timeZone: { path: { steps: [], column: 'new_timezone' } } } } }), key);
-  assert.equal(page.availabilityKey({ ...PLANNED, resources: { fields: { name: { path: { steps: [], column: 'new_name' } } } } }), key);
+  assert.notEqual(page.availabilityKey({ ...PLANNED, resources: { fields: { timeZone: { path: { steps: [], column: 'fsdemo_timezone' } } } } }), key);
+  assert.equal(page.availabilityKey({ ...PLANNED, resources: { fields: { name: { path: { steps: [], column: 'fsdemo_name' } } } } }), key);
   assert.notEqual(page.availabilityKey({ ...PLANNED, resources: { break: { kind: 'fixed', start: '12:00', minutes: 30 } } }), key, 'the break is read by the check: a change of it asks again');
   // A card's state: To fix, To set while it is not finished, then by the resources that fail on it; Done only after the pass.
   same([page.sourceState([problemAt('x', 'p', 'toFix')], 0, false, true), page.sourceState([problemAt('x', 'p')], 0, false, true), page.sourceState([], 0, false, true), page.sourceState([], 0, true, false), page.sourceState([], 2, true, true), page.sourceState([], 0, true, true)], ['fix', 'set', 'set', '', 'attention', 'done']);
@@ -3107,21 +3107,21 @@ test('Availability: every code its check gives is worded from its code and param
     [problemAt('break_outside_hours', '/resources/break', 'toFix'), 'The break must be inside the working hours.'],
     [problemAt('no_available_source', '/resources/availability'), 'Add a source whose rows can be Available.'],
     [problemAt('source_table_not_set', '/resources/availability/0/rows', 'toSet', { source: '0' }), 'Pick the related table.'],
-    [problemAt('source_table_is_work_table', '/resources/availability/0/rows', 'toFix', { table: 'new_workorder', tableName: 'Work order', source: '0' }), 'Assigned work already counts as busy time. Pick another table.'],
-    [problemAt('source_table_no_dates', '/resources/availability/0/rows', 'toFix', { table: 'new_customerblock', tableName: 'Customer block', source: '0' }), 'Customer block has no start and end date columns. Pick another table.'],
+    [problemAt('source_table_is_work_table', '/resources/availability/0/rows', 'toFix', { table: 'fsdemo_workorder', tableName: 'Work order', source: '0' }), 'Assigned work already counts as busy time. Pick another table.'],
+    [problemAt('source_table_no_dates', '/resources/availability/0/rows', 'toFix', { table: 'fsdemo_customerblock', tableName: 'Customer block', source: '0' }), 'Customer block has no start and end date columns. Pick another table.'],
     [problemAt('related_table_not_found', '/resources/availability/0/rows', 'toFix', { table: 'new_gone' }), 'The table new_gone no longer exists. Pick another table.'],
-    [problemAt('related_table_not_linked', '/resources/availability/0/rows', 'toFix', { table: 'new_timeoff', tableName: 'Time off', lookup: 'new_x', owner: 'new_technician', ownerName: 'Technician' }), 'Time off is no longer linked to Technician. Pick another table.'],
-    [problemAt('column_not_found', '/resources/availability/0/rows', 'toFix', { column: 'new_technician', table: 'new_timeoff', tableName: 'Time off' }), 'new_technician no longer exists on Time off. Pick another table.'],
+    [problemAt('related_table_not_linked', '/resources/availability/0/rows', 'toFix', { table: 'fsdemo_timeoff', tableName: 'Time off', lookup: 'new_x', owner: 'fsdemo_technician', ownerName: 'Technician' }), 'Time off is no longer linked to Technician. Pick another table.'],
+    [problemAt('column_not_found', '/resources/availability/0/rows', 'toFix', { column: 'fsdemo_technician', table: 'fsdemo_timeoff', tableName: 'Time off' }), 'fsdemo_technician no longer exists on Time off. Pick another table.'],
     [problemAt('field_not_set', '/resources/availability/0/starts', 'toSet', { field: 'starts' }), 'Pick when each row starts.'],
     [problemAt('field_not_set', '/resources/availability/0/ends', 'toSet', { field: 'ends' }), 'Pick when each row ends.'],
-    [problemAt('same_column_twice', '/resources/availability/0/ends/path', 'toFix', { column: 'new_from', other: 'starts' }), 'Starts and Ends can’t be the same column.'],
+    [problemAt('same_column_twice', '/resources/availability/0/ends/path', 'toFix', { column: 'fsdemo_from', other: 'starts' }), 'Starts and Ends can’t be the same column.'],
     [problemAt('end_date_not_stated', '/resources/availability/0/ends/endDateIncluded', 'toSet', { field: 'ends' }), 'Say whether the end date is included.'],
-    [problemAt('column_not_found', '/resources/availability/0/starts/path', 'toFix', { column: 'new_gone', table: 'new_timeoff', tableName: 'Time off' }), 'new_gone no longer exists on Time off. Pick another column.'],
+    [problemAt('column_not_found', '/resources/availability/0/starts/path', 'toFix', { column: 'new_gone', table: 'fsdemo_timeoff', tableName: 'Time off' }), 'new_gone no longer exists on Time off. Pick another column.'],
     [problemAt('modifier_setting_missing', '/resources/availability/0/starts/modifiers/1', 'toSet', { modifier: 'shift', setting: 'amount' }), 'Finish step 2 in Modifiers.'],
     [problemAt('wrong_type', '/resources/availability/0/starts', 'toFix', { field: 'starts', gives: 'text', needs: 'dateTime,date' }), 'This gives text. Starts needs a date and time or a date.'],
     [problemAt('source_meaning_not_set', '/resources/availability/0/means'), 'Pick what a row means.'],
     [problemAt('decider_not_set', '/resources/availability/0/decides/column'), 'Pick the column that says whether a row is Available or Not available.'],
-    [problemAt('decider_wrong_type', '/resources/availability/0/decides/column', 'toFix', { column: 'new_start', columnName: 'Start', gives: 'dateTime', needs: 'choice,text,boolean' }), 'Start is a date and time. Pick a choice, text or Yes/No column.'],
+    [problemAt('decider_wrong_type', '/resources/availability/0/decides/column', 'toFix', { column: 'fsdemo_start', columnName: 'Start', gives: 'dateTime', needs: 'choice,text,boolean' }), 'Start is a date and time. Pick a choice, text or Yes/No column.'],
     [problemAt('rows_not_one_value', '/resources/availability/0/decides/column', 'toFix'), 'This field reads one value for each record, not the rows of a related table. Pick another column.'],
     [problemAt('match_none', '/resources/availability/0/decides/matches'), 'Add at least one match.'],
     [problemAt('match_to_not_set', '/resources/availability/0/decides/matches', 'toSet', { match: '0', value: '3 Training' }), 'Pick what 3 Training means.'],
@@ -3147,7 +3147,7 @@ test('Availability: every code its check gives is worded from its code and param
   const cause = (code, place, parameters) => page.availabilityRecordText({ code, place, sentence: 'The server’s English sentence.', ...(parameters ? { parameters: Object.entries(parameters).map(([name, value]) => ({ name, value })) } : {}) }, 'en-GB', w);
   assert.equal(cause('value_empty', '/resources/availability/1/starts'), 'A row has no start');
   assert.equal(cause('value_empty', '/resources/availability/1/ends'), 'A row has no end');
-  assert.equal(cause('value_empty', '/resources/availability/1/decides/column', { column: 'new_type', columnName: 'Type', source: '1' }), 'Type is empty in a row');
+  assert.equal(cause('value_empty', '/resources/availability/1/decides/column', { column: 'fsdemo_type', columnName: 'Type', source: '1' }), 'Type is empty in a row');
   assert.equal(cause('ends_before_start', '/resources/availability/1/ends', { other: 'starts' }), 'A row ends at or before its start');
   assert.equal(cause('no_match', '/resources/availability/1/decides/matches', { value: '3 Training', source: '1' }), w.rpNoMatch.replace('{value}', '3 Training'));
   assert.equal(cause('no_match', '/resources/availability/1/decides/matches', { source: '1' }), w.rpNoMatchOther);
@@ -3170,8 +3170,8 @@ test('Availability: every code its check gives is worded from its code and param
 });
 
 // ------------------------------------------------------------ Skills and Required skills (slice S9b)
-const QUALIFICATION = '~new_technicianqualification.new_technician';
-const rowPath = (column) => ({ steps: [{ rows: { table: 'new_technicianqualification', lookup: 'new_technician' } }], column });
+const QUALIFICATION = '~fsdemo_technicianqualification.fsdemo_technician';
+const rowPath = (column) => ({ steps: [{ rows: { table: 'fsdemo_technicianqualification', lookup: 'fsdemo_technician' } }], column });
 const ownPath = (column) => ({ steps: [], column });
 const eq = (actual, expected, message) => assert.deepEqual(plain(actual), plain(expected), message);
 const skilledConfig = (change) => {
@@ -3189,40 +3189,40 @@ test('Skills: a source, its parts, what a change resets, and the summaries', () 
   // Parts on the record itself, with their dates; a list in one text.
   const own = skilledConfig((config) => {
     page.addSkillSource(config, 'held');
-    page.pickSkillColumn(config, 'held', 0, 0, ownPath('new_licences'));
+    page.pickSkillColumn(config, 'held', 0, 0, ownPath('fsdemo_licences'));
     page.setSkillModifiers(config, 'held', 0, 0, [{ split: { separator: ',' } }, { trim: {} }]);
     page.setSkillDate(config, 'held', 0, 'validFrom', { column: 'new_since' });
     page.setSkillDate(config, 'held', 0, 'validTo', { none: true });
     page.setSkillEmptyDate(config, 'held', 0, 'noLimit');
   });
-  eq(own.resources.skills[0], { parts: [{ path: ownPath('new_licences'), modifiers: [{ split: { separator: ',' } }, { trim: {} }] }], validFrom: { column: 'new_since' }, validTo: { none: true }, emptyDate: 'noLimit' });
+  eq(own.resources.skills[0], { parts: [{ path: ownPath('fsdemo_licences'), modifiers: [{ split: { separator: ',' } }, { trim: {} }] }], validFrom: { column: 'new_since' }, validTo: { none: true }, emptyDate: 'noLimit' });
   assert.equal(page.skillUnset(own.resources.skills[0], 'held'), 0);
   assert.equal(page.skillRows(own.resources.skills[0]), null);
   // The same column again changes nothing; another column clears the part's modifiers (section 5.2).
-  eq(skilledConfig((config) => { Object.assign(config, plain(own)); page.pickSkillColumn(config, 'held', 0, 0, ownPath('new_licences')); }).resources.skills, own.resources.skills);
-  eq(skilledConfig((config) => { Object.assign(config, plain(own)); page.pickSkillColumn(config, 'held', 0, 0, ownPath('new_trade')); }).resources.skills[0].parts, [{ path: ownPath('new_trade') }]);
+  eq(skilledConfig((config) => { Object.assign(config, plain(own)); page.pickSkillColumn(config, 'held', 0, 0, ownPath('fsdemo_licences')); }).resources.skills, own.resources.skills);
+  eq(skilledConfig((config) => { Object.assign(config, plain(own)); page.pickSkillColumn(config, 'held', 0, 0, ownPath('fsdemo_trade')); }).resources.skills[0].parts, [{ path: ownPath('fsdemo_trade') }]);
   // With no date column left the draft holds no empty-date choice.
   eq(skilledConfig((config) => { Object.assign(config, plain(own)); page.setSkillDate(config, 'held', 0, 'validFrom', { none: true }); }).resources.skills[0], { parts: own.resources.skills[0].parts, validFrom: { none: true }, validTo: { none: true } });
   // A part that reads the rows of a related table: Which rows count, the two dates and the empty-date choice belonged to the record, and go.
-  const rows = skilledConfig((config) => { Object.assign(config, plain(own)); page.addSkillPart(config, 'held', 0); page.pickSkillColumn(config, 'held', 0, 1, rowPath('new_issuer')); });
-  eq(rows.resources.skills[0], { parts: [own.resources.skills[0].parts[0], { path: rowPath('new_issuer') }] });
+  const rows = skilledConfig((config) => { Object.assign(config, plain(own)); page.addSkillPart(config, 'held', 0); page.pickSkillColumn(config, 'held', 0, 1, rowPath('fsdemo_issuer')); });
+  eq(rows.resources.skills[0], { parts: [own.resources.skills[0].parts[0], { path: rowPath('fsdemo_issuer') }] });
   eq(page.skillRows(rows.resources.skills[0]), [QUALIFICATION]);
   eq(page.skillRows(rows.resources.skills[0], 1), null, 'the rows the other parts read: none');
-  assert.equal(page.rowsTable([QUALIFICATION]), 'new_technicianqualification');
-  eq(page.partRows({ path: { steps: [{ lookup: 'new_depot' }, { rows: { table: 'new_badge', lookup: 'new_depot' } }, { lookup: 'new_issuer' }], column: 'new_name' } }), ['new_depot', '~new_badge.new_depot']);
+  assert.equal(page.rowsTable([QUALIFICATION]), 'fsdemo_technicianqualification');
+  eq(page.partRows({ path: { steps: [{ lookup: 'new_depot' }, { rows: { table: 'new_badge', lookup: 'new_depot' } }, { lookup: 'fsdemo_issuer' }], column: 'fsdemo_name' } }), ['new_depot', '~new_badge.new_depot']);
   // A second part in the same rows keeps the filter and the dates; moving parts resets nothing.
   const dated = skilledConfig((config) => {
     Object.assign(config, plain(rows));
     page.setSkillFilter(config, 'held', 0, { use: 'matching', join: 'all', items: [{ condition: {} }] });
-    page.setSkillDate(config, 'held', 0, 'validFrom', { column: 'new_validfrom' });
-    page.setSkillDate(config, 'held', 0, 'validTo', { column: 'new_validto' });
+    page.setSkillDate(config, 'held', 0, 'validFrom', { column: 'fsdemo_validfrom' });
+    page.setSkillDate(config, 'held', 0, 'validTo', { column: 'fsdemo_validto' });
     page.setSkillEmptyDate(config, 'held', 0, 'notKnown');
     page.addSkillPart(config, 'held', 0);
-    page.pickSkillColumn(config, 'held', 0, 2, rowPath('new_activity'));
+    page.pickSkillColumn(config, 'held', 0, 2, rowPath('fsdemo_activity'));
     page.moveSkillPart(config, 'held', 0, 2, -1);
   });
   const full = dated.resources.skills[0];
-  eq([full.parts.map((part) => part.path.column), full.validFrom, full.validTo, full.emptyDate, full.filter.use], [['new_licences', 'new_activity', 'new_issuer'], { column: 'new_validfrom' }, { column: 'new_validto' }, 'notKnown', 'matching']);
+  eq([full.parts.map((part) => part.path.column), full.validFrom, full.validTo, full.emptyDate, full.filter.use], [['fsdemo_licences', 'fsdemo_activity', 'fsdemo_issuer'], { column: 'fsdemo_validfrom' }, { column: 'fsdemo_validto' }, 'notKnown', 'matching']);
   // Removing one of two row parts keeps the table; removing the last one resets, as no part reads rows any more. The last part of all stays.
   const oneRow = skilledConfig((config) => { Object.assign(config, plain(dated)); page.removeSkillPart(config, 'held', 0, 1); });
   assert.equal(oneRow.resources.skills[0].emptyDate, 'notKnown');
@@ -3237,8 +3237,8 @@ test('Skills: a source, its parts, what a change resets, and the summaries', () 
   assert.equal(gone.resources, undefined);
   eq(skilledConfig((config) => { Object.assign(config, plain(gone)); page.restoreSkillSource(config, 'held', 0, own.resources.skills[0]); }).resources.skills, own.resources.skills);
   // Required skills live on the work side, with no dates.
-  const required = skilledConfig((config) => { page.addSkillSource(config, 'required'); page.pickSkillColumn(config, 'required', 0, 0, ownPath('new_skill')); });
-  eq(required.work.requiredSkills, [{ parts: [{ path: ownPath('new_skill') }] }]);
+  const required = skilledConfig((config) => { page.addSkillSource(config, 'required'); page.pickSkillColumn(config, 'required', 0, 0, ownPath('fsdemo_skill')); });
+  eq(required.work.requiredSkills, [{ parts: [{ path: ownPath('fsdemo_skill') }] }]);
   assert.notEqual(page.skillsKey(required, 'required'), page.skillsKey(FIXED, 'required'));
   assert.equal(page.skillsKey(required, 'held'), page.skillsKey(FIXED, 'held'), 'the other side reads nothing of it');
 
@@ -3313,13 +3313,13 @@ test('Skills: every code is worded from its code and parameters, in every langua
   assert.equal(says(problem('valid_from_not_stated', '/resources/skills/0/validFrom')), 'Pick the date column the skills start on, or No start date.');
   assert.equal(says(problem('valid_to_not_stated', '/resources/skills/0/validTo')), 'Pick the date column the skills end on, or No end date.');
   assert.equal(says(problem('empty_date_not_stated', '/resources/skills/0/emptyDate')), 'Say what an empty date means.');
-  assert.equal(says(problem('same_column_twice', '/resources/skills/0/validTo', [{ name: 'column', value: 'new_validfrom' }], 'toFix')), 'Valid from and Valid to use the same column. Pick another column for Valid to.');
+  assert.equal(says(problem('same_column_twice', '/resources/skills/0/validTo', [{ name: 'column', value: 'fsdemo_validfrom' }], 'toFix')), 'Valid from and Valid to use the same column. Pick another column for Valid to.');
   assert.equal(says(problem('skill_date_wrong_type', '/resources/skills/0/validTo', [{ name: 'columnName', value: 'Checked on' }], 'toFix')), 'Checked on holds no date without a time. Pick another column for Valid to.');
   assert.equal(says(problem('skill_table_is_work_table', '/resources/skills/0/parts/0/path', [], 'toFix')), 'Assigned work can’t say what a technician holds. Pick another table.');
   assert.equal(says(problem('skill_table_is_resource_table', '/work/requiredSkills/0/parts/0/path', [], 'toFix')), 'The resource table can’t say what a work order needs. Pick another table.');
   assert.equal(says(problem('skill_table_no_text', '/resources/skills/0/parts/0/path', [{ name: 'tableName', value: 'Counters' }], 'toFix')), 'The table Counters has no text or choice column. Pick another table.');
   assert.equal(says(problem('related_table_not_linked', '/resources/skills/0/parts/0/path', [{ name: 'tableName', value: 'Badges' }, { name: 'ownerName', value: 'Technician' }], 'toFix')), 'Badges is no longer linked to Technician. Pick another table.');
-  assert.equal(says(problem('column_not_found', '/resources/skills/0/validFrom', [{ name: 'column', value: 'new_validfrom' }, { name: 'tableName', value: 'Badges' }], 'toFix')), 'new_validfrom no longer exists on Badges. Pick another column.');
+  assert.equal(says(problem('column_not_found', '/resources/skills/0/validFrom', [{ name: 'column', value: 'fsdemo_validfrom' }, { name: 'tableName', value: 'Badges' }], 'toFix')), 'fsdemo_validfrom no longer exists on Badges. Pick another column.');
   // A part's modifiers read as a field's do: the step to fix, in Modifiers.
   assert.equal(says(problem('modifier_setting_missing', '/resources/skills/0/parts/0/modifiers/1', [], 'toFix')), 'Fix step 2 in Modifiers.');
   // A code the page does not know shows the server's sentence.
@@ -3348,35 +3348,35 @@ test('Skills: every code is worded from its code and parameters, in every langua
 
   // The picker: a refused table says why in the page's words; once another part reads a table's rows the other tables are left out, with one line.
   const names = { resource: 'technician', work: 'work order' };
-  assert.equal(page.skillRefusal({ kind: 'rows', table: 'new_workorder', lookup: 'x', displayName: 'Work orders', refused: 'The server’s.', refusedCode: 'skill_table_is_work_table' }, 'technician', names, w), 'Assigned work can’t say what a technician holds.');
+  assert.equal(page.skillRefusal({ kind: 'rows', table: 'fsdemo_workorder', lookup: 'x', displayName: 'Work orders', refused: 'The server’s.', refusedCode: 'skill_table_is_work_table' }, 'technician', names, w), 'Assigned work can’t say what a technician holds.');
   assert.equal(page.skillRefusal({ kind: 'rows', table: 'x', lookup: 'x', displayName: 'X', refused: 'The server’s.', refusedCode: 'path_too_deep' }, 'technician', names, w), 'Its columns are more than 3 steps from the technician.');
   assert.equal(page.skillRefusal({ kind: 'rows', table: 'x', lookup: 'x', displayName: 'X', refused: 'The server’s.', refusedCode: 'new_code' }, 'technician', names, w), 'The server’s.');
   assert.equal(page.skillRefusal({ kind: 'rows', table: 'x', lookup: 'x', displayName: 'X' }, 'technician', names, w), '');
-  const rel = (table, more = {}) => ({ kind: 'rows', table, lookup: 'new_technician', displayName: table, ...more });
-  const TECH = { logicalName: 'new_technician', displayName: 'Technician', displayCollectionName: 'Technicians', columns: [col('new_name', 'Name', 'text'), col('new_licences', 'Licences', 'text')], relationships: [rel('new_qualification'), rel('new_badge', { refused: 'x', refusedCode: 'skill_one_table' }), rel('new_workorder', { refused: 'x', refusedCode: 'skill_table_is_work_table' }), rel('new_counter', { refused: 'x', refusedCode: 'skill_table_no_text' })] };
-  const fit = (locked) => ({ field: 'part', accepts: ['text'], columnTypes: ['text'], written: false, resourceTable: 'new_technician', taken: '', takenBy: '', skill: { resource: 'technician', work: 'work order', locked, lockNote: 'This source reads the rows of Qualifications. For another table, add a skill source.' } });
+  const rel = (table, more = {}) => ({ kind: 'rows', table, lookup: 'fsdemo_technician', displayName: table, ...more });
+  const TECH = { logicalName: 'fsdemo_technician', displayName: 'Technician', displayCollectionName: 'Technicians', columns: [col('fsdemo_name', 'Name', 'text'), col('fsdemo_licences', 'Licences', 'text')], relationships: [rel('new_qualification'), rel('new_badge', { refused: 'x', refusedCode: 'skill_one_table' }), rel('fsdemo_workorder', { refused: 'x', refusedCode: 'skill_table_is_work_table' }), rel('new_counter', { refused: 'x', refusedCode: 'skill_table_no_text' })] };
+  const fit = (locked) => ({ field: 'part', accepts: ['text'], columnTypes: ['text'], written: false, resourceTable: 'fsdemo_technician', taken: '', takenBy: '', skill: { resource: 'technician', work: 'work order', locked, lockNote: 'This source reads the rows of Qualifications. For another table, add a skill source.' } });
   const of = { optional: false, noneSub: '', fixed: true, fieldLabel: 'Part 1', value: null, keepCase: false };
-  const level = (locked) => plain(page.levelOf('new_technician', [], { new_technician: readDone(TECH) }, fit(locked), of, tableName, w));
+  const level = (locked) => plain(page.levelOf('fsdemo_technician', [], { fsdemo_technician: readDone(TECH) }, fit(locked), of, tableName, w));
   const rowsGroup = level(true).filter((group) => group.key === 'rows')[0];
   // Locked: only the table the other parts read.
-  eq(rowsGroup.options.map((one) => [one.id, one.disabled, one.reason, one.rows]), [['s:~new_qualification.new_technician', false, '', true]]);
+  eq(rowsGroup.options.map((one) => [one.id, one.disabled, one.reason, one.rows]), [['s:~new_qualification.fsdemo_technician', false, '', true]]);
   // Not locked: every table, the usable ones first, each refused one with why. (The server marks none as the one table then.)
   const open = { ...TECH, relationships: TECH.relationships.filter((one) => one.refusedCode !== 'skill_one_table') };
-  eq(plain(page.levelOf('new_technician', [], { new_technician: readDone(open) }, fit(false), of, tableName, w)).filter((group) => group.key === 'rows')[0].options.map((one) => [one.id, one.disabled, one.reason, one.rows]), [
-    ['s:~new_qualification.new_technician', false, '', true],
-    ['s:~new_workorder.new_technician', true, 'Assigned work can’t say what a technician holds.', true],
-    ['s:~new_counter.new_technician', true, 'No text or choice column.', true],
+  eq(plain(page.levelOf('fsdemo_technician', [], { fsdemo_technician: readDone(open) }, fit(false), of, tableName, w)).filter((group) => group.key === 'rows')[0].options.map((one) => [one.id, one.disabled, one.reason, one.rows]), [
+    ['s:~new_qualification.fsdemo_technician', false, '', true],
+    ['s:~fsdemo_workorder.fsdemo_technician', true, 'Assigned work can’t say what a technician holds.', true],
+    ['s:~new_counter.fsdemo_technician', true, 'No text or choice column.', true],
   ]);
   assert.equal(rowsGroup.note, 'This source reads the rows of Qualifications. For another table, add a skill source.');
   assert.equal(level(false).filter((group) => group.key === 'rows')[0].note, '');
   eq(level(false).map((group) => group.key), ['top', 'on', 'rows']);
   // Inside a related table's rows no further related table is offered.
-  const QUAL = { logicalName: 'new_qualification', displayName: 'Qualification', displayCollectionName: 'Qualifications', columns: [col('new_issuer', 'Issuer', 'text')], relationships: [rel('new_note')] };
-  eq(plain(page.levelOf('new_technician', ['~new_qualification.new_technician'], { new_technician: readDone(TECH), new_qualification: readDone(QUAL) }, fit(false), of, tableName, w)).map((group) => group.key), ['on']);
+  const QUAL = { logicalName: 'new_qualification', displayName: 'Qualification', displayCollectionName: 'Qualifications', columns: [col('fsdemo_issuer', 'Issuer', 'text')], relationships: [rel('new_note')] };
+  eq(plain(page.levelOf('fsdemo_technician', ['~new_qualification.fsdemo_technician'], { fsdemo_technician: readDone(TECH), new_qualification: readDone(QUAL) }, fit(false), of, tableName, w)).map((group) => group.key), ['on']);
   // A validity date reads a column of its own table alone, and names its choice of no date.
   const dateFit = { field: 'validFrom', accepts: ['date'], columnTypes: ['date'], written: false, resourceTable: '', taken: '', takenBy: '', exact: true, direct: true };
-  const DATED = { ...TECH, columns: [col('new_since', 'Since', 'date'), col('new_name', 'Name', 'text')], relationships: [{ kind: 'lookup', table: 'new_region', lookup: 'new_region', displayName: 'Region' }] };
-  const dates = plain(page.levelOf('new_technician', [], { new_technician: readDone(DATED) }, dateFit, { ...of, optional: true, fixed: false, noneLabel: 'No start date', nonePicked: true }, tableName, w));
+  const DATED = { ...TECH, columns: [col('new_since', 'Since', 'date'), col('fsdemo_name', 'Name', 'text')], relationships: [{ kind: 'lookup', table: 'fsdemo_region', lookup: 'fsdemo_region', displayName: 'Region' }] };
+  const dates = plain(page.levelOf('fsdemo_technician', [], { fsdemo_technician: readDone(DATED) }, dateFit, { ...of, optional: true, fixed: false, noneLabel: 'No start date', nonePicked: true }, tableName, w));
   eq(dates.map((group) => [group.key, group.options.map((one) => [one.label, one.picked])]), [['top', [['No start date', true]]], ['on', [['Since', false]]]]);
 
   // The Add modifier menu: a modifier the value refuses says why itself, and so does If empty, use after Split into a list.
@@ -3408,8 +3408,8 @@ test('Skills: every code is worded from its code and parameters, in every langua
 });
 
 // ------------------------------------------------------------ The work's preferences (slice S10)
-const BLOCKS = '~new_customerblock.new_customer';
-const blockPath = (column) => ({ steps: [{ lookup: 'new_customer' }, { rows: { table: 'new_customerblock', lookup: 'new_customer' } }], column });
+const BLOCKS = '~fsdemo_customerblock.fsdemo_customer';
+const blockPath = (column) => ({ steps: [{ lookup: 'fsdemo_customer' }, { rows: { table: 'fsdemo_customerblock', lookup: 'fsdemo_customer' } }], column });
 const relatedPath = (column, ...lookups) => ({ steps: lookups.map((lookup) => ({ lookup })), column });
 
 test('Preferences: a preference, what a change resets, the titles and the summaries', () => {
@@ -3423,22 +3423,22 @@ test('Preferences: a preference, what a change resets, the titles and the summar
   assert.equal(page.preferencePlace(2), '/work/preferences/2');
   eq(['/work/preferences/2/lookup', '/work/preferences/0/filter/items/1', '/work/preferences/1', '/work/requiredSkills/0', '/work/preferences'].map((place) => page.preferenceAt(place)), [{ index: 2, part: 'lookup' }, { index: 0, part: 'filter/items/1' }, { index: 1, part: '' }, null, null]);
   // A lookup on the record or on a related record sits on no rows; one on a related table's rows names the way to them.
-  assert.equal(page.preferenceRows({ lookup: relatedPath('new_usualtechnician', 'new_equipment') }), null);
-  eq(page.preferenceRows({ lookup: blockPath('new_technician') }), ['new_customer', BLOCKS]);
+  assert.equal(page.preferenceRows({ lookup: relatedPath('fsdemo_usualtechnician', 'fsdemo_equipment') }), null);
+  eq(page.preferenceRows({ lookup: blockPath('fsdemo_technician') }), ['fsdemo_customer', BLOCKS]);
   // What it means and the lookup are set apart; the meaning stays when the lookup changes.
   page.setPreferenceMeaning(one, 0, 'preferred');
-  page.pickPreferenceLookup(one, 0, blockPath('new_technician'));
-  eq(one.work.preferences, [{ meaning: 'preferred', lookup: blockPath('new_technician') }]);
+  page.pickPreferenceLookup(one, 0, blockPath('fsdemo_technician'));
+  eq(one.work.preferences, [{ meaning: 'preferred', lookup: blockPath('fsdemo_technician') }]);
   // Which rows count: kept for another lookup on the same related table, reset for another table and for a lookup on no rows.
   const filter = { use: 'matching', join: 'all', items: [{ condition: {} }] };
   page.setPreferenceFilter(one, 0, filter);
   page.pickPreferenceLookup(one, 0, blockPath('new_other'));
   eq(one.work.preferences[0], { meaning: 'preferred', lookup: blockPath('new_other'), filter });
-  page.pickPreferenceLookup(one, 0, { steps: [{ rows: { table: 'new_customerblock', lookup: 'new_workorder' } }], column: 'new_technician' });
+  page.pickPreferenceLookup(one, 0, { steps: [{ rows: { table: 'fsdemo_customerblock', lookup: 'fsdemo_workorder' } }], column: 'fsdemo_technician' });
   assert.equal(one.work.preferences[0].filter, undefined, 'another way to rows resets Which rows count');
   page.setPreferenceFilter(one, 0, filter);
-  page.pickPreferenceLookup(one, 0, relatedPath('new_usualtechnician', 'new_equipment'));
-  eq(one.work.preferences[0], { meaning: 'preferred', lookup: relatedPath('new_usualtechnician', 'new_equipment') });
+  page.pickPreferenceLookup(one, 0, relatedPath('fsdemo_usualtechnician', 'fsdemo_equipment'));
+  eq(one.work.preferences[0], { meaning: 'preferred', lookup: relatedPath('fsdemo_usualtechnician', 'fsdemo_equipment') });
   // No filter is held for a lookup that sits on no rows: the server refuses such a draft.
   page.setPreferenceFilter(one, 0, filter);
   assert.equal(one.work.preferences[0].filter, undefined);
@@ -3464,14 +3464,14 @@ test('Preferences: a preference, what a change resets, the titles and the summar
   for (const change of [(c) => { c.work = { preferences: [{}] }; }, (c) => { c.work = { filter: { use: 'matching' } }; }, (c) => { c.work = { fields: { assignment: { path: ownPath('a') } } }; }, (c) => { c.resources = { filter: { use: 'matching' } }; }, (c) => { c.resources = { fields: { name: { path: ownPath('n') } } }; }]) assert.notEqual(key(change), base);
   assert.equal(key((c) => { c.resources = { fields: { group: { path: ownPath('g') } } }; }), base, 'a field the check does not read asks nothing');
   // The assignment's column, as the picker's request names it.
-  assert.equal(page.assignmentColumn(skilledConfig((c) => { c.work = { fields: { assignment: { path: ownPath('new_assignedtechnician') } } }; })), 'new_assignedtechnician');
+  assert.equal(page.assignmentColumn(skilledConfig((c) => { c.work = { fields: { assignment: { path: ownPath('fsdemo_assignedtechnician') } } }; })), 'fsdemo_assignedtechnician');
   assert.equal(page.assignmentColumn(FIXED), '');
 });
 
 test('Preferences: the check’s answer, the section’s state and the step’s state', () => {
   const result = { meanings: [{ meaning: 'preferred', preferences: [0, 1], state: 'named', count: 2, names: [{ id: 'a', name: 'Ana', preferences: [0] }, { id: 'c', name: 'Chloe', preferences: [1] }] }, { meaning: 'excluded', preferences: [2], state: 'nothingNamed', count: 0, names: [] }], leftOut: [3], outside: 1 };
   const sample = { record: { id: 'w', name: 'WO-1001' }, found: [{ id: 'w', name: 'WO-1001' }], values: [], preferences: [{ preference: 0, meaning: 'preferred', names: [{ id: 'a', name: 'Ana' }], more: 2, outside: 1 }, { preference: 3, names: [] }], preferenceResult: result };
-  const base = { status: { toSet: 1, toFix: 0, canActivate: false }, setupProblems: [{ code: 'preference_meaning_not_set', place: '/work/preferences/3/meaning', kind: 'toSet', sentence: 'x' }], warnings: [], recordProblems: [], defaultsUsed: [], samples: { work: sample }, preferences: { preferences: [{ preference: 0, finished: true }, { preference: 1, finished: true }, { preference: 2, finished: true, table: 'new_customerblock', tableName: 'Customer blocked technicians' }, { preference: 3, finished: false }] } };
+  const base = { status: { toSet: 1, toFix: 0, canActivate: false }, setupProblems: [{ code: 'preference_meaning_not_set', place: '/work/preferences/3/meaning', kind: 'toSet', sentence: 'x' }], warnings: [], recordProblems: [], defaultsUsed: [], samples: { work: sample }, preferences: { preferences: [{ preference: 0, finished: true }, { preference: 1, finished: true }, { preference: 2, finished: true, table: 'fsdemo_customerblock', tableName: 'Customer blocked technicians' }, { preference: 3, finished: false }] } };
   const answer = page.preferencesAnswerOf(base);
   eq([answer.preferences.length, answer.each.length, answer.each[0].more, answer.result.meanings.map((one) => one.state), answer.result.outside, answer.result.leftOut], [4, 2, 2, ['named', 'nothingNamed'], 1, [3]]);
   // An answer that lacks what the section draws is a failed check, never a pass; the section reads the sample only.
@@ -3520,11 +3520,11 @@ test('Preferences: every code is worded from its code and parameters, in every l
   const says = (one, words = w) => page.preferenceProblemText(one, REVIEW_NAMES, words, 'en-GB');
   assert.equal(says(problem('preference_lookup_not_set', '/work/preferences/0/lookup', [{ name: 'preference', value: '0' }])), 'Pick the lookup that names the technician.');
   assert.equal(says(problem('preference_meaning_not_set', '/work/preferences/0/meaning', [{ name: 'preference', value: '0' }])), 'Pick what it means for the work order.');
-  assert.equal(says(problem('preference_is_assignment', '/work/preferences/1/lookup', [{ name: 'column', value: 'new_assignedtechnician' }, { name: 'columnName', value: 'Assigned technician' }, { name: 'preference', value: '1' }], 'toFix')), 'The column Assigned technician is the assignment, so a preference can’t use it. Pick another lookup.');
-  assert.equal(says(problem('lookup_wrong_table', '/work/preferences/0/lookup', [{ name: 'column', value: 'new_contact' }, { name: 'columnName', value: 'Contact' }, { name: 'resourceTable', value: 'new_technician' }], 'toFix')), 'Contact doesn’t point to the resource table. Pick a lookup to it.');
-  assert.equal(says(problem('column_not_found', '/work/preferences/0/lookup', [{ name: 'column', value: 'new_usualtechnician' }, { name: 'tableName', value: 'Equipment' }], 'toFix')), 'new_usualtechnician no longer exists on Equipment. Pick another column.');
+  assert.equal(says(problem('preference_is_assignment', '/work/preferences/1/lookup', [{ name: 'column', value: 'fsdemo_assignedtechnician' }, { name: 'columnName', value: 'Assigned technician' }, { name: 'preference', value: '1' }], 'toFix')), 'The column Assigned technician is the assignment, so a preference can’t use it. Pick another lookup.');
+  assert.equal(says(problem('lookup_wrong_table', '/work/preferences/0/lookup', [{ name: 'column', value: 'new_contact' }, { name: 'columnName', value: 'Contact' }, { name: 'resourceTable', value: 'fsdemo_technician' }], 'toFix')), 'Contact doesn’t point to the resource table. Pick a lookup to it.');
+  assert.equal(says(problem('column_not_found', '/work/preferences/0/lookup', [{ name: 'column', value: 'fsdemo_usualtechnician' }, { name: 'tableName', value: 'Equipment' }], 'toFix')), 'fsdemo_usualtechnician no longer exists on Equipment. Pick another column.');
   assert.equal(says(problem('step_not_a_lookup', '/work/preferences/0/lookup', [{ name: 'columnName', value: 'Notes' }, { name: 'tableName', value: 'Equipment' }], 'toFix')), 'Notes on Equipment isn’t a lookup, so no record is reached through it. Pick another column.');
-  assert.equal(says(problem('related_table_not_found', '/work/preferences/2/lookup', [{ name: 'table', value: 'new_customerblock' }], 'toFix')), 'The table new_customerblock no longer exists. Pick the lookup again.');
+  assert.equal(says(problem('related_table_not_found', '/work/preferences/2/lookup', [{ name: 'table', value: 'fsdemo_customerblock' }], 'toFix')), 'The table fsdemo_customerblock no longer exists. Pick the lookup again.');
   assert.equal(says(problem('related_table_not_linked', '/work/preferences/2/lookup', [{ name: 'tableName', value: 'Customer blocked technicians' }, { name: 'ownerName', value: 'Customer' }], 'toFix')), 'Customer blocked technicians is no longer linked to Customer. Pick the lookup again.');
   assert.equal(says(problem('lookup_several_tables', '/work/preferences/0/lookup', [], 'toFix')), 'A lookup that can point to several tables can’t be used.');
   // Which rows count reads as a filter does.
@@ -3556,13 +3556,13 @@ test('Preferences: every code is worded from its code and parameters, in every l
   assert.equal(page.setupProblemText(problem('preference_meaning_not_set', '/work/preferences/0/meaning'), REVIEW_NAMES, w, 'en-GB'), 'Pick what it means for the work order.');
 
   // The picker: the server lists only lookups to the resource table; the page words each refusal by its code.
-  const WORK = { logicalName: 'new_workorder', displayName: 'Work order', displayCollectionName: 'Work orders', columns: [{ logicalName: 'new_assignedtechnician', displayName: 'Assigned technician', type: 'lookup', target: 'new_technician', refused: 'The server’s.', refusedCode: 'preference_is_assignment' }, { logicalName: 'ownerid', displayName: 'Owner', type: 'lookup', refused: 'The server’s.', refusedCode: 'lookup_several_tables' }, { logicalName: 'new_backup', displayName: 'Backup technician', type: 'lookup', target: 'new_technician' }], relationships: [{ kind: 'lookup', table: 'new_technician', lookup: 'new_assignedtechnician', displayName: 'Assigned technician', refused: 'The server’s.', refusedCode: 'preference_is_assignment' }, { kind: 'lookup', table: 'new_customer', lookup: 'new_customer', displayName: 'Customer' }, { kind: 'rows', table: 'new_woskill', lookup: 'new_workorder', displayName: 'Work order skills', refused: 'The server’s.', refusedCode: 'preference_table_no_lookup' }, { kind: 'rows', table: 'new_visit', lookup: 'new_workorder', displayName: 'Visits' }] };
-  const CUSTOMER = { logicalName: 'new_customer', displayName: 'Customer', displayCollectionName: 'Customers', columns: [], relationships: [{ kind: 'lookup', table: 'new_account', lookup: 'new_account', displayName: 'Account' }, { kind: 'rows', table: 'new_customerblock', lookup: 'new_customer', displayName: 'Customer blocked technicians' }, { kind: 'rows', table: 'new_workorder', lookup: 'new_customer', displayName: 'Work orders' }, { kind: 'rows', table: 'new_deep', lookup: 'new_customer', displayName: 'Deep rows', refused: 'The server’s.', refusedCode: 'path_too_deep' }] };
-  const BLOCK = { logicalName: 'new_customerblock', displayName: 'Customer blocked technician', displayCollectionName: 'Customer blocked technicians', columns: [{ logicalName: 'new_technician', displayName: 'Technician', type: 'lookup', target: 'new_technician' }], relationships: [{ kind: 'lookup', table: 'new_customer', lookup: 'new_customer', displayName: 'Customer' }, { kind: 'lookup', table: 'new_technician', lookup: 'new_technician', displayName: 'Technician' }, { kind: 'rows', table: 'new_note', lookup: 'new_block', displayName: 'Notes' }] };
-  const tables = { new_workorder: readDone(WORK), new_customer: readDone(CUSTOMER), new_customerblock: readDone(BLOCK) };
-  const fit = { field: 'lookup', accepts: ['record'], columnTypes: ['record'], written: false, resourceTable: 'new_technician', taken: '', takenBy: '', preference: true };
-  const of = { optional: false, noneSub: '', fixed: false, fieldLabel: 'Technician lookup', value: { path: blockPath('new_technician') }, keepCase: false };
-  const level = (trail) => plain(page.levelOf('new_workorder', trail, tables, fit, of, tableName, w)).map((group) => [group.key, group.options.map((one) => [one.label, one.kind, one.disabled, one.reason])]);
+  const WORK = { logicalName: 'fsdemo_workorder', displayName: 'Work order', displayCollectionName: 'Work orders', columns: [{ logicalName: 'fsdemo_assignedtechnician', displayName: 'Assigned technician', type: 'lookup', target: 'fsdemo_technician', refused: 'The server’s.', refusedCode: 'preference_is_assignment' }, { logicalName: 'ownerid', displayName: 'Owner', type: 'lookup', refused: 'The server’s.', refusedCode: 'lookup_several_tables' }, { logicalName: 'new_backup', displayName: 'Backup technician', type: 'lookup', target: 'fsdemo_technician' }], relationships: [{ kind: 'lookup', table: 'fsdemo_technician', lookup: 'fsdemo_assignedtechnician', displayName: 'Assigned technician', refused: 'The server’s.', refusedCode: 'preference_is_assignment' }, { kind: 'lookup', table: 'fsdemo_customer', lookup: 'fsdemo_customer', displayName: 'Customer' }, { kind: 'rows', table: 'fsdemo_woskill', lookup: 'fsdemo_workorder', displayName: 'Work order skills', refused: 'The server’s.', refusedCode: 'preference_table_no_lookup' }, { kind: 'rows', table: 'new_visit', lookup: 'fsdemo_workorder', displayName: 'Visits' }] };
+  const CUSTOMER = { logicalName: 'fsdemo_customer', displayName: 'Customer', displayCollectionName: 'Customers', columns: [], relationships: [{ kind: 'lookup', table: 'fsdemo_account', lookup: 'fsdemo_account', displayName: 'Account' }, { kind: 'rows', table: 'fsdemo_customerblock', lookup: 'fsdemo_customer', displayName: 'Customer blocked technicians' }, { kind: 'rows', table: 'fsdemo_workorder', lookup: 'fsdemo_customer', displayName: 'Work orders' }, { kind: 'rows', table: 'new_deep', lookup: 'fsdemo_customer', displayName: 'Deep rows', refused: 'The server’s.', refusedCode: 'path_too_deep' }] };
+  const BLOCK = { logicalName: 'fsdemo_customerblock', displayName: 'Customer blocked technician', displayCollectionName: 'Customer blocked technicians', columns: [{ logicalName: 'fsdemo_technician', displayName: 'Technician', type: 'lookup', target: 'fsdemo_technician' }], relationships: [{ kind: 'lookup', table: 'fsdemo_customer', lookup: 'fsdemo_customer', displayName: 'Customer' }, { kind: 'lookup', table: 'fsdemo_technician', lookup: 'fsdemo_technician', displayName: 'Technician' }, { kind: 'rows', table: 'new_note', lookup: 'new_block', displayName: 'Notes' }] };
+  const tables = { fsdemo_workorder: readDone(WORK), fsdemo_customer: readDone(CUSTOMER), fsdemo_customerblock: readDone(BLOCK) };
+  const fit = { field: 'lookup', accepts: ['record'], columnTypes: ['record'], written: false, resourceTable: 'fsdemo_technician', taken: '', takenBy: '', preference: true };
+  const of = { optional: false, noneSub: '', fixed: false, fieldLabel: 'Technician lookup', value: { path: blockPath('fsdemo_technician') }, keepCase: false };
+  const level = (trail) => plain(page.levelOf('fsdemo_workorder', trail, tables, fit, of, tableName, w)).map((group) => [group.key, group.options.map((one) => [one.label, one.kind, one.disabled, one.reason])]);
   // The work order: a lookup that can be picked; the related tables, the one with no lookup refused; the related records, the assignment refused; the refused lookups last. No "Not used", no fixed value.
   eq(level([]), [
     ['on', [['Backup technician', 'column', false, '']]],
@@ -3571,11 +3571,11 @@ test('Preferences: every code is worded from its code and parameters, in every l
     ['cant', [['Assigned technician', 'column', true, 'It is the assignment, so a preference can’t use it.'], ['Owner', 'column', true, 'A lookup that can point to several tables can’t be used.']]],
   ]);
   // A related record: no way back to the work table's own rows; a table past the third step refused with the depth sentence.
-  eq(level(['new_customer']), [['on', []], ['rows', [['Customer blocked technicians', 'step', false, ''], ['Deep rows', 'step', true, 'Its columns are more than 3 steps from the work order.']]], ['related', [['Account', 'step', false, '']]]]);
+  eq(level(['fsdemo_customer']), [['on', []], ['rows', [['Customer blocked technicians', 'step', false, ''], ['Deep rows', 'step', true, 'Its columns are more than 3 steps from the work order.']]], ['related', [['Account', 'step', false, '']]]]);
   // Inside a related table's rows: the lookups on each row, and no further related table; the customer, already on the way, is no step.
-  eq(level(['new_customer', BLOCKS]), [['on', [['Technician', 'column', false, '']]], ['related', [['Technician', 'step', false, '']]]]);
-  const inside = plain(page.levelOf('new_workorder', ['new_customer', BLOCKS], tables, fit, of, tableName, w));
-  eq([inside[0].heading, inside[0].options[0].picked], ['On each ' + tableName('new_customerblock').toLowerCase() + ' row', true]);
+  eq(level(['fsdemo_customer', BLOCKS]), [['on', [['Technician', 'column', false, '']]], ['related', [['Technician', 'step', false, '']]]]);
+  const inside = plain(page.levelOf('fsdemo_workorder', ['fsdemo_customer', BLOCKS], tables, fit, of, tableName, w));
+  eq([inside[0].heading, inside[0].options[0].picked], ['On each ' + tableName('fsdemo_customerblock').toLowerCase() + ' row', true]);
   // A refusal the page has no words for shows the server's.
   assert.equal(page.preferenceRefusal('something_new', 'The server’s.', 'work order', w), 'The server’s.');
 
@@ -3606,9 +3606,9 @@ test('Preferences: every code is worded from its code and parameters, in every l
 });
 
 // ------------------------------------------------------------ Territories on both table steps (slice S10b)
-const TERRITORY_ROWS = { steps: [{ rows: { table: 'new_technicianterritory', lookup: 'new_technician' } }], column: 'new_territory' };
-const TERRITORY_AREAS = { steps: [], column: 'new_areas' };
-const TERRITORY_STATE = { steps: [{ lookup: 'new_servicelocation' }], column: 'new_state' };
+const TERRITORY_ROWS = { steps: [{ rows: { table: 'fsdemo_technicianterritory', lookup: 'fsdemo_technician' } }], column: 'fsdemo_territory' };
+const TERRITORY_AREAS = { steps: [], column: 'fsdemo_areas' };
+const TERRITORY_STATE = { steps: [{ lookup: 'fsdemo_servicelocation' }], column: 'fsdemo_state' };
 
 test('territories: the cards, the two choices, and what a change resets', () => {
   const eq = (found, expected, message) => assert.deepEqual(plain(found), expected, message);
@@ -3630,11 +3630,11 @@ test('territories: the cards, the two choices, and what a change resets', () => 
   page.setTerritoryModifiers(config, 0, []);
   eq(config.resources.territories[0], { territory: { path: TERRITORY_ROWS } }, 'no empty list of modifiers is held');
   // Which rows count: kept for a value on the same related table, reset for another table or a value on no rows, and never held for a value on no rows.
-  eq(page.territoryRows(config.resources.territories[0]), ['~new_technicianterritory.new_technician']);
+  eq(page.territoryRows(config.resources.territories[0]), ['~fsdemo_technicianterritory.fsdemo_technician']);
   page.setTerritoryFilter(config, 0, { use: 'matching', items: [] });
-  page.pickTerritoryColumn(config, 0, { ...TERRITORY_ROWS, column: 'new_name' });
+  page.pickTerritoryColumn(config, 0, { ...TERRITORY_ROWS, column: 'fsdemo_name' });
   eq(config.resources.territories[0].filter, { use: 'matching', items: [] });
-  page.pickTerritoryColumn(config, 0, { steps: [{ rows: { table: 'new_other', lookup: 'new_technician' } }], column: 'new_name' });
+  page.pickTerritoryColumn(config, 0, { steps: [{ rows: { table: 'new_other', lookup: 'fsdemo_technician' } }], column: 'fsdemo_name' });
   assert.equal(config.resources.territories[0].filter, undefined);
   page.setTerritoryFilter(config, 0, { use: 'matching', items: [] });
   page.pickTerritoryColumn(config, 0, TERRITORY_AREAS);
@@ -3700,7 +3700,7 @@ test('territories: the cards, the two choices, and what a change resets', () => 
   // What a check reads: the resources' cards are held against the work item's territory, so their key carries it; the work's key does not carry the cards.
   const a = { ...FIXED, resources: { territories: [{ meaning: 'worksIn', territory: { path: TERRITORY_AREAS } }] }, work: { territory: { path: TERRITORY_STATE } } };
   const b = plain(a);
-  b.work.territory = { path: { steps: [], column: 'new_territory' } };
+  b.work.territory = { path: { steps: [], column: 'fsdemo_territory' } };
   assert.notEqual(page.territoriesKey(a, 'resources'), page.territoriesKey(b, 'resources'));
   const c = plain(a);
   c.resources.territories.push({});
@@ -3807,7 +3807,7 @@ test('territories: where a place leads, the words of each code in every language
   assert.equal(says(problem('territory_meaning_not_set', '/resources/territories/0/meaning')), 'Pick what the territory means.');
   assert.equal(says(problem('no_works_in_not_stated', '/resources/noWorksIn')), 'Pick what a technician with no Works in territory does.');
   assert.equal(says(problem('no_territory_not_stated', '/work/noTerritory')), 'Pick what happens to a work order with no territory.');
-  const column = [{ name: 'column', value: 'new_territory' }, { name: 'columnName', value: 'Territory' }];
+  const column = [{ name: 'column', value: 'fsdemo_territory' }, { name: 'columnName', value: 'Territory' }];
   assert.equal(says(problem('territory_lookup_modifiers', '/work/territory/modifiers', column, 'toFix')), 'The column Territory is a lookup, which is read as it is. Remove the modifiers.');
   assert.equal(says(problem('territory_lookup_is_owner', '/resources/territories/0/territory/path', column, 'toFix')), 'The column Territory ties each row to the record it belongs to, so it is no territory. Pick another column.');
   assert.equal(says(problem('territory_lookup_to_resource_table', '/work/territory/path', [], 'toFix')), 'The server’s sentence.', 'a sentence is not half filled');
@@ -3824,7 +3824,7 @@ test('territories: where a place leads, the words of each code in every language
   assert.equal(says(problem('column_not_found', '/resources/territories/0/territory/path', [{ name: 'column', value: 'new_x' }, { name: 'tableName', value: 'Technician' }], 'toFix')), page.fieldProblemText(problem('column_not_found', '/resources/territories/0/territory/path', [{ name: 'column', value: 'new_x' }, { name: 'tableName', value: 'Technician' }], 'toFix'), w.trSource, w));
   const line = problem('line_not_finished', '/resources/territories/0/filter/items/0', [], 'toSet');
   assert.equal(says(line), page.filterProblemText(line, w, 'en-GB'));
-  const gone = says(problem('related_table_not_linked', '/resources/territories/0/territory/path', [{ name: 'tableName', value: 'Technician territories' }, { name: 'ownerName', value: 'Technician' }, { name: 'column', value: 'new_technician' }], 'toFix'));
+  const gone = says(problem('related_table_not_linked', '/resources/territories/0/territory/path', [{ name: 'tableName', value: 'Technician territories' }, { name: 'ownerName', value: 'Technician' }, { name: 'column', value: 'fsdemo_technician' }], 'toFix'));
   assert.ok(gone !== 'The server’s sentence.' && !/\{\w+\}/.test(gone), gone);
   // Every code the sections give has words, in every language, with the values it names.
   for (const code of Object.keys(page.TERRITORY_WORDS)) assert.ok(page.territoryCodeKnown(code), code);
@@ -3847,23 +3847,29 @@ test('territories: where a place leads, the words of each code in every language
 
   // The picker: the server's own description of the resource table for a card (the contract's case file).
   const TECHNICIAN_TABLE = caseOf('describe-result', 'table-territory-picker').table;
-  const tables = { new_technician: readDone(TECHNICIAN_TABLE) };
+  const tables = { fsdemo_technician: readDone(TECHNICIAN_TABLE) };
   const support = SETUP_MODES.filter((one) => one.mode === 'dateRange')[0].territory;
-  const fit = (rows, info) => ({ field: 'territory', accepts: info.accepts, columnTypes: info.columnTypes, written: false, resourceTable: 'new_technician', taken: '', takenBy: '', territory: { rows } });
+  const fit = (rows, info) => ({ field: 'territory', accepts: info.accepts, columnTypes: info.columnTypes, written: false, resourceTable: 'fsdemo_technician', taken: '', takenBy: '', territory: { rows } });
   const of = { optional: false, noneSub: '', fixed: false, fieldLabel: 'Territory is read from', value: null, keepCase: false };
-  const level = (rows, info, picker = of) => plain(page.levelOf('new_technician', [], tables, fit(rows, info), picker, tableName, w));
+  const level = (rows, info, picker = of) => plain(page.levelOf('fsdemo_technician', [], tables, fit(rows, info), picker, tableName, w));
   const card = level(true, support.card);
-  eq(card.map((group) => group.key), ['on', 'rows', 'related']);
+  // The technician has no lookup of its own, so its card offers no related step.
+  eq(card.map((group) => group.key), ['on', 'rows']);
   const rowsGroup = card.filter((group) => group.key === 'rows')[0].options.map((one) => [one.label, one.disabled, one.reason]);
   assert.ok(rowsGroup.some((one) => one[0] === 'Technician territories' && one[1] === false), 'the rows of a related table are a step');
   eq(rowsGroup[rowsGroup.length - 1], ['Work orders', true, 'The work table holds work, not the territories of a resource.']);
   const columns = card.filter((group) => group.key === 'on')[0].options;
-  assert.ok(columns.some((one) => one.column === 'new_worker' && one.kind === 'column' && !one.disabled), 'a lookup is a choice: a territory can be a record');
-  assert.ok(columns.some((one) => one.column === 'new_areas'), 'a text column is a choice');
+  // A lookup to a table outside the setup is a choice, a territory can be a record: the work order's Requested by, a contact.
+  const WORK_ORDER_TABLE = caseOf('describe-result', 'table-territory-picker-work-order').table;
+  const workOrderLevel = plain(page.levelOf('fsdemo_workorder', [], { fsdemo_workorder: readDone(WORK_ORDER_TABLE) }, fit(false, support.work), { ...of, optional: true, noneSub: 'No territory is read.' }, tableName, w));
+  eq(workOrderLevel.map((group) => group.key), ['top', 'on', 'related', 'cant']);
+  const workOrderColumns = workOrderLevel.filter((group) => group.key === 'on')[0].options;
+  assert.ok(workOrderColumns.some((one) => one.column === 'fsdemo_requestedby' && one.kind === 'column' && !one.disabled), 'a lookup is a choice: a territory can be a record');
+  assert.ok(columns.some((one) => one.column === 'fsdemo_areas'), 'a text column is a choice');
   // No "Not used" and no fixed value on a card; the work item's territory offers "Not used" and no rows.
   eq(card.filter((group) => group.key === 'top'), []);
   const workLevel = level(false, support.work, { ...of, optional: true, noneSub: 'No territory is read.' });
-  eq(workLevel.map((group) => group.key), ['top', 'on', 'related']);
+  eq(workLevel.map((group) => group.key), ['top', 'on']);
   eq(workLevel[0].options.map((one) => [one.kind, one.sub, one.picked]), [['notUsed', 'No territory is read.', true]]);
   // Each refusal by its code; a code the page has no words for shows the server's reason.
   const refusedColumn = (code) => page.columnFit({ logicalName: 'x', displayName: 'X', type: 'choices', refused: 'The server’s.', refusedCode: code }, fit(false, support.work), true, tableName, w);
@@ -3915,7 +3921,7 @@ test('territories: where a place leads, the words of each code in every language
 test('Review: the columns of All records follow the mode and travel, and a cell says the value or what is wrong', () => {
   const eq = (found, expected, message) => assert.deepEqual(plain(found), expected, message);
   const col = (column) => ({ path: { steps: [], column } });
-  const draft = (mode, travel, more = {}) => ({ schemaVersion: 1, resourceTable: 'new_technician', workTable: 'new_workorder', mode, travel: { on: travel }, ...more });
+  const draft = (mode, travel, more = {}) => ({ schemaVersion: 1, resourceTable: 'fsdemo_technician', workTable: 'fsdemo_workorder', mode, travel: { on: travel }, ...more });
   const none = { skills: false, preferences: false, territories: false, territory: false };
   const all = { skills: true, preferences: true, territories: true, territory: true };
   // The three modes' fields as the server answers them (AdapterModes.Mode in AdapterDescribePlugin.cs): what uses each, and when it shows.
@@ -3965,8 +3971,8 @@ test('Review: the columns of All records follow the mode and travel, and a cell 
   assert.notEqual(broken([]), null);
 
   // Fixed date with travel: the cells of one work item, as the record dialog words each value.
-  const fixedWork = { label: col('new_name'), assignment: col('new_assignedtechnician'), start: col('new_scheduledstart'), end: col('new_scheduledend'), latitude: col('new_latitude'), longitude: col('new_longitude') };
-  const fixed = draft('fixedDate', true, { resources: { endLocation: 'sameAsStart', fields: { name: col('new_name'), startLatitude: col('new_homelatitude'), startLongitude: col('new_homelongitude') } }, work: { fields: fixedWork } });
+  const fixedWork = { label: col('fsdemo_name'), assignment: col('fsdemo_assignedtechnician'), start: col('fsdemo_scheduledstart'), end: col('fsdemo_scheduledend'), latitude: col('fsdemo_latitude'), longitude: col('fsdemo_longitude') };
+  const fixed = draft('fixedDate', true, { resources: { endLocation: 'sameAsStart', fields: { name: col('fsdemo_name'), startLatitude: col('fsdemo_homelatitude'), startLongitude: col('fsdemo_homelongitude') } }, work: { fields: fixedWork } });
   const cell = (column, record, config = fixed, side = 'work', words = w) => page.lineCell(column, side, record, config, MODES, 'en-GB', words, REVIEW_NAMES);
   // The sentence breaks at one place, before the end: each moment stays whole and the word between them stays with the start.
   eq(cell('when', lines[0]), { tone: 'value', text: '21 Oct 2026, 09:00 to 21 Oct 2026, 10:00' });
@@ -3976,7 +3982,7 @@ test('Review: the columns of All records follow the mode and travel, and a cell 
   eq(cell('coordinates', lines[0]), { tone: 'value', text: '52.487, 13.425' });
   // Pinned is optional and this draft does not set it: Not used. Once set: Yes or No in the page's words, Empty when the column is empty.
   eq(cell('pinned', lines[0]), { tone: 'soft', text: 'Not used' });
-  const pinned = draft('fixedDate', true, { work: { fields: { ...fixedWork, pinned: col('new_pinned') } } });
+  const pinned = draft('fixedDate', true, { work: { fields: { ...fixedWork, pinned: col('fsdemo_pinned') } } });
   eq([cell('pinned', lines[0], pinned), cell('pinned', lines[1], pinned)], [{ tone: 'value', text: 'Yes' }, { tone: 'soft', text: 'Empty' }]);
   assert.equal(cell('pinned', lines[0], pinned, 'work', page.WORDS.de).text, page.WORDS.de.yes);
   // A start that is empty is the record's problem: When says so and shows no half of a time. No one assigned: Empty.
@@ -3984,7 +3990,7 @@ test('Review: the columns of All records follow the mode and travel, and a cell 
   eq(cell('assignedNow', lines[1]), { tone: 'soft', text: 'Empty' });
   // None: the server answers a work item with no Start and no End as ready, its two values empty with no problem (it is
   // unscheduled). When then says Empty softly, with no warning mark: the page holds no rule of its own, it words the answer.
-  const noneWork = draft('none', false, { work: { fields: { label: col('new_name'), assignment: col('new_assignedtechnician'), start: col('new_scheduledstart'), end: col('new_scheduledend') } } });
+  const noneWork = draft('none', false, { work: { fields: { label: col('fsdemo_name'), assignment: col('fsdemo_assignedtechnician'), start: col('fsdemo_scheduledstart'), end: col('fsdemo_scheduledend') } } });
   const emptyValue = (key) => ({ place: '/work/fields/' + key, final: { text: 'Empty' } });
   const noTime = { ...lines[1], status: 'ready', causes: [], values: [emptyValue('assignment'), emptyValue('start'), emptyValue('end')] };
   eq(cell('when', noTime, noneWork), { tone: 'soft', text: 'Empty' });
@@ -4011,7 +4017,7 @@ test('Review: the columns of All records follow the mode and travel, and a cell 
   eq([cell('startLocation', chloe, otherEnd, 'resources'), cell('endLocation', chloe, otherEnd, 'resources')], [{ tone: 'problem', text: 'Empty' }, { tone: 'problem', text: 'Empty' }], 'the same word for both coordinates is said once');
 
   // Date range: the length, and the time window's two ends as the record dialog words them, one to a line.
-  const range = draft('dateRange', false, { work: { fields: { label: col('new_name'), duration: col('d'), windowStart: col('s'), windowEnd: { ...col('e'), endDateIncluded: true } } } });
+  const range = draft('dateRange', false, { work: { fields: { label: col('fsdemo_name'), duration: col('d'), windowStart: col('s'), windowEnd: { ...col('e'), endDateIncluded: true } } } });
   const job = { id: 'w', name: 'WO-1', status: 'ready', causes: [], values: [{ place: '/work/fields/duration', final: { type: 'duration', text: '1 h 30 min' } }, { place: '/work/fields/windowStart', final: { type: 'dateTime', text: '2026-11-18T09:00' } }, { place: '/work/fields/windowEnd', final: { type: 'date', text: '2026-11-20' } }] };
   eq(cell('duration', job, range), { tone: 'value', text: '1 h 30 min' });
   eq(cell('timeWindow', job, range), { tone: 'value', text: '18 Nov 2026, 09:00', second: '20 Nov 2026, whole day' });
@@ -4093,34 +4099,34 @@ test('Fields: the travel field takes a direct writable multiline column of the l
   eq(page.fieldsShown('work', config(true, {}), modes).map((one) => one.field + (one.required ? '*' : '')), ['label*', 'travel*']);
   eq(page.fieldsShown('work', config(false, {}), modes).map((one) => one.field), ['label']);
   // The columns other fields of the table use directly, each with that field's label; a related column is no clash.
-  const used = page.columnsUsed(config(true, { label: { path: { steps: [], column: 'new_notes' } }, latitude: { path: { steps: [{ lookup: 'new_servicelocation' }], column: 'new_travel' } }, travel: { path: { steps: [], column: 'new_travel' } } }), 'work', 'travel', (field) => w['f_' + field]);
-  eq(used, { new_notes: w.f_label });
-  const fit = { field: 'travel', accepts: ['text'], columnTypes: ['text'], written: true, resourceTable: 'new_technician', taken: '', takenBy: '', multiline: true, minLength: { least: 2000, reason: page.tooShortText(2000, w, 'en-GB') }, usedBy: used };
+  const used = page.columnsUsed(config(true, { label: { path: { steps: [], column: 'fsdemo_notes' } }, latitude: { path: { steps: [{ lookup: 'fsdemo_servicelocation' }], column: 'fsdemo_travel' } }, travel: { path: { steps: [], column: 'fsdemo_travel' } } }), 'work', 'travel', (field) => w['f_' + field]);
+  eq(used, { fsdemo_notes: w.f_label });
+  const fit = { field: 'travel', accepts: ['text'], columnTypes: ['text'], written: true, resourceTable: 'fsdemo_technician', taken: '', takenBy: '', multiline: true, minLength: { least: 2000, reason: page.tooShortText(2000, w, 'en-GB') }, usedBy: used };
   const column = (name, more) => ({ logicalName: name, displayName: name, type: 'text', validForUpdate: true, ...more });
   const fits = (one, direct = true) => plain(page.columnFit(one, fit, direct, tableName, w));
   // Offered: a direct, writable multiline column of 2,000 characters or more.
-  eq(fits(column('new_travel', { multiline: true, maxLength: 2000 })), { disabled: false, reason: '' });
+  eq(fits(column('fsdemo_travel', { multiline: true, maxLength: 2000 })), { disabled: false, reason: '' });
   eq(fits(column('new_log', { multiline: true, maxLength: 1048576 })), { disabled: false, reason: '' });
   // Not offered: a single-line text column, a related record's column, another type.
-  assert.equal(page.columnFit(column('new_name', { maxLength: 4000 }), fit, true, tableName, w), null);
-  assert.equal(page.columnFit(column('new_travel', { multiline: true, maxLength: 2000 }), fit, false, tableName, w), null);
+  assert.equal(page.columnFit(column('fsdemo_name', { maxLength: 4000 }), fit, true, tableName, w), null);
+  assert.equal(page.columnFit(column('fsdemo_travel', { multiline: true, maxLength: 2000 }), fit, false, tableName, w), null);
   assert.equal(page.columnFit(column('new_count', { type: 'wholeNumber' }), fit, true, tableName, w), null);
   // Shown disabled with its reason: too short, read-only, used by another field.
   eq(fits(column('new_short', { multiline: true, maxLength: 1999 })), { disabled: true, reason: 'Pick a column that holds at least 2,000 characters.' });
   eq(fits(column('new_locked', { multiline: true, maxLength: 4000, validForUpdate: false })), { disabled: true, reason: w.readOnlyColumn });
-  eq(fits(column('new_notes', { multiline: true, maxLength: 4000 })), { disabled: true, reason: 'Already used for ' + w.f_label + '.' });
+  eq(fits(column('fsdemo_notes', { multiline: true, maxLength: 4000 })), { disabled: true, reason: 'Already used for ' + w.f_label + '.' });
   assert.equal(page.tooShortText(2000, page.WORDS.de, 'de-DE'), 'Wählen Sie eine Spalte mit mindestens 2.000 Zeichen.');
   // The server's codes for the field, in the page's words and every language: too short, not multiline, the same column as another field.
   const problem = (code, parameters) => ({ code, place: '/work/fields/travel/path', kind: 'toFix', sentence: 'The server’s English sentence.', parameters: Object.entries(parameters).map(([name, value]) => ({ name, value })) });
-  assert.equal(page.fieldProblemText(problem('column_too_short', { field: 'travel', column: 'new_notes', columnName: 'Notes', maxLength: '1999', minLength: '2000' }), w.f_travel, w, 'en-GB'), 'Pick a column that holds at least 2,000 characters.');
-  assert.equal(page.fieldProblemText(problem('column_not_multiline', { field: 'travel', column: 'new_estimatedtime', columnName: 'Estimated time' }), w.f_travel, w), 'Estimated time isn’t a multiline text column. Pick a multiline text column.');
-  assert.equal(page.fieldProblemText(problem('same_column_twice', { column: 'new_name', other: 'label' }), w.f_travel, w), 'Already used for ' + w.f_label + '.');
+  assert.equal(page.fieldProblemText(problem('column_too_short', { field: 'travel', column: 'fsdemo_notes', columnName: 'Notes', maxLength: '1999', minLength: '2000' }), w.f_travel, w, 'en-GB'), 'Pick a column that holds at least 2,000 characters.');
+  assert.equal(page.fieldProblemText(problem('column_not_multiline', { field: 'travel', column: 'fsdemo_estimatedtime', columnName: 'Estimated time' }), w.f_travel, w), 'Estimated time isn’t a multiline text column. Pick a multiline text column.');
+  assert.equal(page.fieldProblemText(problem('same_column_twice', { column: 'fsdemo_name', other: 'label' }), w.f_travel, w), 'Already used for ' + w.f_label + '.');
   assert.equal(page.fieldProblemText(problem('same_column_twice', { column: 'new_x', other: 'start' }), 'End', w), w.sameColumnTwice);
   for (const [language, words] of Object.entries(page.WORDS)) {
     for (const key of ['f_travel', 'i_travel', 'p_travel', 'tooShort', 'columnNotMultiline', 'colMemo', 'emptyTravel']) assert.ok(words[key], `${language} ${key}`);
     // A multiline text column is worded as one, not as a single line of text.
-    assert.equal(page.typeWord(column('new_notes', { multiline: true }), words), words.colMemo, language);
-    assert.equal(page.typeWord(column('new_name'), words), words.colText, language);
+    assert.equal(page.typeWord(column('fsdemo_notes', { multiline: true }), words), words.colMemo, language);
+    assert.equal(page.typeWord(column('fsdemo_name'), words), words.colText, language);
     assert.notEqual(page.fieldProblemText(problem('column_not_multiline', { columnName: 'X' }), 'T', words), 'The server’s English sentence.', language);
   }
   // Not set while travel is on: the row's own sentence.
@@ -4153,7 +4159,7 @@ test('A level read in pages: its related tables drawn as they come, each saying 
   same(page.relationOf(head, page.rowsEntry('new_bulk', 'createdby')), { kind: 'rows', table: 'new_bulk', lookup: 'createdby', displayName: '' });
   assert.equal(page.relationOf(Object.assign({}, head, { rowsApart: undefined }), page.rowsEntry('new_bulk', 'createdby')), null);
   // A filter line's level: the pages so far, each table's twice from the server, in the server's order; the group stays while its pages come.
-  const fit = { field: 'filter', accepts: [], columnTypes: [], written: false, resourceTable: 'new_technician', taken: '', takenBy: '', filter: true };
+  const fit = { field: 'filter', accepts: [], columnTypes: [], written: false, resourceTable: 'fsdemo_technician', taken: '', takenBy: '', filter: true };
   const of = { optional: false, noneSub: '', fixed: false, fieldLabel: 'Column', value: null, keepCase: false };
   const paged = Object.assign({}, head, { relationships: head.relationships.concat([{ kind: 'rows', table: 'new_b', lookup: 'createdby', displayName: 'B rows', twice: true }, { kind: 'rows', table: 'new_a', lookup: 'createdby', displayName: 'A rows' }]) });
   const level = page.levelOf('systemuser', [], { systemuser: { state: 'done', table: paged, failure: null } }, fit, of, (table) => table, w);
@@ -4166,7 +4172,7 @@ test('A level read in pages: its related tables drawn as they come, each saying 
 test('A skill part, a preference and a territory card read their related tables in pages: server order, refusals and twice as answered', () => {
   const w = page.ENGLISH;
   const of = { optional: false, noneSub: '', fixed: false, fieldLabel: 'Part', value: null, keepCase: false };
-  const base = { field: 'part', accepts: [], columnTypes: [], written: false, resourceTable: 'new_technician', taken: '', takenBy: '' };
+  const base = { field: 'part', accepts: [], columnTypes: [], written: false, resourceTable: 'fsdemo_technician', taken: '', takenBy: '' };
   const head = { logicalName: 'systemuser', displayName: 'User', displayCollectionName: 'Users', columns: [], relationships: [], rowsApart: true };
   const paged = Object.assign({}, head, { relationships: [{ kind: 'rows', table: 'new_b', lookup: 'createdby', displayName: 'B rows', twice: true, refused: 'B rows has no text or choice column.', refusedCode: 'skill_table_no_text' }, { kind: 'rows', table: 'new_a', lookup: 'createdby', displayName: 'A rows' }] });
   const rowsOf = (fit, table, trail) => page.levelOf('systemuser', trail || [], { systemuser: { state: 'done', table: table, failure: null } }, fit, of, (name) => name, w).find((group) => group.key === 'rows');
@@ -4201,7 +4207,7 @@ test('A Describe read that gets no answer ends at its timeout as a failed read, 
   page.ASK_TIMEOUT_MS[page.DESCRIBE] = 20;
   try {
     const silent = () => ({ executeAction: () => new Promise(() => undefined) });
-    const answer = await page.ask(silent, page.DESCRIBE, 'calendar', { part: 'sources', table: 'new_technician' });
+    const answer = await page.ask(silent, page.DESCRIBE, 'calendar', { part: 'sources', table: 'fsdemo_technician' });
     assert.equal(answer.ok, false);
     assert.equal(answer.result.error.code, 'timeout');
     assert.equal(page.failureOf(answer.result, 'tables', w).sentence, w.tablesUnread);
@@ -4214,20 +4220,20 @@ test('A Describe read that gets no answer ends at its timeout as a failed read, 
 });
 
 test('a rows pick says by which lookup also when its parent table was read as a level without rows', () => {
-  const rows = (lookup, twice) => ({ kind: 'rows', table: 'new_skill', lookup, displayName: 'Skills', ...(twice === undefined ? {} : { twice }) });
-  const parent = (relationships, rowsApart) => ({ logicalName: 'new_technician', displayName: 'Technician', displayCollectionName: 'Technicians', columns: [], relationships, ...(rowsApart ? { rowsApart: true } : {}) });
-  const child = (lookups) => ({ logicalName: 'new_skill', displayName: 'Skill', displayCollectionName: 'Skills', columns: [], relationships: lookups.map((lookup) => ({ kind: 'lookup', table: lookup === 'new_site' ? 'new_site' : 'new_technician', lookup, displayName: lookup })) });
+  const rows = (lookup, twice) => ({ kind: 'rows', table: 'fsdemo_skill', lookup, displayName: 'Skills', ...(twice === undefined ? {} : { twice }) });
+  const parent = (relationships, rowsApart) => ({ logicalName: 'fsdemo_technician', displayName: 'Technician', displayCollectionName: 'Technicians', columns: [], relationships, ...(rowsApart ? { rowsApart: true } : {}) });
+  const child = (lookups) => ({ logicalName: 'fsdemo_skill', displayName: 'Skill', displayCollectionName: 'Skills', columns: [], relationships: lookups.map((lookup) => ({ kind: 'lookup', table: lookup === 'fsdemo_site' ? 'fsdemo_site' : 'fsdemo_technician', lookup, displayName: lookup })) });
   // A table read whole: one entry for each lookup back to it.
-  assert.equal(page.rowsTwice(parent([rows('new_tech'), rows('new_backup')]), undefined, 'new_skill'), true);
-  assert.equal(page.rowsTwice(parent([rows('new_tech')]), child(['new_tech', 'new_backup']), 'new_skill'), false, 'a whole read is the answer');
+  assert.equal(page.rowsTwice(parent([rows('new_tech'), rows('new_backup')]), undefined, 'fsdemo_skill'), true);
+  assert.equal(page.rowsTwice(parent([rows('new_tech')]), child(['new_tech', 'new_backup']), 'fsdemo_skill'), false, 'a whole read is the answer');
   // A level read without rows, its page with this table not read: the related table's own lookups answer.
-  assert.equal(page.rowsTwice(parent([], true), child(['new_tech', 'new_backup', 'new_site']), 'new_skill'), true);
-  assert.equal(page.rowsTwice(parent([], true), child(['new_tech', 'new_site']), 'new_skill'), false);
-  assert.equal(page.rowsTwice(parent([], true), undefined, 'new_skill'), false, 'nothing read says nothing');
+  assert.equal(page.rowsTwice(parent([], true), child(['new_tech', 'new_backup', 'fsdemo_site']), 'fsdemo_skill'), true);
+  assert.equal(page.rowsTwice(parent([], true), child(['new_tech', 'fsdemo_site']), 'fsdemo_skill'), false);
+  assert.equal(page.rowsTwice(parent([], true), undefined, 'fsdemo_skill'), false, 'nothing read says nothing');
   // A level whose page with this table was read: the page's own word, or both entries.
-  assert.equal(page.rowsTwice(parent([rows('new_tech', true)], true), undefined, 'new_skill'), true);
-  assert.equal(page.rowsTwice(parent([rows('new_tech', false)], true), child(['new_tech']), 'new_skill'), false);
-  assert.equal(page.rowsTwice(parent([rows('new_tech'), rows('new_backup')], true), undefined, 'new_skill'), true);
+  assert.equal(page.rowsTwice(parent([rows('new_tech', true)], true), undefined, 'fsdemo_skill'), true);
+  assert.equal(page.rowsTwice(parent([rows('new_tech', false)], true), child(['new_tech']), 'fsdemo_skill'), false);
+  assert.equal(page.rowsTwice(parent([rows('new_tech'), rows('new_backup')], true), undefined, 'fsdemo_skill'), true);
 });
 
 test('required messages after a touch: a missing field is quiet until it is touched or its page was tried', () => {
@@ -4257,8 +4263,8 @@ test('required messages after a touch: a missing field is quiet until it is touc
 test('required messages after a touch: Connect\u2019s missing picks in the page\u2019s order, and only a missing value is held back', () => {
   // The work table is asked for once the resource table is picked: before that its box is off and says to pick that first.
   assert.deepEqual(plain(page.connectMissing({ schemaVersion: 1 })), ['resource-table', 'mode']);
-  assert.deepEqual(plain(page.connectMissing({ schemaVersion: 1, resourceTable: 'new_technician' })), ['work-table', 'mode']);
-  assert.deepEqual(plain(page.connectMissing({ schemaVersion: 1, resourceTable: 'new_technician', mode: 'none' })), ['work-table']);
+  assert.deepEqual(plain(page.connectMissing({ schemaVersion: 1, resourceTable: 'fsdemo_technician' })), ['work-table', 'mode']);
+  assert.deepEqual(plain(page.connectMissing({ schemaVersion: 1, resourceTable: 'fsdemo_technician', mode: 'none' })), ['work-table']);
   assert.deepEqual(plain(page.connectMissing(CONNECTED)), []);
   // A wrong value (toFix) shows at once, quiet or not (AGENTS.md section 0.2); a value still to set waits.
   const found = [{ kind: 'toSet', code: 'field_not_set' }, { kind: 'toFix', code: 'column_not_found' }];
@@ -4315,4 +4321,40 @@ test('Review: a required skill no resource holds is a warning that counts as att
   const filter = { text: '', status: '', cause };
   assert.deepEqual(JSON.parse(JSON.stringify(page.listRequest('work', filter, false, ''))), { on: 'work', count: page.LIST_COUNT, cause: { code: 'skill_nobody_holds', place: '/work/requiredSkills', skill: 'Meter exchange' } });
   assert.deepEqual(JSON.parse(JSON.stringify(page.listRequest('work', { ...filter, cause: { ...cause, parameters: undefined } }, false, ''))), { on: 'work', count: page.LIST_COUNT, cause: { code: 'skill_nobody_holds', place: '/work/requiredSkills' } });
+});
+
+test('a closed skill source names its columns in words once their table is read', () => {
+  // A skill read from rows of a related table: the part's column and the two dates live on that table, which the page reads for the closed card.
+  const QUALIFICATION = { logicalName: 'new_qualification', displayName: 'Technician qualification', displayCollectionName: 'Technician qualifications', columns: [col('fsdemo_activity', 'Activity', 'text'), col('fsdemo_validfrom', 'Valid from', 'date'), col('fsdemo_technician', 'Technician', 'lookup', { target: 'fsdemo_technician' })], relationships: [lookupTo('fsdemo_technician', 'fsdemo_technician', 'Technician')] };
+  const TECHNICIAN = { logicalName: 'fsdemo_technician', displayName: 'Technician', displayCollectionName: 'Technicians', columns: [col('fsdemo_name', 'Name', 'text'), col('fsdemo_trade', 'Trade', 'text')], relationships: [{ kind: 'rows', table: 'new_qualification', lookup: 'fsdemo_technician', displayName: 'Technician qualifications' }] };
+  const inRows = { path: page.pathOf(['~new_qualification.fsdemo_technician'], 'fsdemo_activity') };
+  const onRecord = { path: page.pathOf([], 'fsdemo_trade') };
+  const sources = [{ parts: [inRows] }, { parts: [onRecord, { fixed: { type: 'text', value: 'x' } }, {}] }];
+  const before = { fsdemo_technician: readDone(TECHNICIAN) };
+  const after = { ...before, new_qualification: readDone(QUALIFICATION) };
+  // The related table is asked for once, and no table once every one is read.
+  assert.deepEqual(plain(page.skillTablesWanted(sources, 'fsdemo_technician', before)), ['new_qualification']);
+  assert.deepEqual(plain(page.skillTablesWanted(sources.concat([{ parts: [inRows] }]), 'fsdemo_technician', before)), ['new_qualification']);
+  assert.deepEqual(plain(page.skillTablesWanted(sources, 'fsdemo_technician', after)), []);
+  assert.deepEqual(plain(page.skillTablesWanted(sources, 'fsdemo_technician', { ...before, new_qualification: { state: 'loading', table: null, failure: null } })), []);
+  // Until it is read the part has no name to show (null), never its logical name; then it reads by its display name.
+  assert.equal(page.skillPartName(inRows, 'fsdemo_technician', before), null);
+  assert.equal(page.skillPartName(inRows, 'fsdemo_technician', after), 'Activity');
+  assert.equal(page.skillPartName(onRecord, 'fsdemo_technician', before), 'Trade');
+  assert.equal(page.skillPartName({ fixed: { type: 'text', value: 'First aid' } }, 'fsdemo_technician', before), 'First aid');
+  assert.equal(page.skillPartName({}, 'fsdemo_technician', before), '');
+  // A column that is gone keeps its logical name, as the picker shows it deleted.
+  assert.equal(page.skillPartName({ path: page.pathOf(['~new_qualification.fsdemo_technician'], 'new_gone') }, 'fsdemo_technician', after), 'new_gone');
+});
+
+test('the Travel field shows the saved trip in words, never the stored document', () => {
+  const saved = (more) => JSON.stringify({ previousStandstill: 'd718fa4f', previousStandstillLocation: [-43.41232, 172.69444], location: [-43.40293, 172.62312], travelTimeFromPreviousStandstill: 'PT16M10S', travelDistanceMetersFromPreviousStandstill: 10924, provider: 'chronaosrm', profile: 'car', multiplier: 1, method: 'plan', calculatedAt: '2026-12-06T12:21:41Z', ...more });
+  assert.equal(page.travelSaid(saved({}), w), '16 min · 10.9 km');
+  assert.equal(page.travelSaid(saved({ travelTimeFromPreviousStandstill: 'PT1H4M40S', travelDistanceMetersFromPreviousStandstill: 62000 }), w), '1 h 5 min · 62 km');
+  assert.equal(page.travelSaid(saved({ travelTimeFromPreviousStandstill: 'PT2H', travelDistanceMetersFromPreviousStandstill: 0 }), w), '2 h · 0 km');
+  assert.equal(page.travelSaid(saved({ travelTimeFromPreviousStandstill: 'PT0S', travelDistanceMetersFromPreviousStandstill: undefined }), w), '0 min');
+  // The language's decimal mark.
+  assert.equal(page.travelSaid(saved({}), { ...w, avDecimalMark: ',' }), '16 min · 10,9 km');
+  // Text that is no travel document, a trip time that is no length of time, and a distance that is no whole number of metres from 0 are not read: null, and the cell says so.
+  for (const text of ['Call before arrival', '[1,2]', 'null', '{}', saved({ travelTimeFromPreviousStandstill: 'P1M' }), saved({ travelTimeFromPreviousStandstill: 16 }), saved({ travelDistanceMetersFromPreviousStandstill: -1 }), saved({ travelDistanceMetersFromPreviousStandstill: 10.5 }), saved({ travelDistanceMetersFromPreviousStandstill: '10924' })]) assert.equal(page.travelSaid(text, w), null, text);
 });

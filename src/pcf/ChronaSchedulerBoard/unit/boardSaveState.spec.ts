@@ -132,7 +132,7 @@ assert.deepEqual(failedWrite, { kind: "writeFailed", platform: fault("apply-faul
 assert.match(failedWrite.platform ?? "", /Dataverse said: A work order on hold can’t be reassigned\./);
 const noAccess = say(fault("apply-fault", "write-not-allowed.json"), "save");
 assert.deepEqual([noAccess.title, noAccess.sentence, noAccess.record, noAccess.detail], ["You don’t have Write access to WO-1008", "Ask your administrator.", WO8, undefined]);
-assert.match(noAccess.platform ?? "", /prvWritenew_workorder/);
+assert.match(noAccess.platform ?? "", /prvWritefsdemo_workorder/);
 // A record the board holds no label for is said with the table's own name for one record.
 assert.equal(say(refusal("service_unavailable", { record: "another", step: "write" }), "save").title, "Dataverse refused the save of a work order");
 assert.equal(say(refusal("forbidden", { record: "another" }), "save").title, "You don’t have Write access to a work order");

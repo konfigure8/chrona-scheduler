@@ -924,6 +924,12 @@
   <data name="sbWarnPinned" xml:space="preserve">
     <value>Fijado: la programación automática lo deja aquí.</value>
   </data>
+  <data name="sbWarnPinnedMany" xml:space="preserve">
+    <value>{count} de {total} fijados con un aviso. La programación automática deja aquí el trabajo fijado.</value>
+  </data>
+  <data name="sbWarnSavedMany" xml:space="preserve">
+    <value>{count} de {total} guardados con un aviso</value>
+  </data>
   <data name="sbManualNotSaved" xml:space="preserve">
     <value>{name} no se guardó</value>
   </data>

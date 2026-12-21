@@ -924,6 +924,12 @@
   <data name="sbWarnPinned" xml:space="preserve">
     <value>Fixado: o agendamento automático mantém-no aqui.</value>
   </data>
+  <data name="sbWarnPinnedMany" xml:space="preserve">
+    <value>{count} de {total} fixados com um aviso. O agendamento automático mantém aqui o trabalho fixado.</value>
+  </data>
+  <data name="sbWarnSavedMany" xml:space="preserve">
+    <value>{count} de {total} guardados com um aviso</value>
+  </data>
   <data name="sbManualNotSaved" xml:space="preserve">
     <value>{name} não foi guardado</value>
   </data>

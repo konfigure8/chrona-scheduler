@@ -14,15 +14,18 @@ import { toDisplayZone } from "@chrona/scheduler-ui";
 import type { ActionAnswer, ActionRequest } from "../../ChronaSchedulerSettings/SchedulerSettings/formHost";
 import {
   type DropInput,
+  type DropVerdict,
   type MomentSide,
   type ManualAction,
   type ManualRefusalKind,
   ACCEPTABLE,
   askedReasons,
   acceptedOf,
+  anywayStill,
   cardWarnings,
   changeOf,
   checkHeld,
+  heldLegendOf,
   overridable,
   pinsAtWarn,
   rowShadeOf,
@@ -31,6 +34,7 @@ import {
   dayMarksOf,
   dayOfMoment,
   isOutsideTime,
+  othersWith,
   overlapInGeneral,
   checkDrop,
   checkRow,
@@ -46,6 +50,9 @@ import {
   savedVerdict,
   sayLength,
   saySaved,
+  sayWarnPin,
+  sayWarnedMany,
+  savedTone,
   readManualReceipt,
   rereadAfter,
   saveManual,
@@ -60,6 +67,7 @@ import {
   shownChange,
   shownSettled,
   warnedAfter,
+  warnedWithout,
 } from "../SchedulerBoard/boardManual";
 import type { PlacementResource, PlacementRules } from "../SchedulerBoard/boardPlacement";
 import type { ReadResource, ReadWork } from "../SchedulerBoard/boardRead";
@@ -661,6 +669,44 @@ async function main(): Promise<void> {
   assert.deepEqual(askedReasons([unpin], dialogReasons), [], "an unpin says none of them");
   assert.deepEqual(askedReasons([{ ...moveIt, accepted: ["overlap"] }, pin], dialogReasons), [], "several changes say how many");
   assert.deepEqual(askedReasons([{ ...moveIt, accepted: ["overlap"] }], undefined), []);
+  // Defects 2026-12-20, BUG 3: a drop at Warn onto Not available time, or one that leaves the break no room, is pinned by
+  // its save, and the saved notice says so: for one change in the dialog's words, and for a save of several changes with
+  // how many it pinned (before, a save of several pinned them and said nothing of it).
+  const warn = (check: "not_available" | "no_room_for_break" | "skill_mismatch") => ({ check, end: "2026-11-17T12:00:00Z", resource: BEN, start: "2026-11-17T10:00:00Z", work: marked });
+  const pinnedMove = { ...moveIt, pinned: true };
+  const run = { pins: true, plans: true };
+  assert.equal(sayWarnPin([pinnedMove], [warn("not_available")], run, words), "Pinned, so Auto Schedule keeps it here.");
+  assert.equal(sayWarnPin([moveIt], [warn("no_room_for_break")], { pins: false, plans: true }, words), "The next Auto Schedule may move it.");
+  assert.equal(sayWarnPin([moveIt], [warn("not_available")], run, words), undefined);
+  assert.equal(sayWarnPin([pinnedMove], [warn("skill_mismatch")], run, words), undefined, "one change: only where the answer warns of what pins");
+  assert.equal(sayWarnPin([pinnedMove], [warn("not_available")], { pins: true, plans: false }, words), undefined, "planned by hand: no run");
+  assert.equal(sayWarnPin([{ ...pinnedMove, accepted: ["overlap"] }], [warn("not_available")], run, words), undefined, "Assign anyway said it in its dialog");
+  assert.equal(sayWarnPin([pinnedMove, pinnedMove, fromList], [warn("not_available")], run, words), "2 of 3 pinned with a warning. Auto Schedule keeps pinned work here.");
+  assert.equal(sayWarnPin([moveIt, pinnedMove], [], run, words, (count) => `<${count}>`), "<1> of <2> pinned with a warning. Auto Schedule keeps pinned work here.");
+  assert.equal(sayWarnPin([moveIt, fromList], [warn("not_available")], run, words), undefined, "several changes, none pinned");
+  assert.equal(sayWarnPin([pinnedMove, pin], [], run, words), "1 of 2 pinned with a warning. Auto Schedule keeps pinned work here.", "a pin the planner made is not a drop the save pinned");
+  assert.equal(sayWarnPin([pinnedMove, { ...moveIt, accepted: ["overlap"] }], [], run, words), undefined, "against the rules is said instead");
+  assert.equal(sayWarnPin([pinnedMove, pinnedMove], [], { pins: true, plans: false }, words), undefined);
+  // The notice of several changes that pinned work takes the warning tone, as the notice of one such change does.
+  assert.equal(savedTone(false, 0, 2, sayWarnPin([moveIt, pinnedMove], [], run, words)), "warning");
+  assert.equal(savedTone(false, 0, 2, sayWarnPin([moveIt, fromList], [], run, words)), "success", "several changes, none pinned");
+  // A save of several changes says how many of the moved work items were saved with a warning the card marks (before,
+  // it said nothing and read as a plain success). Not the ones the save pinned (sayWarnPin counts those), not a
+  // warning that is "not ready" (its own mark), not one change (its reasons are said), not after Assign anyway.
+  const other = "b0000000-0000-4000-8000-000000000004";
+  const moveOther = { ...moveIt, work: other };
+  const warnOf = (work: string, check: "skill_mismatch" | "not_ready" | "outside_working_hours") => ({ ...warn("skill_mismatch"), check, work });
+  assert.equal(sayWarnedMany([moveIt, moveOther], [warn("skill_mismatch")], words), "1 of 2 saved with a warning");
+  assert.equal(sayWarnedMany([moveIt, moveOther], [warn("skill_mismatch"), warnOf(marked, "outside_working_hours"), warnOf(`{${other.toUpperCase()}}`, "skill_mismatch")], words, (count) => `<${count}>`), "<2> of <2> saved with a warning");
+  assert.equal(sayWarnedMany([moveIt, moveOther], [], words), undefined);
+  assert.equal(sayWarnedMany([moveIt, moveOther], [warnOf(marked, "not_ready")], words), undefined);
+  assert.equal(sayWarnedMany([pinnedMove, moveOther], [warn("not_available")], words), undefined, "pinned for its warning: said by sayWarnPin");
+  assert.equal(sayWarnedMany([pin, moveOther], [warn("skill_mismatch")], words), undefined, "a pin moves nothing");
+  assert.equal(sayWarnedMany([moveIt], [warn("skill_mismatch")], words), undefined, "one change says its reasons");
+  assert.equal(sayWarnedMany([moveIt, { ...moveOther, accepted: ["overlap"] }], [warn("skill_mismatch")], words), undefined, "Assign anyway listed the reasons");
+  assert.equal(savedTone(false, 1, 1, undefined), "warning");
+  assert.equal(savedTone(true, 0, 1, undefined), "warning");
+  assert.equal(savedTone(false, 0, 1, undefined), "success");
   const pinnedAnswer = { records: [marked], warnings: [] };
   assert.deepEqual([...warnedAfter(withWarning, [pin].filter(movesItem).map((one) => one.work), pinnedAnswer)], [[marked, ["skill_mismatch"]]], "a pin keeps the mark");
   assert.deepEqual([...warnedAfter(withWarning, [moveIt].filter(movesItem).map((one) => one.work), pinnedAnswer)], [], "a move that breaks nothing clears it");
@@ -791,4 +837,81 @@ main().catch((problem: unknown) => {
   assert.equal(checkHeld({ mode: "fixedDate", resources, rules: BLOCK, work: held, worksInUsed: undefined }).size, 0);
   // Manual mode reads its work whole: no details wait.
   assert.equal(checkHeld({ mode: "none", resources, rules: BLOCK, work: [w("w-g", "2026-11-19T05:00:00Z", "2026-11-19T06:00:00Z", {}, false)], worksInUsed: false }).has("w-g"), true);
+}
+
+// ---------------------------------------------------------------- the marks of held work in review, and the dialog's words
+{
+  // The legend explains only a mark a card shows: in review a card with a mark of the plan shows that one.
+  const held = new Map<string, DropVerdict>([
+    ["w-a", { findings: [{ check: "overlap", outcome: "block" }], kind: "block" }],
+    ["w-b", { findings: [{ check: "skill_mismatch", outcome: "warn" }], kind: "warn" }],
+  ]);
+  assert.deepEqual(heldLegendOf(held, [], () => false), { notAllowed: true, warned: true });
+  assert.deepEqual(heldLegendOf(held, [], (id) => id === "w-a"), { notAllowed: false, warned: true });
+  assert.deepEqual(heldLegendOf(held, [], (id) => id === "w-b"), { notAllowed: true, warned: false });
+  assert.deepEqual(heldLegendOf(new Map(), [], () => false), { notAllowed: false, warned: false });
+  // A work item that still carries the Assign anyway dialog's words: its mark is the one of a rule at Don't allow,
+  // explained while its card shows it, not while another mark stands before it (no road, a plan's change).
+  assert.deepEqual(heldLegendOf(new Map(), ["w-c"], () => false), { notAllowed: true, warned: false });
+  assert.deepEqual(heldLegendOf(new Map(), ["w-c"], (id) => id === "w-c"), { notAllowed: false, warned: false });
+  assert.deepEqual(heldLegendOf(held, ["w-c"], (id) => id !== "w-b"), { notAllowed: false, warned: true });
+
+  // The dialog's words stay while the save is shown, and in a mode that plans until the details are read: the
+  // records' own check judges the work item from then on. Nothing leaves: the same map.
+  const said = new Map<string, readonly string[]>([["w-a", ["Overlaps other work"]]]);
+  const shown = new Map([["w-a", {}]]);
+  const none = new Map<string, unknown>();
+  const read = new Map([["w-a", { resource: ANA }]]);
+  const detailed = new Map([["w-a", { detailed: true as const, resource: ANA }]]);
+  assert.equal(anywayStill(said, shown, detailed, "fixedDate"), said);
+  assert.equal(anywayStill(said, none, read, "fixedDate"), said);
+  assert.equal(anywayStill(said, none, detailed, "fixedDate").size, 0);
+  // Planned by hand, the read is whole: judged at once. Work the read no longer holds, or holds on no resource, has no card to mark.
+  assert.equal(anywayStill(said, none, read, "none").size, 0);
+  assert.equal(anywayStill(said, none, new Map(), "fixedDate").size, 0);
+  assert.equal(anywayStill(said, none, new Map([["w-a", {}]]), "fixedDate").size, 0);
+  // Only the judged one leaves.
+  const two = new Map<string, readonly string[]>([...said, ["w-b", []]]);
+  assert.deepEqual([...anywayStill(two, none, new Map<string, { readonly detailed?: true; readonly resource: string }>([...detailed, ["w-b", { resource: ANA }]]), "fixedDate").keys()], ["w-b"]);
+
+  // The warnings a save answered leave with the dialog's words, only for those work items.
+  const warned = new Map([["w-a", ["overlap" as const]], ["w-b", ["skill_mismatch" as const]]]);
+  assert.deepEqual([...warnedWithout(warned, ["w-a"]).keys()], ["w-b"]);
+  assert.equal(warnedWithout(warned, ["w-z"]), warned);
+}
+
+// ---------------------------------------------------------------- the changes of one save, checked against each other
+{
+  // The server checks the changes of a call against each other (AdapterManualTests: "checked against each other and
+  // saved together or not at all"): the board's check counts each other change as saved.
+  const others = [
+    { end: "2026-11-19T10:00:00Z", id: "w-a", start: "2026-11-19T09:00:00Z" },
+    { end: "2026-11-19T12:00:00Z", id: "w-b", start: "2026-11-19T11:00:00Z" },
+  ];
+  // w-b moves to another resource and w-c comes here: w-b's old place is free, w-c's new one is taken. The work item
+  // judged (w-d) is never its own other work, and a change to no resource, or with no time, takes no place.
+  const together = [
+    { end: "2026-11-19T12:00:00Z", id: "w-b", resource: BEN, start: "2026-11-19T11:00:00Z" },
+    { end: "2026-11-19T15:00:00Z", id: "w-c", resource: ANA, start: "2026-11-19T14:00:00Z" },
+    { end: "2026-11-19T15:00:00Z", id: "w-d", resource: ANA, start: "2026-11-19T14:00:00Z" },
+    { end: "2026-11-19T16:00:00Z", id: "w-e", start: "2026-11-19T15:00:00Z" },
+    { id: "w-f", resource: ANA },
+  ];
+  assert.deepEqual(
+    othersWith(others, together, ANA, "w-d").map((one) => [one.id, one.start]),
+    [
+      ["w-a", "2026-11-19T09:00:00Z"],
+      ["w-c", "2026-11-19T14:00:00Z"],
+    ],
+  );
+  // Ids are compared as record ids: braces and case don't matter. With no other change, the records as they are.
+  assert.deepEqual(othersWith(others, [{ id: "{W-A}", resource: BEN }], ANA, "w-d").map((one) => one.id), ["w-b"]);
+  assert.deepEqual(othersWith(others, [], ANA, "w-d"), others);
+  // Two work items at the same time onto one free resource: each finds the other, which the records alone do not hold.
+  const both = [
+    { end: "2026-11-19T10:00:00Z", id: "w-x", resource: BEN, start: "2026-11-19T09:00:00Z" },
+    { end: "2026-11-19T10:00:00Z", id: "w-y", resource: BEN, start: "2026-11-19T09:00:00Z" },
+  ];
+  assert.deepEqual(othersWith([], both, BEN, "w-x").map((one) => one.id), ["w-y"]);
+  assert.deepEqual(othersWith([], both, BEN, "w-y").map((one) => one.id), ["w-x"]);
 }

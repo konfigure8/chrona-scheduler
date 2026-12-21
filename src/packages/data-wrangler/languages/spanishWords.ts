@@ -275,6 +275,8 @@ export const spanishWords: SetupWords = {
     emptyFills: "Vacío · La programación automática lo rellena",
     emptyPin: "Vacío · se define cuando un planificador fija",
     emptyTravel: "Vacío · Chrona lo rellena",
+    travelKm: "{km} km",
+    travelUnread: "No es un desplazamiento guardado por Chrona. Elige una columna en la que no escriba nada más.",
     defaultTag: "predeterminado",
     failsFor: "{what} ({count} {records}):",
     defaultFor: "Valor predeterminado usado ({count} {records}):",
